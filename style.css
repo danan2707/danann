@@ -53,7 +53,7 @@ img {
 }
 
 /* =========================================================
-   LATAR BELAKANG ROL FILM 35MM VINTAGE & TEKSTUR KERTAS
+   LATAR BELAKANG ROL FILM 35MM VINTAGE (JELAS TERLIHAT)
 ========================================================= */
 #site {
   position: relative;
@@ -61,75 +61,100 @@ img {
   width: 100%;
   height: 100dvh;
   overflow: hidden;
-  background: linear-gradient(135deg, #f6ecdb, #ebd9c4 55%, #f7edde);
+  background: #ead5bc;
   transition: background 0.7s ease;
 }
 
 .vintage-bg-gallery {
   position: fixed;
   z-index: 0;
-  inset: -14% -12%;
+  inset: -16% -12%;
   display: flex;
   flex-direction: column;
-  justify-content: space-evenly;
-  gap: 16px;
-  transform: rotate(-6deg);
+  justify-content: space-between;
+  gap: 10px;
+  transform: rotate(-5deg);
   pointer-events: none;
   overflow: hidden;
 }
 
 .vintage-bg-row {
+  position: relative;
   width: 100%;
   overflow: hidden;
-  padding: 8px 0;
-  background: rgba(84, 41, 52, 0.08);
-  border-top: 4px dashed rgba(106, 77, 58, 0.25);
-  border-bottom: 4px dashed rgba(106, 77, 58, 0.25);
+  padding: 12px 0;
+  background: rgba(68, 38, 28, 0.16);
+  border-top: 2px solid rgba(94, 58, 42, 0.35);
+  border-bottom: 2px solid rgba(94, 58, 42, 0.35);
 }
+
+/* Lubang-lubang pita film 35mm */
+.vintage-bg-row::before,
+.vintage-bg-row::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 249, 237, 0.65) 0 8px,
+    transparent 8px 16px
+  );
+  pointer-events: none;
+}
+
+.vintage-bg-row::before { top: 3px; }
+.vintage-bg-row::after { bottom: 3px; }
 
 .vintage-bg-track {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 16px;
   width: max-content;
   will-change: transform;
 }
 
 .vintage-bg-track.dir-left {
-  animation: bgSlideLeft 68s linear infinite;
+  animation: bgSlideLeft 58s linear infinite;
 }
 
 .vintage-bg-track.dir-right {
-  animation: bgSlideRight 78s linear infinite;
+  animation: bgSlideRight 66s linear infinite;
 }
 
 .vintage-bg-track.dir-left-slow {
-  animation: bgSlideLeft 90s linear infinite;
+  animation: bgSlideLeft 76s linear infinite;
 }
 
 .vintage-bg-photo {
   flex-shrink: 0;
-  padding: 5px 5px 13px;
-  background: rgba(255, 249, 237, 0.76);
-  border: 1px solid rgba(185, 154, 103, 0.45);
-  box-shadow: 0 6px 18px rgba(68, 38, 28, 0.11);
+  padding: 5px 5px 12px;
+  background: rgba(255, 249, 237, 0.9);
+  border: 1px solid rgba(185, 154, 103, 0.6);
+  box-shadow: 0 6px 16px rgba(48, 25, 18, 0.22);
 }
 
 .vintage-bg-photo img {
   display: block;
-  height: clamp(88px, 14.5vh, 136px);
+  height: clamp(95px, 16vh, 145px);
   width: auto;
-  filter: sepia(0.64) contrast(0.92) brightness(0.96) saturate(0.72);
-  opacity: 0.84;
+  filter: sepia(0.58) contrast(1.04) brightness(0.95) saturate(0.8);
+  opacity: 0.95;
 }
 
+/* Veil ringan (hanya 34%) agar foto berjalan di belakang TETAP JELAS terlihat */
 .vintage-bg-veil {
   position: fixed;
   z-index: 1;
   inset: 0;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse at 50% 45%, rgba(250, 241, 226, 0.77) 0%, rgba(244, 231, 212, 0.65) 60%, rgba(235, 214, 193, 0.75) 100%);
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    rgba(250, 241, 226, 0.42) 0%,
+    rgba(244, 230, 210, 0.32) 60%,
+    rgba(220, 195, 168, 0.46) 100%
+  );
   transition: background 0.7s ease;
 }
 
@@ -138,12 +163,11 @@ img {
   z-index: 2;
   inset: 0;
   pointer-events: none;
-  opacity: 0.3;
+  opacity: 0.24;
   background-image:
-    radial-gradient(rgba(130, 98, 66, 0.38) 0.6px, transparent 0.9px),
-    radial-gradient(rgba(255, 255, 255, 0.8) 0.9px, transparent 1.3px),
-    repeating-linear-gradient(0deg, rgba(160, 125, 88, 0.025) 0 1px, transparent 1px 28px);
-  background-size: 9px 9px, 14px 14px, 100% 28px;
+    radial-gradient(rgba(130, 98, 66, 0.35) 0.6px, transparent 0.9px),
+    radial-gradient(rgba(255, 255, 255, 0.75) 0.9px, transparent 1.3px);
+  background-size: 9px 9px, 14px 14px;
 }
 
 .vignette-overlay {
@@ -151,7 +175,7 @@ img {
   z-index: 3;
   inset: 0;
   pointer-events: none;
-  box-shadow: inset 0 0 95px rgba(106, 77, 58, 0.2);
+  box-shadow: inset 0 0 95px rgba(84, 41, 52, 0.24);
 }
 
 /* Efek Lipatan Album Fisik & Bunga Kering di Sudut */
@@ -159,7 +183,7 @@ img {
   position: fixed;
   z-index: 3;
   inset: 10px;
-  border: 1px solid rgba(185, 154, 103, 0.28);
+  border: 1px solid rgba(185, 154, 103, 0.32);
   pointer-events: none;
 }
 
@@ -169,42 +193,39 @@ img {
   top: 0;
   bottom: 0;
   left: 50%;
-  width: 28px;
+  width: 26px;
   transform: translateX(-50%);
-  background: linear-gradient(90deg, transparent, rgba(106, 77, 58, 0.06), transparent);
+  background: linear-gradient(90deg, transparent, rgba(106, 77, 58, 0.08), transparent);
 }
 
 .pressed-flower {
   position: absolute;
-  color: rgba(182, 110, 112, 0.34);
+  color: rgba(182, 110, 112, 0.42);
   font-size: 24px;
 }
 
-.pf-tl {
-  top: 8px;
-  left: 12px;
-}
+.pf-tl { top: 8px; left: 12px; }
+.pf-bl { bottom: 8px; left: 12px; }
 
-.pf-bl {
-  bottom: 8px;
-  left: 12px;
-}
-
-/* CANDLELIGHT MODE (MALAM LILIN BURGUNDY HANGAT) */
+/* CANDLELIGHT MODE */
 body.candlelight-mode #site {
-  background: linear-gradient(135deg, #2d181e, #41212a 55%, #28141a);
+  background: #2b161c;
 }
 
 body.candlelight-mode .vintage-bg-veil {
-  background: radial-gradient(ellipse at 50% 45%, rgba(56, 28, 36, 0.72) 0%, rgba(42, 20, 26, 0.8) 70%, rgba(28, 13, 17, 0.88) 100%);
+  background: radial-gradient(ellipse at 50% 45%, rgba(56, 28, 36, 0.56) 0%, rgba(40, 19, 25, 0.64) 70%, rgba(25, 12, 16, 0.76) 100%);
+}
+
+body.candlelight-mode .hero-content {
+  background: rgba(45, 22, 28, 0.72);
+  border-color: rgba(233, 163, 159, 0.25);
 }
 
 body.candlelight-mode .eyebrow,
 body.candlelight-mode .page-bookmark,
 body.candlelight-mode .page-number,
 body.candlelight-mode .home-hint,
-body.candlelight-mode .timeline-ending,
-body.candlelight-mode .music-note {
+body.candlelight-mode .timeline-ending {
   color: #f3c6be;
 }
 
@@ -227,6 +248,11 @@ body.candlelight-mode footer {
   color: #e4cfc2;
 }
 
+body.candlelight-mode .page-heading {
+  background: rgba(45, 22, 28, 0.72);
+  border-color: rgba(233, 163, 159, 0.25);
+}
+
 body.candlelight-mode .candle-toggle {
   background: rgba(84, 41, 52, 0.92);
   color: #ffe3a3;
@@ -239,31 +265,21 @@ body.candlelight-mode .candle-toggle {
   position: absolute;
   width: 78px;
   height: 20px;
-  background:
-    repeating-linear-gradient(
-      45deg,
-      rgba(217, 165, 160, 0.55),
-      rgba(217, 165, 160, 0.55) 6px,
-      rgba(244, 234, 217, 0.7) 6px,
-      rgba(244, 234, 217, 0.7) 12px
-    );
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(217, 165, 160, 0.55),
+    rgba(217, 165, 160, 0.55) 6px,
+    rgba(244, 234, 217, 0.7) 6px,
+    rgba(244, 234, 217, 0.7) 12px
+  );
   border-left: 1px dashed rgba(128, 59, 72, 0.2);
   border-right: 1px dashed rgba(128, 59, 72, 0.2);
   box-shadow: 0 2px 6px rgba(68, 38, 28, 0.08);
   pointer-events: none;
 }
 
-.tape-top-left {
-  top: -9px;
-  left: 22px;
-  transform: rotate(-14deg);
-}
-
-.tape-top-right {
-  top: -9px;
-  right: 22px;
-  transform: rotate(12deg);
-}
+.tape-top-left { top: -9px; left: 22px; transform: rotate(-14deg); }
+.tape-top-right { top: -9px; right: 22px; transform: rotate(12deg); }
 
 .airmail-stamp {
   position: absolute;
@@ -271,7 +287,7 @@ body.candlelight-mode .candle-toggle {
   left: 16px;
   padding: 5px 7px;
   border: 2px dotted rgba(128, 59, 72, 0.45);
-  background: rgba(255, 249, 237, 0.85);
+  background: rgba(255, 249, 237, 0.88);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -283,14 +299,8 @@ body.candlelight-mode .candle-toggle {
   pointer-events: none;
 }
 
-.airmail-stamp strong {
-  font-size: 13px;
-  line-height: 1.1;
-}
-
-.airmail-stamp small {
-  font-size: 6.5px;
-}
+.airmail-stamp strong { font-size: 13px; line-height: 1.1; }
+.airmail-stamp small { font-size: 6.5px; }
 
 .postmark {
   position: absolute;
@@ -313,10 +323,7 @@ body.candlelight-mode .candle-toggle {
   pointer-events: none;
 }
 
-.postmark small {
-  font-size: 7.5px;
-  margin-top: 2px;
-}
+.postmark small { font-size: 7.5px; margin-top: 2px; }
 
 /* =========================================================
    HALAMAN PASSWORD
@@ -336,11 +343,7 @@ body.candlelight-mode .candle-toggle {
   transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
-.gate.gate-exit {
-  opacity: 0;
-  transform: scale(1.04);
-  pointer-events: none;
-}
+.gate.gate-exit { opacity: 0; transform: scale(1.04); pointer-events: none; }
 
 .gate-lace {
   position: fixed;
@@ -353,14 +356,8 @@ body.candlelight-mode .candle-toggle {
   background-size: 20px 16px;
 }
 
-.gate-lace-top {
-  top: 0;
-}
-
-.gate-lace-bottom {
-  bottom: 0;
-  transform: rotate(180deg);
-}
+.gate-lace-top { top: 0; }
+.gate-lace-bottom { bottom: 0; transform: rotate(180deg); }
 
 .gate-botanical {
   position: absolute;
@@ -371,16 +368,8 @@ body.candlelight-mode .candle-toggle {
   animation: flowerFloat 7s ease-in-out infinite;
 }
 
-.botanical-tl {
-  top: -12px;
-  left: -10px;
-}
-
-.botanical-br {
-  right: -10px;
-  bottom: -12px;
-  animation-delay: 2s;
-}
+.botanical-tl { top: -12px; left: -10px; }
+.botanical-br { right: -10px; bottom: -12px; animation-delay: 2s; }
 
 .gate-card {
   position: relative;
@@ -397,9 +386,7 @@ body.candlelight-mode .candle-toggle {
   transition: transform 0.45s ease;
 }
 
-.gate-card.unlocking {
-  transform: translateY(-10px) scale(1.02);
-}
+.gate-card.unlocking { transform: translateY(-10px) scale(1.02); }
 
 .wax-seal-badge {
   display: grid;
@@ -410,17 +397,12 @@ body.candlelight-mode .candle-toggle {
   color: #fff8ee;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 35%, #a14d5b, var(--burgundy) 60%, var(--wine));
-  box-shadow:
-    inset 0 2px 5px rgba(255, 255, 255, 0.25),
-    0 6px 14px rgba(84, 41, 52, 0.35);
+  box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.25), 0 6px 14px rgba(84, 41, 52, 0.35);
   font-size: 24px;
   transition: transform 0.45s ease, opacity 0.45s ease;
 }
 
-.wax-seal-badge.cracked {
-  transform: scale(1.35) rotate(18deg);
-  opacity: 0;
-}
+.wax-seal-badge.cracked { transform: scale(1.35) rotate(18deg); opacity: 0; }
 
 .eyebrow {
   margin: 0 0 8px;
@@ -444,23 +426,10 @@ h1 em {
   font-weight: 500;
 }
 
-.ornament {
-  color: var(--gold);
-  font-size: 14px;
-  letter-spacing: 4px;
-}
+.ornament { color: var(--gold); font-size: 14px; letter-spacing: 4px; }
+.gate-copy, .section-copy { color: var(--brown); font-size: 13px; line-height: 1.75; }
 
-.gate-copy,
-.section-copy {
-  color: var(--brown);
-  font-size: 13px;
-  line-height: 1.75;
-}
-
-.password-input-wrap {
-  position: relative;
-  margin: 16px 0 12px;
-}
+.password-input-wrap { position: relative; margin: 16px 0 12px; }
 
 .gate input {
   width: 100%;
@@ -490,10 +459,6 @@ h1 em {
   padding: 4px 6px;
 }
 
-.toggle-eye-btn:hover {
-  opacity: 1;
-}
-
 .primary-button {
   width: 100%;
   padding: 13px 22px;
@@ -505,22 +470,9 @@ h1 em {
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.primary-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 24px rgba(67, 45, 29, 0.25);
-}
-
-.error {
-  min-height: 18px;
-  margin: 8px 0 4px;
-  color: var(--burgundy);
-  font-size: 12px;
-}
-
-.gate-foot {
-  color: var(--muted);
-  font: 18px "Caveat", cursive;
-}
+.primary-button:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(67, 45, 29, 0.25); }
+.error { min-height: 18px; margin: 8px 0 4px; color: var(--burgundy); font-size: 12px; }
+.gate-foot { color: var(--muted); font: 18px "Caveat", cursive; }
 
 /* =========================================================
    KONTROL POJOK KANAN ATAS: CANDLELIGHT + PEMUTAR MUSIK
@@ -548,9 +500,7 @@ h1 em {
   transition: transform 0.2s ease, background 0.3s ease;
 }
 
-.candle-toggle:hover {
-  transform: scale(1.08);
-}
+.candle-toggle:hover { transform: scale(1.08); }
 
 .global-player {
   display: flex;
@@ -562,9 +512,8 @@ h1 em {
   outline: 1px dashed rgba(128, 59, 72, 0.22);
   outline-offset: -4px;
   border-radius: 4px;
-  background: rgba(255, 249, 237, 0.94);
-  box-shadow: 0 8px 20px rgba(67, 45, 29, 0.13);
-  backdrop-filter: blur(4px);
+  background: rgba(255, 249, 237, 0.95);
+  box-shadow: 0 8px 20px rgba(67, 45, 29, 0.14);
 }
 
 .global-play {
@@ -578,40 +527,13 @@ h1 em {
   color: #fff9ed;
   background: linear-gradient(135deg, var(--burgundy), var(--wine));
   font-size: 10px;
-  transition: transform 0.2s ease;
 }
 
-.global-play:hover {
-  transform: scale(1.06);
-}
-
-.global-meta {
-  flex: 1;
-  min-width: 0;
-}
-
-.global-track-line {
-  display: flex;
-  align-items: baseline;
-  gap: 4px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.global-track-line strong {
-  color: var(--wine);
-  font-size: 11px;
-}
-
-.global-track-line span {
-  color: var(--muted);
-  font-size: 10px;
-}
-
-.global-progress-row {
-  margin-top: 4px;
-}
+.global-meta { flex: 1; min-width: 0; }
+.global-track-line { display: flex; align-items: baseline; gap: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.global-track-line strong { color: var(--wine); font-size: 11px; }
+.global-track-line span { color: var(--muted); font-size: 10px; }
+.global-progress-row { margin-top: 4px; }
 
 .global-progress,
 .audio-progress {
@@ -640,9 +562,7 @@ h1 em {
   font-size: 9px;
 }
 
-#audio {
-  display: none;
-}
+#audio { display: none; }
 
 /* =========================================================
    SISTEM HALAMAN PENUH LAYAR
@@ -667,18 +587,9 @@ h1 em {
   transform-origin: left center;
 }
 
-.page.active {
-  display: flex;
-}
-
-.page.entering {
-  animation: bookPageEnter 0.72s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-
-.page.leaving {
-  animation: bookPageLeave 0.34s ease both;
-  pointer-events: none;
-}
+.page.active { display: flex; }
+.page.entering { animation: bookPageEnter 0.72s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.page.leaving { animation: bookPageLeave 0.34s ease both; pointer-events: none; }
 
 .page-body {
   flex: 1;
@@ -692,22 +603,13 @@ h1 em {
 
 .page-ornament {
   position: absolute;
-  color: rgba(182, 110, 112, 0.25);
+  color: rgba(182, 110, 112, 0.35);
   font-size: 68px;
   pointer-events: none;
 }
 
-.ornament-tl {
-  top: 5%;
-  left: 4%;
-  transform: rotate(-18deg);
-}
-
-.ornament-br {
-  right: 5%;
-  bottom: 11%;
-  transform: rotate(22deg);
-}
+.ornament-tl { top: 5%; left: 4%; transform: rotate(-18deg); }
+.ornament-br { right: 5%; bottom: 11%; transform: rotate(22deg); }
 
 .page-bottom {
   flex-shrink: 0;
@@ -721,34 +623,27 @@ h1 em {
   gap: 12px;
 }
 
-.page-spacer {
-  min-width: 125px;
-}
+.page-spacer { min-width: 125px; }
 
 .page-bookmark {
   padding: 4px 14px;
   border-radius: 20px;
-  background: rgba(255, 249, 237, 0.72);
-  border: 1px dashed rgba(185, 154, 103, 0.45);
+  background: rgba(255, 249, 237, 0.9);
+  border: 1px dashed rgba(185, 154, 103, 0.55);
   color: var(--brown);
   font: 15px "Caveat", cursive;
   white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(68, 38, 28, 0.08);
 }
 
-.bookmark-name {
-  font-style: normal;
-  color: var(--burgundy);
-  font-weight: 700;
-}
+.bookmark-name { font-style: normal; color: var(--burgundy); font-weight: 700; }
 
 body.candlelight-mode .page-bookmark {
-  background: rgba(65, 33, 42, 0.85);
+  background: rgba(65, 33, 42, 0.9);
   border-color: rgba(233, 163, 159, 0.35);
 }
 
-body.candlelight-mode .bookmark-name {
-  color: #f3c6be;
-}
+body.candlelight-mode .bookmark-name { color: #f3c6be; }
 
 .page-button {
   min-width: 132px;
@@ -757,22 +652,21 @@ body.candlelight-mode .bookmark-name {
   border: 1px solid var(--wine);
   border-radius: 3px;
   background: linear-gradient(135deg, #92505a, #64313c);
-  box-shadow: 0 6px 15px rgba(67, 45, 29, 0.16);
+  box-shadow: 0 6px 15px rgba(67, 45, 29, 0.22);
   font: 17px "Caveat", cursive;
   transition: transform 0.22s ease, background 0.22s ease;
 }
 
-.page-button:hover {
-  transform: translateY(-2px);
-  background: var(--wine);
-}
-
-.page-button span {
-  margin-left: 6px;
-}
+.page-button:hover { transform: translateY(-2px); background: var(--wine); }
+.page-button span { margin-left: 6px; }
 
 .page-heading {
   margin-bottom: 12px;
+  padding: 8px 20px;
+  border-radius: 8px;
+  background: rgba(255, 249, 237, 0.84);
+  border: 1px solid rgba(207, 184, 152, 0.55);
+  box-shadow: 0 6px 18px rgba(68, 38, 28, 0.08);
   flex-shrink: 0;
 }
 
@@ -781,7 +675,7 @@ body.candlelight-mode .bookmark-name {
 .song-info h2 {
   margin: 4px 0 6px;
   color: var(--wine);
-  font: 600 clamp(28px, 3.6vw, 40px) / 1.1 "Playfair Display", serif;
+  font: 600 clamp(26px, 3.4vw, 38px) / 1.1 "Playfair Display", serif;
 }
 
 .page-heading > p:last-child {
@@ -793,26 +687,11 @@ body.candlelight-mode .bookmark-name {
 }
 
 /* ANIMASI REVEAL & TULISAN */
-.reveal {
-  opacity: 0;
-  transform: translateY(18px);
-}
-
-.page.active .reveal {
-  animation: revealIn 0.7s ease forwards;
-}
-
-.page.active .reveal:nth-child(2) {
-  animation-delay: 0.12s;
-}
-
-.page.active .reveal:nth-child(3) {
-  animation-delay: 0.24s;
-}
-
-.animated-heading {
-  animation: gentleTextGlow 4s ease-in-out infinite;
-}
+.reveal { opacity: 0; transform: translateY(18px); }
+.page.active .reveal { animation: revealIn 0.7s ease forwards; }
+.page.active .reveal:nth-child(2) { animation-delay: 0.12s; }
+.page.active .reveal:nth-child(3) { animation-delay: 0.24s; }
+.animated-heading { animation: gentleTextGlow 4s ease-in-out infinite; }
 
 /* =========================================================
    HOME + KILATAN KAMERA & CETAK POLAROID
@@ -826,14 +705,9 @@ body.candlelight-mode .bookmark-name {
   pointer-events: none;
 }
 
-.shutter-flash.fire {
-  animation: shutterFlash 0.75s ease-out forwards;
-}
+.shutter-flash.fire { animation: shutterFlash 0.75s ease-out forwards; }
 
-.developing-photo img {
-  transition: filter 2.2s ease, opacity 1.8s ease;
-}
-
+.developing-photo img { transition: filter 2.2s ease, opacity 1.8s ease; }
 .developing-photo.is-developing img {
   filter: sepia(0.85) brightness(1.35) contrast(0.75) blur(1px);
   opacity: 0.55;
@@ -849,11 +723,16 @@ body.candlelight-mode .bookmark-name {
 
 .hero-content {
   text-align: left;
+  padding: 22px 24px;
+  border-radius: 8px;
+  background: rgba(255, 249, 237, 0.86);
+  border: 1px solid rgba(207, 184, 152, 0.65);
+  box-shadow: 0 12px 28px rgba(68, 38, 28, 0.12);
 }
 
 .tape-label {
   display: inline-block;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
   padding: 5px 14px;
   color: var(--burgundy);
   font: 17px "Caveat", cursive;
@@ -863,22 +742,13 @@ body.candlelight-mode .bookmark-name {
 }
 
 .hero-content h1 {
-  margin: 10px 0;
+  margin: 8px 0;
   color: var(--wine);
-  font: 600 clamp(34px, 4.8vw, 58px) / 1.1 "Playfair Display", serif;
+  font: 600 clamp(32px, 4.5vw, 54px) / 1.1 "Playfair Display", serif;
 }
 
-.hero-copy {
-  max-width: 460px;
-  color: var(--brown);
-  font-size: 14px;
-  line-height: 1.75;
-}
-
-.home-hint {
-  color: var(--burgundy);
-  font: 19px "Caveat", cursive;
-}
+.hero-copy { max-width: 460px; color: var(--brown); font-size: 14px; line-height: 1.7; }
+.home-hint { color: var(--burgundy); font: 19px "Caveat", cursive; margin-bottom: 0; }
 
 .hero-photo-wrap {
   position: relative;
@@ -889,14 +759,12 @@ body.candlelight-mode .bookmark-name {
 }
 
 .hero-photo {
-  max-width: min(280px, 68vw);
+  max-width: min(275px, 66vw);
   transform: rotate(-3.5deg);
   animation: photoSway 7s ease-in-out infinite;
 }
 
-.hero-photo .photo-frame-inner {
-  max-height: clamp(200px, 40vh, 330px);
-}
+.hero-photo .photo-frame-inner { max-height: clamp(200px, 40vh, 320px); }
 
 .photo-pin {
   position: absolute;
@@ -916,21 +784,12 @@ body.candlelight-mode .bookmark-name {
   font: 16px "Caveat", cursive;
   border: 1px solid #c9b28d;
   background: #f5e9d4;
-  box-shadow: 0 5px 12px rgba(67, 45, 29, 0.12);
+  box-shadow: 0 5px 12px rgba(67, 45, 29, 0.14);
   pointer-events: none;
 }
 
-.tag-left {
-  top: 24%;
-  left: -58px;
-  transform: rotate(-8deg);
-}
-
-.tag-right {
-  right: -62px;
-  bottom: 18%;
-  transform: rotate(6deg);
-}
+.tag-left { top: 24%; left: -56px; transform: rotate(-8deg); }
+.tag-right { right: -60px; bottom: 18%; transform: rotate(6deg); }
 
 /* =========================================================
    GALERI MEMORIES — BINGKAI MENGIKUTI RASIO ASLI FOTO
@@ -954,28 +813,20 @@ body.candlelight-mode .bookmark-name {
   padding: 9px 9px 26px;
   border: 1px solid #d7c7aa;
   background: #fffaf0;
-  box-shadow: 0 9px 22px rgba(67, 45, 29, 0.16);
+  box-shadow: 0 10px 24px rgba(67, 45, 29, 0.18);
   cursor: pointer;
   transform: rotate(var(--tilt, -2deg));
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   max-width: min(290px, 29vw);
 }
 
-.scrap-frame.is-landscape {
-  max-width: min(330px, 32vw);
-}
-
-.scrap-frame.is-portrait {
-  max-width: min(225px, 22vw);
-}
-
-.scrap-frame.is-square {
-  max-width: min(245px, 24vw);
-}
+.scrap-frame.is-landscape { max-width: min(330px, 32vw); }
+.scrap-frame.is-portrait { max-width: min(225px, 22vw); }
+.scrap-frame.is-square { max-width: min(245px, 24vw); }
 
 .scrap-frame:hover {
   transform: translateY(-5px) rotate(0deg) scale(1.03);
-  box-shadow: 0 18px 34px rgba(67, 45, 29, 0.24);
+  box-shadow: 0 18px 34px rgba(67, 45, 29, 0.26);
   z-index: 6;
 }
 
@@ -983,13 +834,13 @@ body.candlelight-mode .bookmark-name {
   position: relative;
   width: 100%;
   aspect-ratio: var(--img-ratio, 3 / 4);
-  max-height: clamp(115px, 23vh, 210px);
+  max-height: clamp(115px, 22vh, 200px);
   overflow: hidden;
   background: #f0e3cf;
 }
 
 .scrap-frame.is-landscape .photo-frame-inner {
-  max-height: clamp(100px, 20vh, 175px);
+  max-height: clamp(100px, 19vh, 170px);
 }
 
 .photo-frame-inner img {
@@ -1007,39 +858,12 @@ body.candlelight-mode .bookmark-name {
   text-align: center;
 }
 
-/* 6 VARIASI BINGKAI SCRAPBOOK */
-.frame-polaroid {
-  background: #fffaf0;
-  border-color: #d8c7ab;
-}
-
-.frame-classic {
-  background: #f7ecd9;
-  border: 2px solid #c9ad85;
-  outline: 1px solid rgba(112, 83, 64, 0.25);
-  outline-offset: -5px;
-}
-
-.frame-floral {
-  background: #fff8f3;
-  border-color: #d9a5a0;
-}
-
-.frame-lace {
-  background: #fffdf8;
-  border: 2px dotted #cfa98a;
-  box-shadow: 0 0 0 4px #fffaf0, 0 10px 22px rgba(67, 45, 29, 0.15);
-}
-
-.frame-stamp {
-  background: #fdf6e8;
-  border: 3px dashed #c8b08f;
-}
-
-.frame-ribbon {
-  background: #f9efe1;
-  border-color: #cfa59d;
-}
+.frame-polaroid { background: #fffaf0; border-color: #d8c7ab; }
+.frame-classic { background: #f7ecd9; border: 2px solid #c9ad85; outline: 1px solid rgba(112, 83, 64, 0.25); outline-offset: -5px; }
+.frame-floral { background: #fff8f3; border-color: #d9a5a0; }
+.frame-lace { background: #fffdf8; border: 2px dotted #cfa98a; box-shadow: 0 0 0 4px #fffaf0, 0 10px 22px rgba(67, 45, 29, 0.16); }
+.frame-stamp { background: #fdf6e8; border: 3px dashed #c8b08f; }
+.frame-ribbon { background: #f9efe1; border-color: #cfa59d; }
 
 .frame-tape {
   position: absolute;
@@ -1048,7 +872,7 @@ body.candlelight-mode .bookmark-name {
   left: 50%;
   width: 48px;
   height: 14px;
-  background: rgba(217, 165, 160, 0.58);
+  background: rgba(217, 165, 160, 0.62);
   transform: translateX(-50%) rotate(-3deg);
   pointer-events: none;
 }
@@ -1062,18 +886,8 @@ body.candlelight-mode .bookmark-name {
   opacity: 0.65;
   pointer-events: none;
 }
-
-.frame-corner.tl {
-  top: 4px;
-  left: 4px;
-  border-width: 2px 0 0 2px;
-}
-
-.frame-corner.br {
-  right: 4px;
-  bottom: 20px;
-  border-width: 0 2px 2px 0;
-}
+.frame-corner.tl { top: 4px; left: 4px; border-width: 2px 0 0 2px; }
+.frame-corner.br { right: 4px; bottom: 20px; border-width: 0 2px 2px 0; }
 
 .frame-flower-badge {
   position: absolute;
@@ -1082,7 +896,6 @@ body.candlelight-mode .bookmark-name {
   right: -8px;
   color: var(--burgundy);
   font-size: 18px;
-  text-shadow: 0 2px 4px rgba(255, 249, 237, 0.9);
   pointer-events: none;
 }
 
@@ -1127,15 +940,13 @@ body.candlelight-mode .bookmark-name {
 .photo-3d-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(54, 28, 34, 0.42);
+  background: rgba(54, 28, 34, 0.44);
   backdrop-filter: blur(3px);
   opacity: 0;
   transition: opacity 0.4s ease;
 }
 
-.photo-3d-stage.is-open .photo-3d-backdrop {
-  opacity: 1;
-}
+.photo-3d-stage.is-open .photo-3d-backdrop { opacity: 1; }
 
 .photo-3d-world {
   position: relative;
@@ -1155,22 +966,9 @@ body.candlelight-mode .bookmark-name {
   transform-style: preserve-3d;
 }
 
-.photo-3d-flowers-back {
-  z-index: 10;
-}
-
-.photo-3d-card-slot {
-  position: relative;
-  z-index: 20;
-  display: grid;
-  place-items: center;
-  transform-style: preserve-3d;
-  pointer-events: auto;
-}
-
-.photo-3d-flowers-front {
-  z-index: 30;
-}
+.photo-3d-flowers-back { z-index: 10; }
+.photo-3d-card-slot { position: relative; z-index: 20; display: grid; place-items: center; transform-style: preserve-3d; pointer-events: auto; }
+.photo-3d-flowers-front { z-index: 30; }
 
 .photo-3d-flip-wrap {
   position: relative;
@@ -1179,14 +977,9 @@ body.candlelight-mode .bookmark-name {
   will-change: transform;
 }
 
-.photo-3d-flip-wrap.is-flipped {
-  transform: rotateY(180deg);
-}
+.photo-3d-flip-wrap.is-flipped { transform: rotateY(180deg); }
 
-.photo-3d-face {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
+.photo-3d-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 
 .photo-3d-clone {
   margin: 0;
@@ -1197,18 +990,8 @@ body.candlelight-mode .bookmark-name {
   cursor: pointer;
 }
 
-.photo-3d-clone .photo-frame-inner {
-  max-height: min(58vh, 450px);
-  width: auto;
-  min-width: 180px;
-}
-
-.photo-3d-clone figcaption {
-  padding-top: 10px;
-  font: 22px "Caveat", cursive;
-  color: var(--wine);
-  text-align: center;
-}
+.photo-3d-clone .photo-frame-inner { max-height: min(58vh, 450px); width: auto; min-width: 180px; }
+.photo-3d-clone figcaption { padding-top: 10px; font: 22px "Caveat", cursive; color: var(--wine); text-align: center; }
 
 .photo-3d-back-note {
   position: absolute;
@@ -1227,23 +1010,9 @@ body.candlelight-mode .bookmark-name {
   text-align: center;
 }
 
-.photo-3d-back-note small {
-  color: var(--rose);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 2px;
-}
-
-.photo-3d-back-note p {
-  margin: 12px 0;
-  color: var(--wine);
-  font: 24px / 1.4 "Caveat", cursive;
-}
-
-.photo-3d-back-note span {
-  color: var(--burgundy);
-  font-size: 13px;
-}
+.photo-3d-back-note small { color: var(--rose); font-size: 10px; font-weight: 700; letter-spacing: 2px; }
+.photo-3d-back-note p { margin: 14px 0; color: var(--burgundy); font: 600 28px / 1.35 "Caveat", cursive; }
+.photo-3d-back-note span { color: var(--brown); font-size: 13px; }
 
 .photo-3d-actions {
   position: fixed;
@@ -1257,9 +1026,7 @@ body.candlelight-mode .bookmark-name {
   transition: opacity 0.35s ease;
 }
 
-.photo-3d-stage.is-open .photo-3d-actions {
-  opacity: 1;
-}
+.photo-3d-stage.is-open .photo-3d-actions { opacity: 1; }
 
 .flower-3d-item {
   position: fixed;
@@ -1270,13 +1037,8 @@ body.candlelight-mode .bookmark-name {
   filter: drop-shadow(0 6px 10px rgba(84, 41, 52, 0.18));
 }
 
-.flower-3d-item.is-far {
-  filter: blur(0.4px) drop-shadow(0 3px 6px rgba(84, 41, 52, 0.12));
-}
-
-.flower-3d-item.is-near {
-  filter: drop-shadow(0 12px 18px rgba(84, 41, 52, 0.28));
-}
+.flower-3d-item.is-far { filter: blur(0.4px) drop-shadow(0 3px 6px rgba(84, 41, 52, 0.12)); }
+.flower-3d-item.is-near { filter: drop-shadow(0 12px 18px rgba(84, 41, 52, 0.28)); }
 
 /* CANVAS TRANSISI HALAMAN RIBUAN BUNGA */
 #flower-transition-canvas {
@@ -1289,7 +1051,119 @@ body.candlelight-mode .bookmark-name {
 }
 
 /* =========================================================
-   OUR MOMENTS — TIMELINE, TOPLES PESAN, BUKET & 3 KUPON CINTA
+   MODAL INTERAKTIF (TOPLES, KUPON, KUE ULTAH, BUKET BUNGA)
+========================================================= */
+.interactive-modal {
+  position: fixed;
+  z-index: 185;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.interactive-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(54, 28, 34, 0.48);
+  backdrop-filter: blur(4px);
+}
+
+.interactive-modal-card {
+  position: relative;
+  z-index: 2;
+  width: min(470px, 100%);
+  padding: 28px 24px 24px;
+  border: 1px solid #c9b28d;
+  outline: 1px dashed rgba(128, 59, 72, 0.32);
+  outline-offset: -9px;
+  background: linear-gradient(180deg, #fffaf0, #f6e7d4);
+  box-shadow: 0 28px 65px rgba(42, 20, 25, 0.36);
+  text-align: center;
+  animation: cardArrive 0.4s ease both;
+}
+
+.modal-close-x {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  border: 1px solid #c9b28d;
+  border-radius: 50%;
+  background: #fff9ed;
+  color: var(--burgundy);
+  font-size: 13px;
+}
+
+.modal-kicker { color: var(--rose); font-size: 10px; font-weight: 700; letter-spacing: 2.5px; margin: 0 0 6px; }
+.modal-title { margin: 0 0 10px; color: var(--wine); font: 600 24px "Playfair Display", serif; }
+.modal-big-msg {
+  margin: 12px 0 8px;
+  padding: 14px 16px;
+  border: 1px dashed #cfa98a;
+  background: rgba(255, 253, 248, 0.9);
+  color: var(--burgundy);
+  font: 600 26px / 1.3 "Caveat", cursive;
+}
+.modal-sub { margin: 8px 0 0; color: var(--muted); font-size: 12.5px; }
+
+/* Kue Ulang Tahun SVG Interaktif */
+.cake-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.cake-svg {
+  width: min(210px, 55vw);
+  height: auto;
+  overflow: visible;
+}
+
+.svg-flame {
+  transform-origin: center bottom;
+  animation: svgFlameDance 0.55s ease-in-out infinite alternate;
+}
+
+.svg-smoke {
+  opacity: 0;
+  animation: svgSmokeRise 1.3s ease-out forwards;
+}
+
+/* Buket Bunga Kreatif */
+.bouquet-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.bouquet-svg {
+  width: min(200px, 54vw);
+  height: auto;
+  animation: flowerFloat 4.5s ease-in-out infinite;
+}
+
+.bouquet-cards-mini {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: 100%;
+}
+
+.bouquet-cards-mini span {
+  padding: 7px 8px;
+  background: #fffdf7;
+  border: 1px solid #d9c5a7;
+  color: var(--wine);
+  font: 14px "Caveat", cursive;
+}
+
+/* =========================================================
+   OUR MOMENTS
 ========================================================= */
 .moments-scrapbook {
   display: grid;
@@ -1299,31 +1173,20 @@ body.candlelight-mode .bookmark-name {
   align-items: center;
 }
 
-.moments-left-col {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
+.moments-left-col { display: flex; flex-direction: column; gap: 12px; }
 
-.timeline {
-  margin: 0;
-  padding-left: 22px;
-  border-left: 1.5px dashed #b99b73;
-  text-align: left;
-}
+.timeline { margin: 0; padding-left: 22px; border-left: 1.5px dashed #b99b73; text-align: left; }
 
 .timeline-item {
   position: relative;
   margin-bottom: 10px;
   padding: 10px 14px;
   border: 1px solid #d9c5a7;
-  background: rgba(255, 250, 240, 0.94);
-  box-shadow: 0 7px 18px rgba(67, 45, 29, 0.09);
+  background: rgba(255, 250, 240, 0.95);
+  box-shadow: 0 7px 18px rgba(67, 45, 29, 0.12);
 }
 
-.timeline-item:last-child {
-  margin-bottom: 0;
-}
+.timeline-item:last-child { margin-bottom: 0; }
 
 .timeline-dot {
   position: absolute;
@@ -1349,35 +1212,19 @@ body.candlelight-mode .bookmark-name {
   letter-spacing: 1px;
 }
 
-.timeline-item small {
-  color: var(--burgundy);
-  font-size: 8.5px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-}
+.timeline-item small { color: var(--burgundy); font-size: 8.5px; font-weight: 700; letter-spacing: 1.5px; }
+.timeline-item h3 { margin: 3px 0; color: var(--wine); font: 600 17px "Playfair Display", serif; }
+.timeline-item p { margin: 2px 0 0; color: var(--muted); font-size: 11.5px; line-height: 1.45; }
 
-.timeline-item h3 {
-  margin: 3px 0;
-  color: var(--wine);
-  font: 600 17px "Playfair Display", serif;
-}
-
-.timeline-item p {
-  margin: 2px 0 0;
-  color: var(--muted);
-  font-size: 11.5px;
-  line-height: 1.45;
-}
-
-/* Toples Pesan Rahasia */
 .jar-widget {
   padding: 10px 14px;
   border: 1px dashed #c9b28d;
-  background: rgba(255, 249, 237, 0.92);
+  background: rgba(255, 249, 237, 0.95);
   text-align: left;
   display: flex;
   align-items: center;
   gap: 10px;
+  box-shadow: 0 6px 16px rgba(67, 45, 29, 0.1);
 }
 
 .jar-btn {
@@ -1394,15 +1241,8 @@ body.candlelight-mode .bookmark-name {
   transition: transform 0.2s ease;
 }
 
-.jar-btn:hover {
-  transform: translateY(-2px);
-}
-
-.jar-note-display {
-  margin: 0;
-  color: var(--brown);
-  font: 14.5px / 1.3 "Caveat", cursive;
-}
+.jar-btn:hover { transform: translateY(-2px); }
+.jar-note-display { margin: 0; color: var(--brown); font: 14.5px / 1.3 "Caveat", cursive; }
 
 .moments-board {
   position: relative;
@@ -1410,8 +1250,8 @@ body.candlelight-mode .bookmark-name {
   border: 1px solid #cbb797;
   outline: 1px dashed rgba(128, 59, 72, 0.25);
   outline-offset: -8px;
-  background: rgba(255, 248, 235, 0.94);
-  box-shadow: 0 15px 34px rgba(67, 45, 29, 0.13);
+  background: rgba(255, 248, 235, 0.96);
+  box-shadow: 0 15px 34px rgba(67, 45, 29, 0.15);
   text-align: left;
 }
 
@@ -1430,78 +1270,18 @@ body.candlelight-mode .bookmark-name {
   background-size: 12px 12px;
 }
 
-.moments-bouquet-card {
-  position: relative;
-  z-index: 1;
-}
+.moments-bouquet-card { position: relative; z-index: 1; }
+.bouquet-header-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.bouquet-badge { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--burgundy); color: #fff9ed; font-size: 14px; }
+.moments-bouquet-card h3 { margin: 0; color: var(--wine); font: 600 19px "Playfair Display", serif; }
 
-.bouquet-header-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 8px;
-}
+.affirmation-list { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 6px; }
+.affirmation-list li { display: flex; align-items: baseline; gap: 8px; padding: 6px 10px; background: rgba(244, 234, 217, 0.6); border-left: 2px solid var(--rose); font-size: 11.5px; line-height: 1.4; }
+.affirmation-list li span { color: var(--burgundy); }
 
-.bouquet-badge {
-  display: inline-grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: var(--burgundy);
-  color: #fff9ed;
-  font-size: 14px;
-}
-
-.moments-bouquet-card h3 {
-  margin: 0;
-  color: var(--wine);
-  font: 600 19px "Playfair Display", serif;
-}
-
-.affirmation-list {
-  list-style: none;
-  margin: 0 0 12px;
-  padding: 0;
-  display: grid;
-  gap: 6px;
-}
-
-.affirmation-list li {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  padding: 6px 10px;
-  background: rgba(244, 234, 217, 0.6);
-  border-left: 2px solid var(--rose);
-  font-size: 11.5px;
-  line-height: 1.4;
-}
-
-.affirmation-list li span {
-  color: var(--burgundy);
-}
-
-/* 3 Kupon Cinta */
-.coupons-section {
-  position: relative;
-  z-index: 1;
-}
-
-.coupons-title {
-  display: block;
-  margin-bottom: 7px;
-  color: var(--rose);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-}
-
-.coupons-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
+.coupons-section { position: relative; z-index: 1; }
+.coupons-title { display: block; margin-bottom: 7px; color: var(--rose); font-size: 9px; font-weight: 700; letter-spacing: 1.5px; }
+.coupons-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 
 .coupon-card {
   position: relative;
@@ -1515,34 +1295,12 @@ body.candlelight-mode .bookmark-name {
   transition: transform 0.2s ease, background 0.2s ease;
 }
 
-.coupon-card:hover {
-  transform: translateY(-2px);
-}
-
-.coupon-card strong {
-  color: var(--wine);
-  font: 600 12px "Playfair Display", serif;
-}
-
-.coupon-card span {
-  color: var(--muted);
-  font-size: 10px;
-}
-
-.coupon-status {
-  font-style: normal;
-  font: 13px "Caveat", cursive;
-  color: var(--burgundy);
-}
-
-.coupon-card.is-claimed {
-  background: #f5e2df;
-  border-color: var(--burgundy);
-}
-
-.coupon-card.is-claimed .coupon-status {
-  font-weight: 700;
-}
+.coupon-card:hover { transform: translateY(-2px); }
+.coupon-card strong { color: var(--wine); font: 600 12px "Playfair Display", serif; }
+.coupon-card span { color: var(--muted); font-size: 10px; }
+.coupon-status { font-style: normal; font: 13px "Caveat", cursive; color: var(--burgundy); }
+.coupon-card.is-claimed { background: #f5e2df; border-color: var(--burgundy); }
+.coupon-card.is-claimed .coupon-status { font-weight: 700; }
 
 .moments-stamp-mark {
   position: absolute;
@@ -1558,13 +1316,10 @@ body.candlelight-mode .bookmark-name {
   pointer-events: none;
 }
 
-.moments-stamp-mark small {
-  display: block;
-  font-size: 6.5px;
-}
+.moments-stamp-mark small { display: block; font-size: 6.5px; }
 
 /* =========================================================
-   LETTER — KERTAS SOBEK VINTAGE, TINTA PENA & AMPLOP SEGEL
+   LETTER
 ========================================================= */
 .letter-card {
   position: relative;
@@ -1574,7 +1329,7 @@ body.candlelight-mode .bookmark-name {
   outline: 1px dashed rgba(120, 85, 51, 0.32);
   outline-offset: -8px;
   background: linear-gradient(180deg, rgba(255, 251, 242, 0.98), rgba(250, 240, 223, 0.96));
-  box-shadow: 0 18px 45px rgba(67, 45, 29, 0.16);
+  box-shadow: 0 18px 45px rgba(67, 45, 29, 0.2);
 }
 
 .deckle-paper::after {
@@ -1589,59 +1344,15 @@ body.candlelight-mode .bookmark-name {
   pointer-events: none;
 }
 
-.letter-tape-l {
-  top: -8px;
-  left: 28px;
-  transform: rotate(-10deg);
-}
+.letter-tape-l { top: -8px; left: 28px; transform: rotate(-10deg); }
+.letter-tape-r { top: -8px; right: 28px; transform: rotate(10deg); }
+.letter-airmail { left: auto; right: 20px; top: 14px; transform: rotate(8deg); }
+.letter-corner-flower { position: absolute; color: rgba(182, 110, 112, 0.45); font-size: 26px; pointer-events: none; }
+.lcf-bl { bottom: 14px; left: 18px; }
+.letter-intro { margin: 0; color: var(--muted); font-size: 13px; }
 
-.letter-tape-r {
-  top: -8px;
-  right: 28px;
-  transform: rotate(10deg);
-}
-
-.letter-airmail {
-  left: auto;
-  right: 20px;
-  top: 14px;
-  transform: rotate(8deg);
-}
-
-.letter-corner-flower {
-  position: absolute;
-  color: rgba(182, 110, 112, 0.45);
-  font-size: 26px;
-  pointer-events: none;
-}
-
-.lcf-bl {
-  bottom: 14px;
-  left: 18px;
-}
-
-.letter-intro {
-  margin: 0;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.envelope-scene {
-  position: relative;
-  width: 190px;
-  height: 118px;
-  margin: 22px auto 14px;
-  perspective: 750px;
-  cursor: pointer;
-}
-
-.envelope-back {
-  position: absolute;
-  inset: 0;
-  border: 1px solid #a77f62;
-  background: #d8b99a;
-  box-shadow: 0 12px 25px var(--shadow);
-}
+.envelope-scene { position: relative; width: 190px; height: 118px; margin: 22px auto 14px; perspective: 750px; cursor: pointer; }
+.envelope-back { position: absolute; inset: 0; border: 1px solid #a77f62; background: #d8b99a; box-shadow: 0 12px 25px var(--shadow); }
 
 .letter-paper {
   position: absolute;
@@ -1662,29 +1373,9 @@ body.candlelight-mode .bookmark-name {
   transition: transform 0.7s ease, bottom 0.7s ease;
 }
 
-.paper-heart {
-  color: var(--burgundy);
-  font-size: 20px;
-}
-
-.envelope-front {
-  position: absolute;
-  z-index: 3;
-  inset: 0;
-  background: #cba98a;
-  clip-path: polygon(0 100%, 0 0, 50% 63%, 100% 0, 100% 100%);
-}
-
-.envelope-flap {
-  position: absolute;
-  z-index: 4;
-  inset: 0 0 auto;
-  height: 72px;
-  background: #bd9978;
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-  transform-origin: top;
-  transition: transform 0.65s ease;
-}
+.paper-heart { color: var(--burgundy); font-size: 20px; }
+.envelope-front { position: absolute; z-index: 3; inset: 0; background: #cba98a; clip-path: polygon(0 100%, 0 0, 50% 63%, 100% 0, 100% 100%); }
+.envelope-flap { position: absolute; z-index: 4; inset: 0 0 auto; height: 72px; background: #bd9978; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transition: transform 0.65s ease; }
 
 .envelope-wax-seal {
   position: absolute;
@@ -1703,68 +1394,17 @@ body.candlelight-mode .bookmark-name {
   transition: opacity 0.35s ease, transform 0.35s ease;
 }
 
-.envelope-scene.opened .envelope-flap {
-  transform: rotateX(180deg);
-  z-index: 0;
-}
+.envelope-scene.opened .envelope-flap { transform: rotateX(180deg); z-index: 0; }
+.envelope-scene.opened .envelope-wax-seal { opacity: 0; transform: translateX(-50%) scale(0.7); }
+.envelope-scene.opened .letter-paper { bottom: 36px; transform: translateY(-16px); }
 
-.envelope-scene.opened .envelope-wax-seal {
-  opacity: 0;
-  transform: translateX(-50%) scale(0.7);
-}
-
-.envelope-scene.opened .letter-paper {
-  bottom: 36px;
-  transform: translateY(-16px);
-}
-
-.envelope-button {
-  padding: 10px 22px;
-  color: var(--brown);
-  border: 1px solid #c9b28d;
-  background: #eee1c9;
-  font: 18px "Caveat", cursive;
-}
-
-.letter-booklet {
-  margin-top: 8px;
-  text-align: left;
-  animation: revealIn 0.55s ease both;
-}
-
-.letter-ribbon-top {
-  text-align: center;
-  color: var(--rose);
-  font-size: 13px;
-  letter-spacing: 4px;
-  margin-bottom: 10px;
-}
-
-.letter-title {
-  margin: 0 0 12px;
-  color: var(--burgundy);
-  font: 600 clamp(20px, 2.3vw, 25px) / 1.25 "Playfair Display", serif;
-  text-align: center;
-}
-
-.ink-reveal {
-  animation: inkSpread 1.6s ease both;
-}
-
-.letter-sheet p {
-  margin: 0 0 13px;
-  color: #5c4534;
-  font: clamp(13.5px, 1.45vw, 15.5px) / 1.72 "Cormorant Garamond", "Playfair Display", serif;
-  font-weight: 500;
-}
-
-.letter-sheet .signature {
-  margin-top: 14px;
-  margin-bottom: 4px;
-  color: var(--burgundy);
-  font: italic 600 24px "Caveat", cursive;
-  text-align: right;
-}
+.envelope-button { padding: 10px 22px; color: var(--brown); border: 1px solid #c9b28d; background: #eee1c9; font: 18px "Caveat", cursive; }
+.letter-booklet { margin-top: 8px; text-align: left; animation: revealIn 0.55s ease both; }
+.letter-ribbon-top { text-align: center; color: var(--rose); font-size: 13px; letter-spacing: 4px; margin-bottom: 10px; }
+.letter-title { margin: 0 0 12px; color: var(--burgundy); font: 600 clamp(20px, 2.3vw, 25px) / 1.25 "Playfair Display", serif; text-align: center; }
+.ink-reveal { animation: inkSpread 1.6s ease both; }
+.letter-sheet p { margin: 0 0 13px; color: #5c4534; font: clamp(13.5px, 1.45vw, 15.5px) / 1.72 "Cormorant Garamond", "Playfair Display", serif; font-weight: 500; }
+.letter-sheet .signature { margin-top: 14px; margin-bottom: 4px; color: var(--burgundy); font: italic 600 24px "Caveat", cursive; text-align: right; }
 
 .letter-sheet-controls {
   display: flex;
@@ -1777,48 +1417,16 @@ body.candlelight-mode .bookmark-name {
   border-top: 1px dashed #cdb493;
 }
 
-.small-button {
-  padding: 6px 12px;
-  color: var(--burgundy);
-  border: 1px solid #c9b28d;
-  background: rgba(255, 249, 237, 0.94);
-  font: 15px "Caveat", cursive;
-}
-
-.small-button:disabled {
-  opacity: 0.35;
-  cursor: default;
-}
-
-.letter-sheet-indicator {
-  color: var(--muted);
-  font: 15px "Caveat", cursive;
-}
-
-.letter-close-btn {
-  margin-left: auto;
-  color: var(--brown);
-}
+.small-button { padding: 6px 12px; color: var(--burgundy); border: 1px solid #c9b28d; background: rgba(255, 249, 237, 0.94); font: 15px "Caveat", cursive; }
+.small-button:disabled { opacity: 0.35; cursor: default; }
+.letter-sheet-indicator { color: var(--muted); font: 15px "Caveat", cursive; }
+.letter-close-btn { margin-left: auto; color: var(--brown); }
 
 /* =========================================================
-   OUR SONG — KASET, VINYL, SOUNDWAVE & LINER NOTE
+   OUR SONG
 ========================================================= */
-.song-layout {
-  display: grid;
-  width: min(940px, 100%);
-  grid-template-columns: 1fr 1fr;
-  gap: 44px;
-  align-items: center;
-  text-align: left;
-}
-
-.song-art-wrap {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-}
+.song-layout { display: grid; width: min(940px, 100%); grid-template-columns: 1fr 1fr; gap: 44px; align-items: center; text-align: left; }
+.song-art-wrap { position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; }
 
 .song-art {
   position: relative;
@@ -1831,7 +1439,7 @@ body.candlelight-mode .bookmark-name {
   gap: 10px;
   border: 1px solid #d4bba0;
   background: radial-gradient(circle at 50% 45%, #fff9ec, #ead6c2);
-  box-shadow: 0 20px 45px rgba(67, 45, 29, 0.16);
+  box-shadow: 0 20px 45px rgba(67, 45, 29, 0.18);
   transform: rotate(-3deg);
   animation: cassetteFloat 6s ease-in-out infinite;
 }
@@ -1849,220 +1457,54 @@ body.candlelight-mode .bookmark-name {
   box-shadow: 0 8px 18px rgba(47, 35, 38, 0.3);
 }
 
-.vinyl-center {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--burgundy);
-  color: #fff9ed;
-  display: grid;
-  place-items: center;
-  font-size: 11px;
-}
+.vinyl-center { width: 26px; height: 26px; border-radius: 50%; background: var(--burgundy); color: #fff9ed; display: grid; place-items: center; font-size: 11px; }
+.song-art.is-playing .vinyl-peek, .song-art.is-playing .reel { animation: slowTurn 4s linear infinite; }
 
-.song-art.is-playing .vinyl-peek,
-.song-art.is-playing .reel {
-  animation: slowTurn 4s linear infinite;
-}
+.cassette { width: 88%; padding: 14px; border: 1px solid #aaa58d; border-radius: 12px; background: linear-gradient(145deg, #e8e6d5, #c7c6b0); box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.8), 0 10px 20px rgba(55, 45, 35, 0.2); }
+.cassette-top, .cassette-bottom { display: flex; justify-content: space-between; color: #6f705e; font-size: 8px; font-weight: 700; letter-spacing: 2px; }
+.cassette-label-strip { margin-top: 6px; padding: 3px 8px; background: #fbf5e6; border-radius: 3px; color: var(--burgundy); font: 14px "Caveat", cursive; text-align: center; }
+.cassette-window { display: flex; height: 50px; margin: 10px 0; padding: 8px 14px; align-items: center; justify-content: space-between; border: 1px solid #9a9988; border-radius: 5px; background: #b9b8a4; }
+.reel { width: 28px; height: 28px; border: 5px dotted #777767; border-radius: 50%; background: #e4e0ca; }
+.tape-line { width: 38%; height: 3px; background: #777767; }
 
-.cassette {
-  width: 88%;
-  padding: 14px;
-  border: 1px solid #aaa58d;
-  border-radius: 12px;
-  background: linear-gradient(145deg, #e8e6d5, #c7c6b0);
-  box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.8), 0 10px 20px rgba(55, 45, 35, 0.2);
-}
-
-.cassette-top,
-.cassette-bottom {
-  display: flex;
-  justify-content: space-between;
-  color: #6f705e;
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: 2px;
-}
-
-.cassette-label-strip {
-  margin-top: 6px;
-  padding: 3px 8px;
-  background: #fbf5e6;
-  border-radius: 3px;
-  color: var(--burgundy);
-  font: 14px "Caveat", cursive;
-  text-align: center;
-}
-
-.cassette-window {
-  display: flex;
-  height: 50px;
-  margin: 10px 0;
-  padding: 8px 14px;
-  align-items: center;
-  justify-content: space-between;
-  border: 1px solid #9a9988;
-  border-radius: 5px;
-  background: #b9b8a4;
-}
-
-.reel {
-  width: 28px;
-  height: 28px;
-  border: 5px dotted #777767;
-  border-radius: 50%;
-  background: #e4e0ca;
-}
-
-.tape-line {
-  width: 38%;
-  height: 3px;
-  background: #777767;
-}
-
-/* Soundwave Vintage */
-.soundwave {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 4px;
-  height: 18px;
-}
-
-.soundwave span {
-  display: block;
-  width: 3px;
-  height: 4px;
-  border-radius: 2px;
-  background: var(--burgundy);
-  opacity: 0.45;
-  transition: height 0.2s ease;
-}
-
-.song-art.is-playing .soundwave span {
-  opacity: 0.9;
-  animation: waveBounce 0.9s ease-in-out infinite alternate;
-}
-
+.soundwave { display: flex; align-items: flex-end; justify-content: center; gap: 4px; height: 18px; }
+.soundwave span { display: block; width: 3px; height: 4px; border-radius: 2px; background: var(--burgundy); opacity: 0.45; }
+.song-art.is-playing .soundwave span { opacity: 0.9; animation: waveBounce 0.9s ease-in-out infinite alternate; }
 .song-art.is-playing .soundwave span:nth-child(2n) { animation-delay: 0.15s; }
 .song-art.is-playing .soundwave span:nth-child(3n) { animation-delay: 0.3s; }
 .song-art.is-playing .soundwave span:nth-child(4n) { animation-delay: 0.45s; }
-.song-art.is-playing .soundwave span:nth-child(5n) { animation-delay: 0.6s; }
 
-.liner-note {
-  width: min(310px, 85%);
-  padding: 9px 14px;
-  border: 1px solid #d4bba0;
-  background: rgba(255, 249, 237, 0.95);
-  box-shadow: 0 6px 16px rgba(67, 45, 29, 0.08);
-  transform: rotate(1.5deg);
+.liner-note { width: min(310px, 85%); padding: 9px 14px; border: 1px solid #d4bba0; background: rgba(255, 249, 237, 0.95); box-shadow: 0 6px 16px rgba(67, 45, 29, 0.1); transform: rotate(1.5deg); }
+.liner-note small { color: var(--rose); font-size: 8px; font-weight: 700; letter-spacing: 2px; }
+.liner-note p { margin: 3px 0 0; color: var(--brown); font: 16px / 1.35 "Caveat", cursive; }
+
+.cassette-flower { position: absolute; color: var(--rose); font-size: 36px; animation: flowerFloat 5s ease-in-out infinite; }
+.flower-one { top: 10px; right: 5%; }
+.flower-two { bottom: 42px; left: 4%; animation-delay: 1.5s; }
+
+.song-info {
+  padding: 20px 22px;
+  border-radius: 8px;
+  background: rgba(255, 249, 237, 0.88);
+  border: 1px solid rgba(207, 184, 152, 0.65);
+  box-shadow: 0 12px 28px rgba(68, 38, 28, 0.12);
 }
 
-.liner-note small {
-  color: var(--rose);
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: 2px;
-}
+.song-player-card { display: grid; grid-template-columns: 1fr 44px; gap: 10px; align-items: center; margin-top: 14px; padding: 14px; border: 1px solid #c9b28d; background: rgba(255, 252, 245, 0.96); }
+.track-name strong, .track-name small { display: block; }
+.track-name strong { color: var(--wine); font-size: 14px; }
+.track-name small { margin-top: 3px; color: var(--muted); font-size: 11px; }
+.play-button { display: grid; width: 40px; height: 40px; place-items: center; color: #fff9ed; border: 0; border-radius: 50%; background: var(--burgundy); }
+.audio-progress, .audio-times { grid-column: 1 / 3; }
 
-.liner-note p {
-  margin: 3px 0 0;
-  color: var(--brown);
-  font: 16px / 1.35 "Caveat", cursive;
-}
-
-.cassette-flower {
-  position: absolute;
-  color: var(--rose);
-  font-size: 36px;
-  animation: flowerFloat 5s ease-in-out infinite;
-}
-
-.flower-one {
-  top: 10px;
-  right: 5%;
-}
-
-.flower-two {
-  bottom: 42px;
-  left: 4%;
-  animation-delay: 1.5s;
-}
-
-.song-player-card {
-  display: grid;
-  grid-template-columns: 1fr 44px;
-  gap: 10px;
-  align-items: center;
-  margin-top: 16px;
-  padding: 15px;
-  border: 1px solid #c9b28d;
-  background: rgba(255, 249, 237, 0.95);
-  box-shadow: 0 10px 25px rgba(67, 45, 29, 0.1);
-}
-
-.track-name strong,
-.track-name small {
-  display: block;
-}
-
-.track-name strong {
-  color: var(--wine);
-  font-size: 14px;
-}
-
-.track-name small {
-  margin-top: 3px;
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.play-button {
-  display: grid;
-  width: 40px;
-  height: 40px;
-  place-items: center;
-  color: #fff9ed;
-  border: 0;
-  border-radius: 50%;
-  background: var(--burgundy);
-}
-
-.audio-progress,
-.audio-times {
-  grid-column: 1 / 3;
-}
-
-.lyric-quote-card {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 12px;
-  padding: 9px 13px;
-  border-left: 2.5px solid var(--burgundy);
-  background: rgba(255, 249, 237, 0.85);
-}
-
-.lyric-mark {
-  color: var(--burgundy);
-  font-size: 18px;
-}
-
-.lyric-quote-card p {
-  margin: 0;
-  color: var(--brown);
-  font: italic 17px "Caveat", cursive;
-}
+.lyric-quote-card { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 9px 13px; border-left: 2.5px solid var(--burgundy); background: rgba(244, 234, 217, 0.7); }
+.lyric-mark { color: var(--burgundy); font-size: 18px; }
+.lyric-quote-card p { margin: 0; color: var(--brown); font: italic 17px "Caveat", cursive; }
 
 /* =========================================================
-   OUR TIME — TANGGAL SPESIAL + TIUP LILIN + BUKET BUNGA
+   OUR TIME
 ========================================================= */
-.time-cards-grid {
-  display: grid;
-  width: min(880px, 100%);
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-}
+.time-cards-grid { display: grid; width: min(880px, 100%); grid-template-columns: 1fr 1fr; gap: 20px; }
 
 .time-card {
   position: relative;
@@ -2070,62 +1512,18 @@ body.candlelight-mode .bookmark-name {
   border: 1px solid #cfb898;
   outline: 1px dashed rgba(128, 59, 72, 0.25);
   outline-offset: -8px;
-  background: rgba(255, 249, 237, 0.95);
-  box-shadow: 0 14px 32px rgba(67, 45, 29, 0.12);
+  background: rgba(255, 249, 237, 0.96);
+  box-shadow: 0 14px 32px rgba(67, 45, 29, 0.14);
 }
 
-.time-wax {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  margin: 0 auto 8px;
-  border-radius: 50%;
-  color: #fff9ed;
-  background: var(--burgundy);
-  font-size: 15px;
-}
+.time-wax { display: grid; place-items: center; width: 34px; height: 34px; margin: 0 auto 8px; border-radius: 50%; color: #fff9ed; background: var(--burgundy); font-size: 15px; }
+.time-kicker { color: var(--rose); font-size: 9px; font-weight: 700; letter-spacing: 2px; }
+.time-card h3 { margin: 5px 0 3px; color: var(--wine); font: 600 clamp(21px, 2.5vw, 27px) "Playfair Display", serif; }
+.time-sub { margin: 0 0 12px; color: var(--muted); font-size: 12px; }
+.time-counter-box { padding: 10px 12px; border: 1px solid #decbb0; background: #f8eedc; color: var(--burgundy); font: 600 clamp(13.5px, 1.6vw, 16.5px) "Playfair Display", serif; }
+.time-extra { margin: 8px 0 0; color: var(--brown); font: 16px "Caveat", cursive; }
 
-.time-kicker {
-  color: var(--rose);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 2px;
-}
-
-.time-card h3 {
-  margin: 5px 0 3px;
-  color: var(--wine);
-  font: 600 clamp(21px, 2.5vw, 27px) "Playfair Display", serif;
-}
-
-.time-sub {
-  margin: 0 0 12px;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.time-counter-box {
-  padding: 10px 12px;
-  border: 1px solid #decbb0;
-  background: #f8eedc;
-  color: var(--burgundy);
-  font: 600 clamp(13.5px, 1.6vw, 16.5px) "Playfair Display", serif;
-}
-
-.time-extra {
-  margin: 8px 0 0;
-  color: var(--brown);
-  font: 16px "Caveat", cursive;
-}
-
-.time-interactive-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 14px;
-  margin-top: 16px;
-}
+.time-interactive-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 16px; }
 
 .cake-wish-btn,
 .bouquet-gift-btn {
@@ -2135,61 +1533,35 @@ body.candlelight-mode .bookmark-name {
   padding: 9px 16px;
   border: 1px solid #cfa98a;
   border-radius: 30px;
-  background: rgba(255, 249, 237, 0.95);
-  box-shadow: 0 7px 18px rgba(67, 45, 29, 0.12);
+  background: rgba(255, 249, 237, 0.96);
+  box-shadow: 0 7px 18px rgba(67, 45, 29, 0.14);
   color: var(--burgundy);
   font: 17px "Caveat", cursive;
   transition: transform 0.25s ease;
 }
 
 .cake-wish-btn:hover,
-.bouquet-gift-btn:hover {
-  transform: translateY(-3px) scale(1.03);
-}
+.bouquet-gift-btn:hover { transform: translateY(-3px) scale(1.03); }
 
-.cake-graphic {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-}
-
-.candle-flame {
-  position: absolute;
-  top: -11px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 12px;
-  animation: flameFlicker 0.65s ease-in-out infinite alternate;
-}
-
-.candle-smoke {
-  position: absolute;
-  top: -14px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 12px;
-  animation: smokeRise 1.1s ease-out forwards;
-}
-
-.bouquet-gift-btn.is-bloomed .bouquet-emoji {
-  transform: scale(1.35) rotate(-8deg);
-  display: inline-block;
-  transition: transform 0.4s ease;
-}
+.cake-graphic { position: relative; display: inline-flex; align-items: center; }
+.candle-flame { position: absolute; top: -11px; left: 50%; transform: translateX(-50%); font-size: 12px; animation: flameFlicker 0.65s ease-in-out infinite alternate; }
 
 .timeline-ending {
   margin: 12px 0 0;
+  padding: 4px 14px;
+  border-radius: 20px;
+  background: rgba(255, 249, 237, 0.84);
   color: var(--burgundy);
   font: italic 20px "Caveat", cursive;
 }
 
 /* =========================================================
-   EFEK LATAR: CAHAYA EMAS, HATI, KELOPAK & JEJAK SENTUHAN
+   EFEK LATAR & BUNGA SENTUHAN LAYAR
 ========================================================= */
 #dust-layer,
 #floating-hearts,
 #petal-layer,
-#trail-layer {
+#touch-flower-layer {
   position: fixed;
   z-index: 4;
   inset: 0;
@@ -2197,9 +1569,7 @@ body.candlelight-mode .bookmark-name {
   pointer-events: none;
 }
 
-#trail-layer {
-  z-index: 165;
-}
+#touch-flower-layer { z-index: 190; }
 
 .dust-mote {
   position: absolute;
@@ -2209,25 +1579,14 @@ body.candlelight-mode .bookmark-name {
   animation: dustDrift linear forwards;
 }
 
-.heart-float {
-  position: absolute;
-  bottom: -35px;
-  color: rgba(128, 59, 72, 0.55);
-  animation: rise linear forwards;
-}
+.heart-float { position: absolute; bottom: -35px; color: rgba(128, 59, 72, 0.6); animation: rise linear forwards; }
+.petal { position: absolute; top: -35px; color: rgba(182, 110, 112, 0.68); animation: petalFall linear forwards; }
 
-.petal {
-  position: absolute;
-  top: -35px;
-  color: rgba(182, 110, 112, 0.6);
-  animation: petalFall linear forwards;
-}
-
-.trail-spark {
+.touch-fly-piece {
   position: fixed;
   pointer-events: none;
-  color: var(--rose);
-  animation: trailFade 0.85s ease-out forwards;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 3px 6px rgba(84, 41, 52, 0.18));
 }
 
 footer {
@@ -2236,7 +1595,7 @@ footer {
   left: 50%;
   transform: translateX(-50%);
   z-index: 6;
-  color: rgba(112, 83, 64, 0.78);
+  color: rgba(112, 83, 64, 0.85);
   font: 12px "Caveat", cursive;
   pointer-events: none;
   white-space: nowrap;
@@ -2245,508 +1604,136 @@ footer {
 /* =========================================================
    KEYFRAMES
 ========================================================= */
-@keyframes bgSlideLeft {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-@keyframes bgSlideRight {
-  from { transform: translateX(-50%); }
-  to { transform: translateX(0); }
-}
-
-@keyframes shutterFlash {
-  0% { opacity: 0.92; }
-  100% { opacity: 0; }
-}
-
-@keyframes dustDrift {
-  0% { transform: translate(0, 0) scale(0.6); opacity: 0; }
-  25% { opacity: 0.85; }
-  100% { transform: translate(var(--dx), var(--dy)) scale(1.1); opacity: 0; }
-}
-
-@keyframes trailFade {
-  0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.7) rotate(0deg); }
-  100% { opacity: 0; transform: translate(-50%, calc(-50% - 26px)) scale(1.25) rotate(45deg); }
-}
-
-@keyframes rise {
-  0% { transform: translate(0, 0) scale(0.7); opacity: 0; }
-  15% { opacity: 0.75; }
-  100% { transform: translate(var(--drift), -110vh) rotate(35deg); opacity: 0; }
-}
-
-@keyframes petalFall {
-  0% { transform: translateY(-5vh) rotate(0deg); opacity: 0; }
-  12% { opacity: 0.75; }
-  100% { transform: translate(65px, 110vh) rotate(360deg); opacity: 0; }
-}
-
-@keyframes bookPageEnter {
-  from { opacity: 0; transform: rotateY(-10deg) translateX(24px) scale(0.97); }
-  to { opacity: 1; transform: rotateY(0deg) translateX(0) scale(1); }
-}
-
-@keyframes bookPageLeave {
-  to { opacity: 0; transform: rotateY(8deg) translateX(-18px) scale(0.98); }
-}
-
-@keyframes revealIn {
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes inkSpread {
-  from { opacity: 0; filter: blur(2.5px); letter-spacing: 0.04em; }
-  to { opacity: 1; filter: blur(0); letter-spacing: normal; }
-}
-
-@keyframes photoSway {
-  0%, 100% { transform: rotate(var(--tilt, -2deg)) translateY(0); }
-  50% { transform: rotate(calc(var(--tilt, -2deg) * -0.5)) translateY(-4px); }
-}
-
-@keyframes flowerFloat {
-  0%, 100% { transform: translateY(0) rotate(-4deg); }
-  50% { transform: translateY(-12px) rotate(6deg); }
-}
-
-@keyframes cardArrive {
-  from { opacity: 0; transform: translateY(18px) scale(0.97); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-@keyframes slowTurn {
-  to { transform: rotate(360deg); }
-}
-
-@keyframes cassetteFloat {
-  0%, 100% { transform: rotate(-3deg) translateY(0); }
-  50% { transform: rotate(2deg) translateY(-8px); }
-}
-
-@keyframes waveBounce {
-  from { height: 4px; }
-  to { height: 17px; }
-}
-
-@keyframes flameFlicker {
-  from { transform: translateX(-50%) scale(0.92) rotate(-5deg); }
-  to { transform: translateX(-50%) scale(1.1) rotate(5deg); }
-}
-
-@keyframes smokeRise {
-  0% { opacity: 0.9; transform: translateX(-50%) translateY(0) scale(0.8); }
-  100% { opacity: 0; transform: translateX(-50%) translateY(-18px) scale(1.4); }
-}
-
-@keyframes gentleTextGlow {
-  0%, 100% { text-shadow: 0 2px 10px rgba(128, 59, 72, 0.06); }
-  50% { text-shadow: 0 4px 18px rgba(182, 110, 112, 0.22); }
-}
+@keyframes bgSlideLeft { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes bgSlideRight { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@keyframes shutterFlash { 0% { opacity: 0.92; } 100% { opacity: 0; } }
+@keyframes dustDrift { 0% { transform: translate(0, 0) scale(0.6); opacity: 0; } 25% { opacity: 0.85; } 100% { transform: translate(var(--dx), var(--dy)) scale(1.1); opacity: 0; } }
+@keyframes rise { 0% { transform: translate(0, 0) scale(0.7); opacity: 0; } 15% { opacity: 0.75; } 100% { transform: translate(var(--drift), -110vh) rotate(35deg); opacity: 0; } }
+@keyframes petalFall { 0% { transform: translateY(-5vh) rotate(0deg); opacity: 0; } 12% { opacity: 0.75; } 100% { transform: translate(65px, 110vh) rotate(360deg); opacity: 0; } }
+@keyframes bookPageEnter { from { opacity: 0; transform: rotateY(-10deg) translateX(24px) scale(0.97); } to { opacity: 1; transform: rotateY(0deg) translateX(0) scale(1); } }
+@keyframes bookPageLeave { to { opacity: 0; transform: rotateY(8deg) translateX(-18px) scale(0.98); } }
+@keyframes revealIn { to { opacity: 1; transform: translateY(0); } }
+@keyframes inkSpread { from { opacity: 0; filter: blur(2.5px); letter-spacing: 0.04em; } to { opacity: 1; filter: blur(0); letter-spacing: normal; } }
+@keyframes photoSway { 0%, 100% { transform: rotate(var(--tilt, -2deg)) translateY(0); } 50% { transform: rotate(calc(var(--tilt, -2deg) * -0.5)) translateY(-4px); } }
+@keyframes flowerFloat { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-12px) rotate(6deg); } }
+@keyframes cardArrive { from { opacity: 0; transform: translateY(18px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes slowTurn { to { transform: rotate(360deg); } }
+@keyframes cassetteFloat { 0%, 100% { transform: rotate(-3deg) translateY(0); } 50% { transform: rotate(2deg) translateY(-8px); } }
+@keyframes waveBounce { from { height: 4px; } to { height: 17px; } }
+@keyframes flameFlicker { from { transform: translateX(-50%) scale(0.92) rotate(-5deg); } to { transform: translateX(-50%) scale(1.1) rotate(5deg); } }
+@keyframes svgFlameDance { from { transform: scale(0.95) rotate(-3deg); } to { transform: scale(1.06) rotate(3deg); } }
+@keyframes svgSmokeRise { 0% { opacity: 0.85; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-22px); } }
+@keyframes gentleTextGlow { 0%, 100% { text-shadow: 0 2px 10px rgba(128, 59, 72, 0.06); } 50% { text-shadow: 0 4px 18px rgba(182, 110, 112, 0.22); } }
 
 /* =========================================================
    RESPONSIVE TABLET & MOBILE
 ========================================================= */
 @media (max-width: 860px) {
-  .home-layout {
-    gap: 24px;
-  }
-
-  .moments-scrapbook {
-    gap: 14px;
-  }
-
-  .tag-left {
-    left: -30px;
-  }
-
-  .tag-right {
-    right: -30px;
-  }
+  .home-layout { gap: 24px; }
+  .moments-scrapbook { gap: 14px; }
+  .tag-left { left: -30px; }
+  .tag-right { right: -30px; }
 }
 
 @media (max-width: 650px) {
-  .vintage-bg-photo {
-    padding: 4px 4px 10px;
-  }
-
-  .vintage-bg-photo img {
-    height: clamp(64px, 10.5vh, 92px);
-  }
-
-  .top-right-dock {
-    top: 8px;
-    right: 10px;
-    gap: 6px;
-  }
-
-  .candle-toggle {
-    width: 28px;
-    height: 28px;
-    font-size: 12px;
-  }
-
-  .global-player {
-    width: min(200px, calc(100vw - 56px));
-    padding: 5px 8px;
-    gap: 7px;
-  }
-
-  .global-play {
-    width: 24px;
-    height: 24px;
-    font-size: 9px;
-  }
-
-  .global-track-line strong {
-    font-size: 10px;
-  }
-
-  .global-track-line span,
-  .global-times {
-    font-size: 8px;
-  }
-
-  .page {
-    padding: 50px 4% 12px;
-  }
-
-  .page-bottom {
-    margin-top: 6px;
-    gap: 6px;
-  }
-
-  .page-spacer {
-    display: none;
-  }
-
-  .page-button {
-    min-width: 100px;
-    padding: 8px 11px;
-    font-size: 14.5px;
-  }
-
-  .page-bookmark {
-    padding: 3px 9px;
-    font-size: 12.5px;
-  }
-
-  .home-layout {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .hero-content {
-    text-align: center;
-  }
-
-  .hero-content h1 {
-    font-size: clamp(27px, 7.8vw, 37px);
-  }
-
-  .hero-copy {
-    margin: 7px auto;
-    font-size: 11.5px;
-  }
-
-  .home-hint {
-    margin: 4px 0;
-    font-size: 15px;
-  }
-
-  .hero-photo {
-    max-width: 156px;
-    padding: 7px 7px 21px;
-  }
-
-  .hero-photo .photo-frame-inner {
-    max-height: 23vh;
-  }
-
-  .hero-photo figcaption {
-    font-size: 13.5px;
-  }
-
-  .tag-left {
-    top: 18%;
-    left: -42px;
-    font-size: 12px;
-    padding: 4px 7px;
-  }
-
-  .tag-right {
-    right: -42px;
-    bottom: 14%;
-    font-size: 12px;
-    padding: 4px 7px;
-  }
-
-  .page-heading {
-    margin-bottom: 6px;
-  }
-
-  .page-heading h2 {
-    font-size: 25px;
-  }
-
-  .page-heading > p:last-child {
-    font-size: 10px;
-  }
-
-  .memories-gallery {
-    gap: 9px 10px;
-  }
-
-  .scrap-frame,
-  .scrap-frame.is-portrait,
-  .scrap-frame.is-landscape,
-  .scrap-frame.is-square {
-    max-width: 44vw;
-    padding: 5px 5px 18px;
-  }
-
-  .scrap-frame.is-landscape {
-    max-width: 46vw;
-  }
-
-  .photo-frame-inner {
-    max-height: clamp(74px, 16vh, 128px);
-  }
-
-  .scrap-frame.is-landscape .photo-frame-inner {
-    max-height: clamp(66px, 13.5vh, 110px);
-  }
-
-  .scrap-frame figcaption {
-    font-size: 12.5px;
-    padding-top: 4px;
-  }
-
-  .moments-scrapbook {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-
-  .moments-left-col {
-    gap: 7px;
-  }
-
-  .timeline {
-    padding-left: 16px;
-  }
-
-  .timeline-item {
-    margin-bottom: 6px;
-    padding: 6px 10px;
-  }
-
-  .timeline-dot {
-    left: -27px;
-    width: 17px;
-    height: 17px;
-    font-size: 8.5px;
-  }
-
-  .timeline-item h3 {
-    font-size: 14px;
-  }
-
-  .timeline-item p {
-    font-size: 10px;
-  }
-
-  .jar-widget {
-    padding: 6px 9px;
-    gap: 7px;
-  }
-
-  .jar-btn {
-    padding: 5px 8px;
-    font-size: 13px;
-  }
-
-  .jar-note-display {
-    font-size: 12.5px;
-  }
-
-  .moments-board {
-    padding: 10px 11px;
-  }
-
-  .moments-bouquet-card h3 {
-    font-size: 15.5px;
-  }
-
-  .affirmation-list {
-    gap: 4px;
-    margin-bottom: 8px;
-  }
-
-  .affirmation-list li {
-    font-size: 10px;
-    padding: 4px 7px;
-  }
-
-  .coupons-grid {
-    gap: 5px;
-  }
-
-  .coupon-card {
-    padding: 5px 4px;
-  }
-
-  .coupon-card strong {
-    font-size: 10.5px;
-  }
-
-  .coupon-card span {
-    font-size: 8.5px;
-  }
-
-  .coupon-status {
-    font-size: 11px;
-  }
-
-  .letter-card {
-    padding: 15px 14px;
-  }
-
-  .letter-airmail {
-    display: none;
-  }
-
-  .letter-title {
-    font-size: 18px;
-    margin-bottom: 8px;
-  }
-
-  .letter-sheet p {
-    font-size: 13.5px;
-    line-height: 1.54;
-    margin-bottom: 9px;
-  }
-
-  .letter-sheet .signature {
-    font-size: 20px;
-  }
-
-  .song-layout {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    text-align: center;
-  }
-
-  .song-art {
-    width: min(185px, 50vw);
-    padding: 12px 12px 9px;
-  }
-
-  .vinyl-peek {
-    width: 54px;
-    height: 54px;
-    top: -12px;
-    right: -12px;
-  }
-
-  .cassette {
-    padding: 9px;
-  }
-
-  .cassette-window {
-    height: 36px;
-    margin: 6px 0;
-  }
-
-  .reel {
-    width: 20px;
-    height: 20px;
-  }
-
-  .liner-note {
-    padding: 6px 10px;
-  }
-
-  .liner-note p {
-    font-size: 13.5px;
-  }
-
-  .song-player-card {
-    padding: 10px;
-    margin-top: 8px;
-  }
-
-  .lyric-quote-card {
-    padding: 6px 10px;
-    margin-top: 8px;
-  }
-
-  .lyric-quote-card p {
-    font-size: 14px;
-  }
-
-  .time-cards-grid {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-
-  .time-card {
-    padding: 12px 13px;
-  }
-
-  .time-card h3 {
-    font-size: 19px;
-  }
-
-  .time-counter-box {
-    font-size: 12.5px;
-    padding: 7px;
-  }
-
-  .time-interactive-row {
-    gap: 8px;
-    margin-top: 10px;
-  }
-
-  .cake-wish-btn,
-  .bouquet-gift-btn {
-    padding: 7px 12px;
-    font-size: 14px;
-  }
-
-  .timeline-ending {
-    font-size: 16px;
-    margin-top: 8px;
-  }
-
-  footer {
-    display: none;
-  }
+  .vintage-bg-photo { padding: 4px 4px 10px; }
+  .vintage-bg-photo img { height: clamp(66px, 11vh, 96px); }
+
+  .top-right-dock { top: 8px; right: 10px; gap: 6px; }
+  .candle-toggle { width: 28px; height: 28px; font-size: 12px; }
+  .global-player { width: min(200px, calc(100vw - 56px)); padding: 5px 8px; gap: 7px; }
+  .global-play { width: 24px; height: 24px; font-size: 9px; }
+  .global-track-line strong { font-size: 10px; }
+  .global-track-line span, .global-times { font-size: 8px; }
+
+  .page { padding: 50px 4% 12px; }
+  .page-bottom { margin-top: 6px; gap: 6px; }
+  .page-spacer { display: none; }
+  .page-button { min-width: 100px; padding: 8px 11px; font-size: 14.5px; }
+  .page-bookmark { padding: 3px 9px; font-size: 12.5px; }
+
+  .home-layout { display: flex; flex-direction: column; gap: 10px; }
+  .hero-content { text-align: center; padding: 14px 14px; }
+  .hero-content h1 { font-size: clamp(26px, 7.6vw, 35px); }
+  .hero-copy { margin: 6px auto; font-size: 11.5px; }
+  .home-hint { margin: 4px 0 0; font-size: 14.5px; }
+
+  .hero-photo { max-width: 150px; padding: 6px 6px 20px; }
+  .hero-photo .photo-frame-inner { max-height: 22vh; }
+  .hero-photo figcaption { font-size: 13px; }
+  .tag-left { top: 18%; left: -40px; font-size: 11.5px; padding: 4px 7px; }
+  .tag-right { right: -40px; bottom: 14%; font-size: 11.5px; padding: 4px 7px; }
+
+  .page-heading { margin-bottom: 6px; padding: 6px 14px; }
+  .page-heading h2 { font-size: 24px; }
+  .page-heading > p:last-child { font-size: 10px; }
+
+  .memories-gallery { gap: 9px 10px; }
+  .scrap-frame, .scrap-frame.is-portrait, .scrap-frame.is-landscape, .scrap-frame.is-square { max-width: 44vw; padding: 5px 5px 18px; }
+  .scrap-frame.is-landscape { max-width: 46vw; }
+  .photo-frame-inner { max-height: clamp(74px, 16vh, 128px); }
+  .scrap-frame.is-landscape .photo-frame-inner { max-height: clamp(66px, 13.5vh, 110px); }
+  .scrap-frame figcaption { font-size: 12.5px; padding-top: 4px; }
+
+  .moments-scrapbook { grid-template-columns: 1fr; gap: 8px; }
+  .moments-left-col { gap: 7px; }
+  .timeline { padding-left: 16px; }
+  .timeline-item { margin-bottom: 6px; padding: 6px 10px; }
+  .timeline-dot { left: -27px; width: 17px; height: 17px; font-size: 8.5px; }
+  .timeline-item h3 { font-size: 14px; }
+  .timeline-item p { font-size: 10px; }
+
+  .jar-widget { padding: 6px 9px; gap: 7px; }
+  .jar-btn { padding: 5px 8px; font-size: 13px; }
+  .jar-note-display { font-size: 12.5px; }
+
+  .moments-board { padding: 10px 11px; }
+  .moments-bouquet-card h3 { font-size: 15.5px; }
+  .affirmation-list { gap: 4px; margin-bottom: 8px; }
+  .affirmation-list li { font-size: 10px; padding: 4px 7px; }
+  .coupons-grid { gap: 5px; }
+  .coupon-card { padding: 5px 4px; }
+  .coupon-card strong { font-size: 10.5px; }
+  .coupon-card span { font-size: 8.5px; }
+  .coupon-status { font-size: 11px; }
+
+  .letter-card { padding: 15px 14px; }
+  .letter-airmail { display: none; }
+  .letter-title { font-size: 18px; margin-bottom: 8px; }
+  .letter-sheet p { font-size: 13.5px; line-height: 1.54; margin-bottom: 9px; }
+  .letter-sheet .signature { font-size: 20px; }
+
+  .song-layout { display: flex; flex-direction: column; gap: 10px; text-align: center; }
+  .song-art { width: min(180px, 48vw); padding: 12px 12px 9px; }
+  .vinyl-peek { width: 52px; height: 52px; top: -12px; right: -12px; }
+  .cassette { padding: 9px; }
+  .cassette-window { height: 34px; margin: 6px 0; }
+  .reel { width: 19px; height: 19px; }
+  .liner-note { padding: 6px 10px; }
+  .liner-note p { font-size: 13px; }
+  .song-info { padding: 12px 14px; }
+  .song-player-card { padding: 10px; margin-top: 8px; }
+  .lyric-quote-card { padding: 6px 10px; margin-top: 8px; }
+  .lyric-quote-card p { font-size: 14px; }
+
+  .time-cards-grid { grid-template-columns: 1fr; gap: 10px; }
+  .time-card { padding: 12px 13px; }
+  .time-card h3 { font-size: 19px; }
+  .time-counter-box { font-size: 12.5px; padding: 7px; }
+  .time-interactive-row { gap: 8px; margin-top: 10px; }
+  .cake-wish-btn, .bouquet-gift-btn { padding: 7px 12px; font-size: 14px; }
+  .timeline-ending { font-size: 15px; margin-top: 8px; }
+  footer { display: none; }
 }
 
 @media (max-height: 690px) and (min-width: 651px) {
-  .page {
-    padding-top: 52px;
-    padding-bottom: 12px;
-  }
-
-  .photo-frame-inner {
-    max-height: 18vh;
-  }
-
-  .letter-sheet p {
-    font-size: 13.5px;
-    line-height: 1.55;
-    margin-bottom: 9px;
-  }
+  .page { padding-top: 52px; padding-bottom: 12px; }
+  .photo-frame-inner { max-height: 18vh; }
+  .letter-sheet p { font-size: 13.5px; line-height: 1.55; margin-bottom: 9px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
