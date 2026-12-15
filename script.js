@@ -1,6 +1,5 @@
 
 document.addEventListener("DOMContentLoaded", () => {
-
   /* PASSWORD */
   const gate = document.getElementById("gate");
   const site = document.getElementById("site");
@@ -13,14 +12,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (passwordInput.value === "112826") {
       gate.classList.add("gate-exit");
-
       setTimeout(() => {
         gate.style.display = "none";
         site.classList.remove("site-hidden");
-
         startWebsiteEffects();
-        revealObserver.observeAll?.();
-      }, 500);
+      }, 450);
     } else {
       passwordError.textContent = "Hmm, coba ingat-ingat lagi ya ♡";
       passwordInput.value = "";
@@ -28,32 +24,88 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  /* GALLERY PHOTOS */
+  /* ALL 26 PHOTOS IN THE CORRECT ORDER */
   const photos = [
     { src: "memory-1.webp", caption: "golden hour ♡" },
     { src: "memory-2.webp", caption: "little adventure" },
     { src: "memory-3.webp", caption: "one lovely day" },
     { src: "memory-4.webp", caption: "sweet memories" },
     { src: "memory-5.webp", caption: "tiny moments" },
-    { src: "memory-6.webp", caption: "always a favorite" }
+    { src: "memory-6.webp", caption: "always a favorite" },
+    { src: "memory-7.jpg", caption: "a day to remember" },
+    { src: "memory-8.jpg", caption: "little happiness" },
+    { src: "memory-9.jpg", caption: "my favorite view" },
+    { src: "memory-10.jpg", caption: "one more memory" },
+    { src: "memory-11.jpg", caption: "just us" },
+    { src: "memory-12.jpg", caption: "beautiful day" },
+    { src: "memory-13.jpg", caption: "a lovely moment" },
+    { src: "memory-14.jpg", caption: "precious memories" },
+    { src: "memory-15.jpg", caption: "you and me" },
+    { src: "memory-16.jpg", caption: "happiness looks like this" },
+    { src: "memory-17.jpg", caption: "little story" },
+    { src: "memory-18.jpg", caption: "another favorite" },
+    { src: "memory-19.jpg", caption: "the little things" },
+    { src: "memory-20.jpg", caption: "a sweet memory" },
+    { src: "memory-21.jpg", caption: "moments like these" },
+    { src: "memory-22.jpg", caption: "my happy place" },
+    { src: "memory-23.jpg", caption: "a piece of us" },
+    { src: "memory-24.jpg", caption: "forever remembered" },
+    { src: "memory-25.jpg", caption: "one for the album" },
+    { src: "memory-26.jpg", caption: "and many more ♡" }
   ];
 
-  const memoriesGallery = document.getElementById("memories-gallery");
-  const timelineGallery = document.getElementById("timeline-gallery");
+  const photosPerPage = 6;
+  const galleryStates = {
+    memories: 0,
+    timeline: 0
+  };
 
-  function createPhoto(photo, index, type) {
+  /* PHOTO BURST */
+  function createBurst(x, y, amount = 18, className = "burst-piece") {
+    const layer = document.getElementById("burst-layer");
+    const symbols = ["♡", "♥", "✿", "❀", "✧", "✦", "❤"];
+
+    for (let i = 0; i < amount; i++) {
+      const piece = document.createElement("span");
+      const angle = (Math.PI * 2 * i) / amount + Math.random() * 0.3;
+      const distance = 55 + Math.random() * 115;
+
+      piece.className = className;
+      piece.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      piece.style.setProperty("--x", `${x}px`);
+      piece.style.setProperty("--y", `${y}px`);
+      piece.style.setProperty("--dx", `${Math.cos(angle) * distance}px`);
+      piece.style.setProperty("--dy", `${Math.sin(angle) * distance}px`);
+      piece.style.setProperty("--size", `${13 + Math.random() * 19}px`);
+      piece.style.setProperty("--rot", `${Math.random() * 150 - 75}deg`);
+      piece.style.setProperty("--duration", `${700 + Math.random() * 550}ms`);
+
+      layer.appendChild(piece);
+      setTimeout(() => piece.remove(), 1400);
+    }
+  }
+
+  /* CREATE PHOTO CARD */
+  function createPhotoCard(photo, index, type) {
     const figure = document.createElement("figure");
     figure.className = type === "memory" ? "polaroid" : "time-photo";
 
     const image = document.createElement("img");
     image.src = photo.src;
-    image.alt = photo.caption;
-    image.loading = "lazy";
+    image.alt = `Kenangan ${index + 1}`;
+    image.loading = "eager";
 
     image.addEventListener("error", () => {
-      figure.style.display = "none";
+      figure.classList.add("photo-missing");
+      figure.innerHTML = `
+        <div class="missing-photo">
+          <span>♡</span>
+          <small>${photo.src}</small>
+        </div>
+        <figcaption>${photo.caption}</figcaption>
+      `;
       console.warn("Foto tidak ditemukan:", photo.src);
-    });
+    }, { once: true });
 
     const caption = document.createElement("figcaption");
     caption.textContent = photo.caption;
@@ -61,86 +113,143 @@ document.addEventListener("DOMContentLoaded", () => {
     figure.appendChild(image);
     figure.appendChild(caption);
 
-    figure.addEventListener("click", () => {
-      figure.classList.toggle("photo-active");
-    });
-
     if (index % 2 === 0) {
-      figure.classList.add("tilt-left");
+      figure.style.transform = "rotate(-2deg)";
     } else {
-      figure.classList.add("tilt-right");
+      figure.style.transform = "rotate(2deg)";
     }
+
+    figure.addEventListener("click", (event) => {
+      figure.classList.toggle("photo-active");
+      createBurst(event.clientX, event.clientY, 20);
+    });
 
     return figure;
   }
 
-  photos.forEach((photo, index) => {
-    memoriesGallery.appendChild(createPhoto(photo, index, "memory"));
-    timelineGallery.appendChild(createPhoto(photo, index, "timeline"));
-  });
+  /* PAGINATED GALLERIES */
+  function renderGallery(type) {
+    const isMemory = type === "memories";
+    const gallery = document.getElementById(
+      isMemory ? "memories-gallery" : "timeline-gallery"
+    );
+    const count = document.getElementById(
+      isMemory ? "memories-count" : "timeline-count"
+    );
+    const previous = document.getElementById(
+      isMemory ? "memories-prev" : "timeline-prev"
+    );
+    const next = document.getElementById(
+      isMemory ? "memories-next" : "timeline-next"
+    );
 
-  /* NAVIGATION - SMOOTH SCROLL */
-  const navButtons = document.querySelectorAll("[data-scroll]");
+    const pageIndex = galleryStates[type];
+    const start = pageIndex * photosPerPage;
+    const end = Math.min(start + photosPerPage, photos.length);
 
-  navButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      const targetId = button.dataset.scroll;
-      const target = document.getElementById(targetId);
+    gallery.innerHTML = "";
 
-      if (target) {
-        target.scrollIntoView({
-          behavior: "smooth",
-          block: "start"
-        });
-      }
+    photos.slice(start, end).forEach((photo, localIndex) => {
+      gallery.appendChild(
+        createPhotoCard(photo, start + localIndex, isMemory ? "memory" : "timeline")
+      );
     });
+
+    count.textContent = `${start + 1}–${end} / ${photos.length}`;
+    previous.disabled = pageIndex === 0;
+    next.disabled = end >= photos.length;
+  }
+
+  function changeGalleryPage(type, direction) {
+    const maxPage = Math.ceil(photos.length / photosPerPage) - 1;
+    const nextPage = galleryStates[type] + direction;
+
+    if (nextPage < 0 || nextPage > maxPage) return;
+
+    galleryStates[type] = nextPage;
+    renderGallery(type);
+  }
+
+  document.getElementById("memories-prev").addEventListener("click", () => {
+    changeGalleryPage("memories", -1);
+  });
+  document.getElementById("memories-next").addEventListener("click", () => {
+    changeGalleryPage("memories", 1);
+  });
+  document.getElementById("timeline-prev").addEventListener("click", () => {
+    changeGalleryPage("timeline", -1);
+  });
+  document.getElementById("timeline-next").addEventListener("click", () => {
+    changeGalleryPage("timeline", 1);
   });
 
-  /* ACTIVE NAVIGATION */
-  const sections = document.querySelectorAll(
-    "#home, #memories, #letter, #song, #timeline"
-  );
+  renderGallery("memories");
+  renderGallery("timeline");
 
-  const navLinks = document.querySelectorAll(".nav-button");
+  /* PAGE NAVIGATION */
+  const pageNames = ["home", "memories", "letter", "song", "timeline"];
+  let currentPage = "home";
+  let navigationLocked = false;
 
-  const sectionObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        navLinks.forEach((link) => {
-          link.classList.toggle(
-            "active",
-            link.dataset.scroll === entry.target.id
-          );
-        });
+  function flowerTransition() {
+    const layer = document.getElementById("transition-layer");
+    const symbols = ["✿", "❀", "✧", "♡", "🌸"];
+
+    for (let i = 0; i < 32; i++) {
+      const petal = document.createElement("span");
+      petal.className = "transition-petal";
+      petal.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      petal.style.setProperty("--x", `${Math.random() * 100}vw`);
+      petal.style.setProperty("--y", `${Math.random() * 100}vh`);
+      petal.style.setProperty("--dx", `${Math.random() * 300 - 150}px`);
+      petal.style.setProperty("--dy", `${Math.random() * 260 - 130}px`);
+      petal.style.setProperty("--size", `${15 + Math.random() * 23}px`);
+      petal.style.setProperty("--rot", `${Math.random() * 300 - 150}deg`);
+      petal.style.setProperty("--duration", `${650 + Math.random() * 500}ms`);
+      layer.appendChild(petal);
+      setTimeout(() => petal.remove(), 1300);
+    }
+  }
+
+  function openPage(pageName) {
+    if (!pageNames.includes(pageName) || pageName === currentPage || navigationLocked) {
+      return;
+    }
+
+    navigationLocked = true;
+    const oldPage = document.querySelector(".page.active");
+    const newPage = document.querySelector(`[data-page="${pageName}"]`);
+
+    flowerTransition();
+
+    if (oldPage) {
+      oldPage.classList.add("leaving");
+    }
+
+    setTimeout(() => {
+      if (oldPage) {
+        oldPage.classList.remove("active", "leaving", "entering");
       }
-    });
-  }, {
-    threshold: 0.35
+
+      newPage.classList.add("active", "entering");
+      currentPage = pageName;
+
+      setTimeout(() => {
+        newPage.classList.remove("entering");
+        navigationLocked = false;
+      }, 800);
+    }, 300);
+  }
+
+  document.querySelectorAll("[data-next]").forEach((button) => {
+    button.addEventListener("click", () => openPage(button.dataset.next));
   });
 
-  sections.forEach((section) => {
-    sectionObserver.observe(section);
+  document.querySelectorAll("[data-prev]").forEach((button) => {
+    button.addEventListener("click", () => openPage(button.dataset.prev));
   });
 
-  /* SCROLL REVEAL */
-  const revealElements = document.querySelectorAll(".reveal");
-
-  const revealObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
-      }
-    });
-  }, {
-    threshold: 0.12
-  });
-
-  revealElements.forEach((element) => {
-    revealObserver.observe(element);
-  });
-
-  /* ENVELOPE */
+  /* LETTER ENVELOPE */
   const envelope = document.getElementById("envelope");
   const envelopeButton = document.getElementById("envelope-button");
   const letterContent = document.getElementById("letter-content");
@@ -149,12 +258,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const opened = envelope.classList.toggle("opened");
 
     if (opened) {
-      envelopeButton.innerHTML = "♡ Close letter";
+      envelopeButton.textContent = "♡ Close letter";
       setTimeout(() => {
         letterContent.hidden = false;
-      }, 450);
+      }, 400);
     } else {
-      envelopeButton.innerHTML = '<span class="envelope-emoji">✉</span> Open my letter';
+      envelopeButton.textContent = "✉ Open my letter";
       letterContent.hidden = true;
     }
   });
@@ -175,10 +284,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function formatTime(seconds) {
     if (!Number.isFinite(seconds)) return "0:00";
-
     const minutes = Math.floor(seconds / 60);
     const remaining = Math.floor(seconds % 60);
-
     return `${minutes}:${String(remaining).padStart(2, "0")}`;
   }
 
@@ -192,13 +299,11 @@ document.addEventListener("DOMContentLoaded", () => {
     } else {
       audio.pause();
     }
-
     updateMusicButtons();
   }
 
   function updateMusicButtons() {
     const playing = !audio.paused;
-
     globalPlay.textContent = playing ? "Ⅱ" : "▶";
     audioPlay.textContent = playing ? "Ⅱ" : "▶";
     musicToggle.textContent = playing ? "♫ Pause music" : "♫ Play music";
@@ -228,21 +333,21 @@ document.addEventListener("DOMContentLoaded", () => {
     audioCurrent.textContent = formatTime(audio.currentTime);
   });
 
+  audio.addEventListener("error", () => {
+    console.warn("File musik tidak dapat dibaca. Periksa nama file musik di GitHub.");
+  });
+
   /* FLOATING HEARTS */
   function createFloatingHeart() {
     const container = document.getElementById("floating-hearts");
     const heart = document.createElement("span");
-
     heart.className = "heart-float";
     heart.textContent = ["♡", "♥", "❤", "✿"][Math.floor(Math.random() * 4)];
-
     heart.style.left = `${Math.random() * 100}%`;
     heart.style.fontSize = `${12 + Math.random() * 17}px`;
     heart.style.animationDuration = `${8 + Math.random() * 7}s`;
     heart.style.setProperty("--drift", `${Math.random() * 100 - 50}px`);
-
     container.appendChild(heart);
-
     setTimeout(() => heart.remove(), 16000);
   }
 
@@ -250,80 +355,29 @@ document.addEventListener("DOMContentLoaded", () => {
   function createPetal() {
     const container = document.getElementById("petal-layer");
     const petal = document.createElement("span");
-
     petal.className = "petal";
     petal.textContent = ["✿", "❀", "✧"][Math.floor(Math.random() * 3)];
-
     petal.style.left = `${Math.random() * 100}%`;
     petal.style.fontSize = `${12 + Math.random() * 14}px`;
     petal.style.animationDuration = `${9 + Math.random() * 8}s`;
-
     container.appendChild(petal);
-
     setTimeout(() => petal.remove(), 18000);
   }
 
-  /* CURSOR SPARKLES */
-  document.addEventListener("pointermove", (event) => {
-    if (event.pointerType === "touch") return;
-
-    if (Math.random() > 0.82) {
-      const sparkle = document.createElement("span");
-
-      sparkle.className = "cursor-sparkle";
-      sparkle.textContent = ["✦", "✧", "♡"][Math.floor(Math.random() * 3)];
-
-      sparkle.style.left = `${event.clientX}px`;
-      sparkle.style.top = `${event.clientY}px`;
-
-      document.getElementById("cursor-sparkles").appendChild(sparkle);
-
-      setTimeout(() => sparkle.remove(), 850);
-    }
-  });
-
-  /* HEART BURST WHEN SCREEN IS TOUCHED */
-  document.addEventListener("pointerdown", (event) => {
-    if (event.target.closest("button, input, nav, .global-player")) return;
-
-    const mainHeart = document.createElement("span");
-    mainHeart.className = "touch-love-main";
-    mainHeart.textContent = "♥";
-    mainHeart.style.left = `${event.clientX}px`;
-    mainHeart.style.top = `${event.clientY}px`;
-
-    document.body.appendChild(mainHeart);
-
-    setTimeout(() => mainHeart.remove(), 850);
-
-    for (let i = 0; i < 7; i++) {
-      const heart = document.createElement("span");
-      const angle = (Math.PI * 2 * i) / 7;
-      const distance = 35 + Math.random() * 55;
-
-      heart.className = "touch-love";
-      heart.textContent = ["♡", "♥", "✧", "✿"][Math.floor(Math.random() * 4)];
-
-      heart.style.left = `${event.clientX}px`;
-      heart.style.top = `${event.clientY}px`;
-      heart.style.setProperty("--love-x", `${Math.cos(angle) * distance}px`);
-      heart.style.setProperty("--love-y", `${Math.sin(angle) * distance}px`);
-      heart.style.setProperty("--love-size", `${14 + Math.random() * 15}px`);
-      heart.style.setProperty("--love-rotate", `${Math.random() * 70 - 35}deg`);
-
-      document.body.appendChild(heart);
-
-      setTimeout(() => heart.remove(), 1200);
-    }
-  });
-
-  /* START EFFECTS */
   function startWebsiteEffects() {
-    createFloatingHeart();
-    createPetal();
+    for (let i = 0; i < 5; i++) {
+      setTimeout(createFloatingHeart, i * 400);
+      setTimeout(createPetal, i * 500);
+    }
 
     setInterval(createFloatingHeart, 1800);
     setInterval(createPetal, 2200);
   }
 
+  /* CLICK HERO PHOTO */
+  document.querySelectorAll(".photo-clickable").forEach((photo) => {
+    photo.addEventListener("click", (event) => {
+      createBurst(event.clientX, event.clientY, 24);
+    });
+  });
 });
