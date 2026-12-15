@@ -25,11 +25,11 @@
         <path d="M88,92 C110,72 135,76 146,96 C120,108 98,105 88,92Z" fill="rgba(182,110,112,0.14)"/>
       </g>
       <g transform="translate(55,55)">
-        <circle cx="0" cy="-14" r="10" fill="#e8b8b4" opacity="0.7"/>
-        <circle cx="13" cy="-4" r="10" fill="#d9a5a0" opacity="0.75"/>
-        <circle cx="8" cy="11" r="10" fill="#c98587" opacity="0.7"/>
+        <circle cx="0" cy="-14" r="10" fill="#e8b8b4" opacity="0.75"/>
+        <circle cx="13" cy="-4" r="10" fill="#d9a5a0" opacity="0.78"/>
+        <circle cx="8" cy="11" r="10" fill="#c98587" opacity="0.72"/>
         <circle cx="-8" cy="11" r="10" fill="#e8b8b4" opacity="0.75"/>
-        <circle cx="-13" cy="-4" r="10" fill="#d9a5a0" opacity="0.7"/>
+        <circle cx="-13" cy="-4" r="10" fill="#d9a5a0" opacity="0.72"/>
         <circle cx="0" cy="0" r="6" fill="#b99a67"/>
       </g>
     </svg>
@@ -49,15 +49,22 @@
       </g>
     </svg>
 
-    <div class="gate-card">
+    <div class="gate-card" id="gate-card">
       <span class="washi-tape tape-top-left" aria-hidden="true"></span>
       <span class="washi-tape tape-top-right" aria-hidden="true"></span>
+
+      <!-- Prangko & Cap Pos Surat Cinta -->
+      <div class="airmail-stamp" aria-hidden="true">
+        <span>FOR DEMPUL</span>
+        <strong>♡</strong>
+        <small>FROM EKY</small>
+      </div>
       <div class="postmark" aria-hidden="true">
-        <span>BUTET</span>
-        <small>17·09·06</small>
+        <span>SPECIAL</span>
+        <small>28·11·26</small>
       </div>
 
-      <div class="wax-seal-badge" aria-hidden="true">
+      <div class="wax-seal-badge" id="gate-wax-seal" aria-hidden="true">
         <span>♡</span>
       </div>
 
@@ -70,14 +77,23 @@
       </p>
 
       <form id="password-form">
-        <input
-          type="password"
-          id="password-input"
-          inputmode="numeric"
-          placeholder="Our little secret..."
-          autocomplete="off"
-          required
-        >
+        <div class="password-input-wrap">
+          <input
+            type="password"
+            id="password-input"
+            inputmode="numeric"
+            placeholder="Our little secret..."
+            autocomplete="off"
+            required
+          >
+          <button
+            type="button"
+            class="toggle-eye-btn"
+            id="toggle-eye-btn"
+            aria-label="Lihat atau sembunyikan sandi"
+            title="Intip angka sandi"
+          >👁</button>
+        </div>
         <button class="primary-button" type="submit">Open your gift ♡</button>
       </form>
 
@@ -88,15 +104,31 @@
 
   <!-- WEBSITE UTAMA -->
   <div id="site" class="site-hidden">
+    <!-- Latar Belakang Rol Film 35mm Berjalan Nuansa Vintage -->
+    <div class="vintage-bg-gallery" id="vintage-bg-gallery" aria-hidden="true"></div>
+    <div class="vintage-bg-veil" aria-hidden="true"></div>
+
+    <!-- Tekstur Kertas, Vignette & Bingkai Lipatan Album Fisik -->
     <div class="paper-grain"></div>
     <div class="vignette-overlay" aria-hidden="true"></div>
+    <div class="album-book-frame" aria-hidden="true">
+      <span class="pressed-flower pf-tl">✿</span>
+      <span class="pressed-flower pf-bl">❀</span>
+    </div>
+
+    <!-- Efek Kilau Cahaya Hangat, Hati, Kelopak & Jejak Kursor -->
+    <div id="dust-layer" aria-hidden="true"></div>
     <div id="floating-hearts" aria-hidden="true"></div>
     <div id="petal-layer" aria-hidden="true"></div>
+    <div id="trail-layer" aria-hidden="true"></div>
+
+    <!-- Kilatan Kamera Analog Saat Masuk Home -->
+    <div class="shutter-flash" id="shutter-flash" aria-hidden="true"></div>
 
     <!-- Canvas Transisi Ribuan Bunga -->
     <canvas id="flower-transition-canvas" aria-hidden="true"></canvas>
 
-    <!-- Stage Animasi Foto 3D + Bunga dari Belakang -->
+    <!-- Stage Animasi Foto 3D + Bunga dari Belakang + Balik Catatan Polaroid -->
     <div id="photo-3d-stage" class="photo-3d-stage" hidden aria-hidden="true">
       <div class="photo-3d-backdrop" id="photo-3d-backdrop"></div>
       <div class="photo-3d-world">
@@ -104,45 +136,59 @@
         <div class="photo-3d-card-slot" id="photo-3d-card-slot"></div>
         <div class="photo-3d-flowers-front" id="photo-3d-front-flowers"></div>
       </div>
+      <div class="photo-3d-actions" id="photo-3d-actions">
+        <button type="button" class="small-button photo-flip-btn" id="photo-flip-btn">✎ Balik lihat catatan</button>
+        <button type="button" class="small-button photo-close-btn" id="photo-close-btn">✕ Tutup</button>
+      </div>
     </div>
 
-    <!-- Audio (tidak autoplay) -->
+    <!-- Audio (tidak otomatis diputar saat dibuka) -->
     <audio id="audio" preload="metadata" loop>
       <source src="Pamungkas_-_To_The_Bone_(mp3.pm).aac" type="audio/aac">
     </audio>
 
-    <!-- Pemutar Musik Ringkas di Pojok Kanan Atas (tidak menutupi tombol Selanjutnya) -->
-    <aside class="global-player" id="global-player" aria-label="Pemutar musik">
-      <button class="global-play" id="global-play" type="button" aria-label="Putar atau jeda musik">▶</button>
-      <div class="global-meta">
-        <div class="global-track-line">
-          <strong>To The Bone</strong>
-          <span>· Pamungkas</span>
-        </div>
-        <div class="global-progress-row">
-          <div class="global-progress" id="global-seek" role="slider" aria-label="Progres lagu" tabindex="0">
-            <span id="global-progress"></span>
+    <!-- Kontrol Pojok Kanan Atas: Candlelight Mode + Pemutar Musik Ringkas -->
+    <div class="top-right-dock">
+      <button
+        type="button"
+        class="candle-toggle"
+        id="candle-toggle"
+        title="Ubah suasana Krem / Malam Lilin"
+        aria-label="Ubah suasana malam lilin"
+      >🕯</button>
+
+      <aside class="global-player" id="global-player" aria-label="Pemutar musik">
+        <button class="global-play" id="global-play" type="button" aria-label="Putar atau jeda musik">▶</button>
+        <div class="global-meta">
+          <div class="global-track-line">
+            <strong>To The Bone</strong>
+            <span>· Pamungkas</span>
           </div>
-          <div class="global-times">
-            <span id="current-time">0:00</span>
-            <span id="duration">0:00</span>
+          <div class="global-progress-row">
+            <div class="global-progress" id="global-seek" role="slider" aria-label="Progres lagu" tabindex="0">
+              <span id="global-progress"></span>
+            </div>
+            <div class="global-times">
+              <span id="current-time">0:00</span>
+              <span id="duration">0:00</span>
+            </div>
           </div>
         </div>
-      </div>
-    </aside>
+      </aside>
+    </div>
 
     <!-- Kontainer Halaman Penuh Layar -->
     <main id="page-container">
 
       <!-- 1. HOME -->
-      <section class="page active" id="page-home" data-page="home">
+      <section class="page active" id="page-home" data-page="home" data-chapter="Home">
         <div class="page-ornament ornament-tl" aria-hidden="true">✿</div>
         <div class="page-ornament ornament-br" aria-hidden="true">❀</div>
 
         <div class="page-body home-body">
           <div class="home-layout">
             <div class="hero-content reveal">
-              <span class="tape-label">a little surprise for you</span>
+              <span class="tape-label">a little surprise for you · 26 kenangan</span>
               <p class="eyebrow">17 SEPTEMBER · A DAY TO REMEMBER</p>
               <h1 class="animated-heading">
                 Happy Birthday<br><em>Dempullllkuuuu</em>
@@ -159,8 +205,8 @@
 
             <div class="hero-photo-wrap reveal">
               <span class="photo-pin" aria-hidden="true">✿</span>
-              <figure class="scrap-frame frame-polaroid hero-photo photo-clickable" data-photo-index="0">
-                <span class="frame-tape tape-center" aria-hidden="true"></span>
+              <figure class="scrap-frame frame-polaroid hero-photo photo-clickable developing-photo" data-photo-index="0">
+                <span class="frame-tape" aria-hidden="true"></span>
                 <div class="photo-frame-inner">
                   <img src="memory-1.webp" alt="Our favorite little moment">
                 </div>
@@ -174,7 +220,7 @@
 
         <div class="page-bottom">
           <span class="page-spacer" aria-hidden="true"></span>
-          <span class="page-number">01 / 10</span>
+          <span class="page-bookmark"><em class="bookmark-name">Home</em> · <span class="page-number">01 / 10</span></span>
           <button class="page-button next" type="button">
             Selanjutnya <span>→</span>
           </button>
@@ -184,7 +230,7 @@
       <!-- HALAMAN MEMORIES 1..N AKAN DIHASILKAN OTOMATIS OLEH script.js DI SINI -->
 
       <!-- OUR MOMENTS -->
-      <section class="page" id="page-moments" data-page="moments">
+      <section class="page" id="page-moments" data-page="moments" data-chapter="Our Moments">
         <div class="page-body moments-body">
           <div class="page-heading reveal">
             <p class="eyebrow">LITTLE BY LITTLE</p>
@@ -193,46 +239,81 @@
           </div>
 
           <div class="moments-scrapbook reveal">
-            <div class="timeline">
-              <article class="timeline-item">
-                <span class="timeline-dot">♡</span>
-                <span class="item-stamp">CHAPTER I</span>
-                <small>THE BEGINNING</small>
-                <h3>Awal cerita</h3>
-                <p>Satu momen sederhana yang buatki bisa bersama.</p>
-              </article>
+            <!-- Kolom Kiri: Timeline + Toples Pesan Rahasia -->
+            <div class="moments-left-col">
+              <div class="timeline">
+                <article class="timeline-item">
+                  <span class="timeline-dot">♡</span>
+                  <span class="item-stamp">CHAPTER I</span>
+                  <small>THE BEGINNING</small>
+                  <h3>Awal cerita</h3>
+                  <p>Satu momen sederhana yang buatki bisa bersama.</p>
+                </article>
 
-              <article class="timeline-item">
-                <span class="timeline-dot">✿</span>
-                <span class="item-stamp">CHAPTER II</span>
-                <small>THE ADVENTURES</small>
-                <h3>Hari-hari penuh cerita</h3>
-                <p>Setiap hari libur haruski sempatkan sedikit waktu buat kita berdua.</p>
-              </article>
+                <article class="timeline-item">
+                  <span class="timeline-dot">✿</span>
+                  <span class="item-stamp">CHAPTER II</span>
+                  <small>THE ADVENTURES</small>
+                  <h3>Hari-hari penuh cerita</h3>
+                  <p>Setiap hari libur haruski sempatkan sedikit waktu buat kita berdua.</p>
+                </article>
 
-              <article class="timeline-item">
-                <span class="timeline-dot">✦</span>
-                <span class="item-stamp">CHAPTER III</span>
-                <small>MORE TO COME</small>
-                <h3>Mauka sama kamu selamanya</h3>
-                <p>Semoga ada lebih banyak hal baik untuk dikenang.</p>
-              </article>
+                <article class="timeline-item">
+                  <span class="timeline-dot">✦</span>
+                  <span class="item-stamp">CHAPTER III</span>
+                  <small>MORE TO COME</small>
+                  <h3>Mauka sama kamu selamanya</h3>
+                  <p>Semoga ada lebih banyak hal baik untuk dikenang.</p>
+                </article>
+              </div>
+
+              <!-- Toples Pesan Rahasia -->
+              <div class="jar-widget" id="jar-widget">
+                <button type="button" class="jar-btn" id="jar-btn" aria-label="Ambil pesan rahasia dari toples">
+                  <span class="jar-icon">🫙</span>
+                  <span>Toples Pesan · Ambil 1 ♡</span>
+                </button>
+                <p class="jar-note-display" id="jar-note-display">Klik toplesnya untuk mengambil gulungan pesan dari Eky...</p>
+              </div>
             </div>
 
+            <!-- Kolom Kanan: Buket Kartu Afirmasi + 3 Kupon Cinta -->
             <div class="moments-board">
-              <span class="board-lace" aria-hidden="true"></span>
               <div class="board-cloth-patch" aria-hidden="true"></div>
               <div class="moments-bouquet-card">
-                <div class="bouquet-badge">❀</div>
-                <h3>Little things I adore about us</h3>
+                <div class="bouquet-header-row">
+                  <span class="bouquet-badge">❀</span>
+                  <h3>Little things I adore about us</h3>
+                </div>
                 <ul class="affirmation-list">
                   <li><span>♡</span> Tawa kecil yang selalu bikin hari terasa ringan</li>
                   <li><span>✿</span> Cerita-cerita sederhana di sela waktu libur kita</li>
-                  <li><span>✧</span> Perasaan hangat setiap kali kamu ada di dekatku</li>
-                  <li><span>♡</span> Setiap langkah baru yang kita lewati berdua</li>
+                  <li><span>✧</span> Kehangatan yang selalu terasa saat bersamamu</li>
                 </ul>
-                <p class="moments-note">“And our story goes on...” ♡</p>
               </div>
+
+              <!-- 3 Kupon Cinta Vintage -->
+              <div class="coupons-section">
+                <small class="coupons-title">VINTAGE LOVE COUPONS (KLIK UNTUK KLAIM)</small>
+                <div class="coupons-grid">
+                  <button type="button" class="coupon-card" data-coupon="1">
+                    <strong>Kupon Liburan</strong>
+                    <span>1x Jalan Berdua</span>
+                    <em class="coupon-status">Tersedia</em>
+                  </button>
+                  <button type="button" class="coupon-card" data-coupon="2">
+                    <strong>Kupon Peluk</strong>
+                    <span>Peluk Sepuasnya</span>
+                    <em class="coupon-status">Tersedia</em>
+                  </button>
+                  <button type="button" class="coupon-card" data-coupon="3">
+                    <strong>Kupon Cerita</strong>
+                    <span>Dengar Kamu Kapan Saja</span>
+                    <em class="coupon-status">Tersedia</em>
+                  </button>
+                </div>
+              </div>
+
               <div class="moments-stamp-mark" aria-hidden="true">
                 <span>28·11·26</span>
                 <small>OUR DAY</small>
@@ -243,24 +324,28 @@
 
         <div class="page-bottom">
           <button class="page-button previous" type="button">← Sebelumnya</button>
-          <span class="page-number">07 / 10</span>
+          <span class="page-bookmark"><em class="bookmark-name">Our Moments</em> · <span class="page-number">07 / 10</span></span>
           <button class="page-button next" type="button">Selanjutnya <span>→</span></button>
         </div>
       </section>
 
       <!-- LETTER -->
-      <section class="page" id="page-letter" data-page="letter">
+      <section class="page" id="page-letter" data-page="letter" data-chapter="Love Letter">
         <div class="page-body letter-body">
-          <div class="letter-card reveal">
+          <div class="letter-card deckle-paper reveal">
             <span class="washi-tape letter-tape-l" aria-hidden="true"></span>
             <span class="washi-tape letter-tape-r" aria-hidden="true"></span>
-            <span class="letter-corner-flower lcf-tr" aria-hidden="true">❀</span>
+            <div class="airmail-stamp letter-airmail" aria-hidden="true">
+              <span>AIR MAIL</span>
+              <strong>♡</strong>
+              <small>EKY → DEMPUL</small>
+            </div>
             <span class="letter-corner-flower lcf-bl" aria-hidden="true">✿</span>
 
             <div class="letter-header-compact" id="letter-header-compact">
               <p class="eyebrow">A LETTER FOR YOU</p>
               <h2>A little <em>love note</em></h2>
-              <p class="letter-intro">Ada surat kecil yang ingin kusampaikan. Tekan segelnya untuk membuka, ya.</p>
+              <p class="letter-intro">Ada surat kecil yang ingin kusampaikan. Tekan segel lilinnya untuk membuka, ya.</p>
             </div>
 
             <!-- Amplop Segel Lilin -->
@@ -286,7 +371,7 @@
               <div class="letter-ribbon-top" aria-hidden="true">✦ ── ✿ ── ✦</div>
 
               <div class="letter-sheet active-sheet" id="letter-sheet-1">
-                <h3 class="letter-title"><em>Happy Birthday, My Favorite Person, Dempul!</em></h3>
+                <h3 class="letter-title ink-reveal" id="letter-title-ink"><em>Happy Birthday, My Favorite Person, Dempul!</em></h3>
                 <p>
                   Every moment we spend together is truly extraordinary, and I wish you knew just how much those little moments mean to me. From our little conversations and silly laughter to the simplest things we do together, every second becomes a beautiful memory. You make ordinary days feel special, and I hope you know how grateful I am to have someone like you in my life.
                 </p>
@@ -302,7 +387,7 @@
                 <p>
                   Once again, happy birthday, Dempul! Thank you for being yourself, for bringing so much joy into my life, and for making so many ordinary moments unforgettable. No matter how many birthdays come and go, I hope you never forget how special you are. May your days always be filled with happiness and your dreams slowly turn into reality.
                 </p>
-                <p class="signature">With lots of love, from Eky.</p>
+                <p class="signature ink-reveal" id="letter-sign-ink">With lots of love, from Eky.</p>
               </div>
 
               <div class="letter-sheet-controls">
@@ -317,13 +402,13 @@
 
         <div class="page-bottom">
           <button class="page-button previous" type="button">← Sebelumnya</button>
-          <span class="page-number">08 / 10</span>
+          <span class="page-bookmark"><em class="bookmark-name">Love Letter</em> · <span class="page-number">08 / 10</span></span>
           <button class="page-button next" type="button">Selanjutnya <span>→</span></button>
         </div>
       </section>
 
       <!-- OUR SONG -->
-      <section class="page" id="page-song" data-page="song">
+      <section class="page" id="page-song" data-page="song" data-chapter="Our Song">
         <div class="page-body song-body">
           <div class="song-layout">
             <div class="song-art-wrap reveal">
@@ -343,7 +428,20 @@
                     <span>SIDE A</span><span>♡</span><span>FOREVER</span>
                   </div>
                 </div>
+
+                <!-- Vintage Soundwave Visualizer -->
+                <div class="soundwave" id="soundwave" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
               </div>
+
+              <!-- Liner Note Tulisan Tangan -->
+              <div class="liner-note">
+                <small>LINER NOTE</small>
+                <p>“Press play, my favorite person. Some songs just feel like home.” ♡</p>
+              </div>
+
               <span class="cassette-flower flower-one" aria-hidden="true">✿</span>
               <span class="cassette-flower flower-two" aria-hidden="true">❀</span>
             </div>
@@ -370,20 +468,24 @@
                   <span id="audio-duration">0:00</span>
                 </div>
               </div>
-              <p class="music-note">“Some songs just feel like home.” ♡</p>
+
+              <div class="lyric-quote-card">
+                <span class="lyric-mark">♪</span>
+                <p id="lyric-rotator">“Take me home, I'm fallin', love me long, I'm rollin'…”</p>
+              </div>
             </div>
           </div>
         </div>
 
         <div class="page-bottom">
           <button class="page-button previous" type="button">← Sebelumnya</button>
-          <span class="page-number">09 / 10</span>
+          <span class="page-bookmark"><em class="bookmark-name">Our Song</em> · <span class="page-number">09 / 10</span></span>
           <button class="page-button next" type="button">Selanjutnya <span>→</span></button>
         </div>
       </section>
 
       <!-- OUR TIME -->
-      <section class="page" id="page-time" data-page="time">
+      <section class="page" id="page-time" data-page="time" data-chapter="Our Time">
         <div class="page-body time-body">
           <div class="page-heading reveal">
             <p class="eyebrow">EVERY SECOND WITH YOU</p>
@@ -411,14 +513,31 @@
             </article>
           </div>
 
-          <div class="time-closing reveal">
-            <p class="timeline-ending">“Danann dan Butett · some memories are meant to stay forever” ♡</p>
+          <!-- Kue Lilin Interaktif + Buket Bunga Akhir -->
+          <div class="time-interactive-row reveal">
+            <button type="button" class="cake-wish-btn" id="cake-wish-btn">
+              <span class="cake-graphic">
+                <span class="candle-flame" id="candle-flame">🔥</span>
+                <span class="candle-smoke" id="candle-smoke" hidden>💨</span>
+                <span class="cake-base">🎂</span>
+              </span>
+              <span class="cake-label" id="cake-label">Tiup Lilin &amp; Make a Wish ♡</span>
+            </button>
+
+            <button type="button" class="bouquet-gift-btn" id="bouquet-gift-btn">
+              <span class="bouquet-emoji">💐</span>
+              <span class="bouquet-label" id="bouquet-label">Ambil Bunga Untukmu ♡</span>
+            </button>
           </div>
+
+          <p class="timeline-ending reveal" id="time-surprise-msg">
+            “Danann dan Butett · some memories are meant to stay forever” ♡
+          </p>
         </div>
 
         <div class="page-bottom">
           <button class="page-button previous" type="button">← Sebelumnya</button>
-          <span class="page-number">10 / 10</span>
+          <span class="page-bookmark"><em class="bookmark-name">Our Time</em> · <span class="page-number">10 / 10</span></span>
           <button class="page-button next" type="button">Kembali ke Awal ♡</button>
         </div>
       </section>
