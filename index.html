@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -6,6 +7,7 @@
   <meta name="theme-color" content="#fff0f6">
   <meta name="description" content="A little place made with love and memories.">
   <title>butettdempullll ♡</title>
+
   <link rel="stylesheet" href="./style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,16 +15,24 @@
 </head>
 <body>
 
+  <!-- PASSWORD -->
   <div class="gate" id="gate">
     <div class="gate-card">
       <div class="gate-heart">♡</div>
       <p class="eyebrow">A LITTLE PLACE JUST FOR US</p>
       <h1>butett<br><em>dempullll</em></h1>
-      <p class="gate-copy">Ada cerita dan kenangan kecil di dalam sini.<br>Masukkan kata sandi untuk membukanya.</p>
+      <p class="gate-copy">
+        Ada cerita dan kenangan kecil di dalam sini.<br>
+        Masukkan kata sandi untuk membukanya.
+      </p>
 
       <form id="password-form">
-        <input id="password-input" type="password" placeholder="Masukkan kata sandi" autocomplete="current-password" required>
-        <button class="primary-button" type="submit">Open our story ♡</button>
+        <input id="password-input" type="password"
+          placeholder="Masukkan kata sandi"
+          autocomplete="current-password" required>
+        <button class="primary-button" type="submit">
+          Open our story ♡
+        </button>
         <p class="error" id="password-error" aria-live="polite"></p>
       </form>
 
@@ -30,29 +40,37 @@
     </div>
   </div>
 
+  <!-- WEBSITE -->
   <div id="site" class="site-hidden" aria-hidden="true">
+
     <div class="ambient ambient-one"></div>
     <div class="ambient ambient-two"></div>
+    <div class="ambient ambient-three"></div>
+
     <div id="floating-hearts" aria-hidden="true"></div>
     <div id="cursor-sparkles" aria-hidden="true"></div>
 
+    <!-- NAVIGATION -->
     <header class="topbar">
-      <button class="brand nav-button" type="button" data-page="home">♡ butettdempullll</button>
+      <button class="brand nav-button" data-page="home" type="button">
+        ♡ butettdempullll
+      </button>
 
       <nav aria-label="Navigasi utama">
-        <button class="nav-button active" type="button" data-page="home">Home</button>
-        <button class="nav-button" type="button" data-page="memories">Memories</button>
-        <button class="nav-button" type="button" data-page="letter">Letter</button>
-        <button class="nav-button" type="button" data-page="song">Our song</button>
-        <button class="nav-button" type="button" data-page="timeline">Timeline</button>
+        <button class="nav-button active" data-page="home" type="button">Home</button>
+        <button class="nav-button" data-page="memories" type="button">Memories</button>
+        <button class="nav-button" data-page="letter" type="button">Letter</button>
+        <button class="nav-button" data-page="song" type="button">Our song</button>
+        <button class="nav-button" data-page="timeline" type="button">Our Time</button>
       </nav>
 
-      <button class="music-mini" id="music-toggle" type="button" aria-label="Putar atau jeda lagu">
+      <button class="music-mini" id="music-toggle" type="button">
         ♫ <span id="music-label">Play music</span>
       </button>
     </header>
 
-    <div class="global-player" aria-label="Pemutar musik">
+    <!-- MUSIC PLAYER -->
+    <div class="global-player">
       <div class="global-track">
         <span class="music-note-icon">♫</span>
         <span>
@@ -61,7 +79,7 @@
         </span>
       </div>
 
-      <button id="global-play" class="global-play" type="button" aria-label="Putar lagu">▶</button>
+      <button id="global-play" class="global-play" type="button">▶</button>
 
       <div class="global-progress-wrap">
         <div class="global-progress">
@@ -76,23 +94,29 @@
 
     <audio id="audio" src="./Pamungkas_-_To_The_Bone_(mp3.pm).aac" preload="metadata"></audio>
 
-    <main id="page-container" aria-live="polite">
+    <main id="page-container">
 
       <!-- HOME -->
       <section class="page active" id="page-home" data-page-panel="home">
         <div class="hero section">
+
           <span class="hero-sparkle sparkle-a">✦</span>
           <span class="hero-sparkle sparkle-b">✧</span>
+          <span class="hero-sparkle sparkle-c">♡</span>
 
           <p class="eyebrow">A LITTLE PLACE MADE WITH LOVE</p>
 
-          <h1>Happy Birthday<br><em>Dempullllkuuuu</em></h1>
+          <h1>
+            Happy Birthday<br>
+            <em>Dempullllkuuuu</em>
+          </h1>
 
           <p class="hero-copy">
-            sayang maafyaa baruka pertama kali buat ini, maaff sayang kalo terlalu simpel.
+            sayang maafyaa baruka pertama kali buat ini,
+            maaff sayang kalo terlalu simpel.
           </p>
 
-          <button class="primary-button" type="button" data-go="memories">
+          <button class="primary-button" data-go="memories" type="button">
             Lihat kenangan kita ♡
           </button>
 
@@ -101,23 +125,31 @@
             <div class="orbit orbit-two"></div>
 
             <div class="hero-photo">
-              <img src="./memory-1.webp" alt="Kenangan di pantai saat matahari terbenam" fetchpriority="high">
+              <img src="./memory-1.webp" alt="Kenangan kita">
             </div>
 
             <span class="floating-tag tag-left">little moments</span>
             <span class="floating-tag tag-right">♡ forever memories</span>
           </div>
 
-          <p class="home-hint">Pilih menu di atas untuk membuka setiap cerita ♡</p>
+          <p class="home-hint">
+            Ada banyak cerita kecil di sini. Coba buka satu-satu, ya ♡
+          </p>
         </div>
 
         <div class="section intro-section">
           <p class="eyebrow">A NOTE TO REMEMBER</p>
 
-          <h2>Some moments Dempul<br><em>their own little home.</em></h2>
+          <h2>
+            Some moments Dempul<br>
+            <em>their own little home.</em>
+          </h2>
 
           <p class="section-copy">
-            Di bawah langit senja kita bertemu dalam kesederhanaan. Ditemani es teh hangat dan rintik hujan. Setiap gambar punya cerita dan setiap lagu menyimpan kenangan yang layak dikenang.
+            Di bawah langit senja kita bertemu dalam kesederhanaan.
+            Ditemani es teh hangat dan rintik hujan.
+            Setiap gambar punya cerita dan setiap lagu menyimpan
+            kenangan yang layak dikenang.
           </p>
 
           <div class="heart-divider">♡ <span>✧</span> ♡</div>
@@ -132,55 +164,56 @@
             <p class="eyebrow">THE BUTET DEMPUL PHOTO</p>
             <h2>Our <em>Memories</em></h2>
             <p class="section-copy">
-              Kumpulan foto yang menurutku punya another feeling, another story worth remembering.
+              Kumpulan foto yang menurutku punya another feeling,
+              another story worth remembering.
             </p>
           </div>
 
           <div class="gallery">
             <figure class="polaroid tilt-left">
-              <img src="./memory-1.webp" alt="Foto di pantai saat senja" loading="lazy">
+              <img src="./memory-1.webp" alt="Foto kenangan 1" loading="lazy">
               <figcaption>golden hour ♡</figcaption>
             </figure>
 
             <figure class="polaroid tilt-right">
-              <img src="./memory-2.webp" alt="Kenangan di antara bebatuan" loading="lazy">
+              <img src="./memory-2.webp" alt="Foto kenangan 2" loading="lazy">
               <figcaption>little adventure</figcaption>
             </figure>
 
-            <figure class="polaroid tilt-left lower">
-              <img src="./memory-3.webp" alt="Foto bersama" loading="lazy">
+            <figure class="polaroid tilt-left">
+              <img src="./memory-3.webp" alt="Foto kenangan 3" loading="lazy">
               <figcaption>one lovely day</figcaption>
             </figure>
 
-            <figure class="polaroid tilt-right lower">
-              <img src="./memory-4.webp" alt="Foto photobooth" loading="lazy">
+            <figure class="polaroid tilt-right">
+              <img src="./memory-4.webp" alt="Foto kenangan 4" loading="lazy">
               <figcaption>sweet memories</figcaption>
             </figure>
 
             <figure class="polaroid tilt-left">
-              <img src="./memory-5.webp" alt="Foto photobooth kenangan" loading="lazy">
+              <img src="./memory-5.webp" alt="Foto kenangan 5" loading="lazy">
               <figcaption>tiny moments</figcaption>
             </figure>
 
             <figure class="polaroid tilt-right">
-              <img src="./memory-6.webp" alt="Foto photobooth lainnya" loading="lazy">
+              <img src="./memory-6.webp" alt="Foto kenangan 6" loading="lazy">
               <figcaption>always a favorite ♡</figcaption>
             </figure>
           </div>
 
-          <p class="section-copy gallery-note">Setiap foto menyimpan cerita kecil kita ♡</p>
+          <p class="section-copy gallery-note">
+            Setiap foto menyimpan cerita kecil kita ♡
+          </p>
         </section>
       </section>
 
       <!-- LETTER -->
       <section class="page" id="page-letter" data-page-panel="letter" hidden>
         <section class="section letter-section">
+
           <div class="letter-card">
-
             <div class="letter-flower">✿</div>
-
             <p class="eyebrow">A LITTLE MESSAGE</p>
-
             <h2>A Letter <em>For You</em></h2>
 
             <p class="section-copy">
@@ -197,31 +230,54 @@
               <div class="envelope-flap"></div>
             </div>
 
-            <button class="envelope-button" id="letter-button" type="button" aria-expanded="false" aria-controls="letter-content">
+            <button class="envelope-button" id="letter-button"
+              type="button" aria-expanded="false" aria-controls="letter-content">
               <span class="envelope-emoji">💌</span>
               <span id="letter-button-text">Tap to open</span>
             </button>
 
             <div class="letter-content" id="letter-content" hidden>
               <p>
-                Happy Birthday My Favorite Person Dempul! Every moment we spend together is truly extraordinary. I wish you knew just how much those little moments mean to me. From our little conversations and silly laughter to the simplest things we do together every second becomes a beautiful memory. You make ordinary days feel special and I hope you know how grateful I am to have someone like you in my life.
+                Happy Birthday My Favorite Person Dempul! Every moment we
+                spend together is truly extraordinary. I wish you knew just
+                how much those little moments mean to me. From our little
+                conversations and silly laughter to the simplest things we
+                do together every second becomes a beautiful memory. You make
+                ordinary days feel special and I hope you know how grateful
+                I am to have someone like you in my life.
               </p>
 
               <p>
-                Every day with you adds another beautiful chapter to my journey. Just when I think I couldn't possibly love and appreciate you more you prove me wrong in the sweetest ways. You do a million little things that bring happiness into my life sometimes without even realizing it. Your presence and kindness and the way you make me smile mean more to me than words could ever explain.
+                Every day with you adds another beautiful chapter to my
+                journey. Just when I think I couldn't possibly love and
+                appreciate you more you prove me wrong in the sweetest ways.
+                You do a million little things that bring happiness into my
+                life sometimes without even realizing it. Your presence and
+                kindness and the way you make me smile mean more to me than
+                words could ever explain.
               </p>
 
               <p>
-                I know fairy tales can come true because I have you. You are one of the most beautiful parts of my story and I hope we get to create many more wonderful memories together. I don't need every day to be perfect because having you around makes even the simplest days feel meaningful. I hope this new chapter of your life brings you endless happiness and beautiful experiences and everything your heart wishes for.
+                I know fairy tales can come true because I have you. You are
+                one of the most beautiful parts of my story and I hope we get
+                to create many more wonderful memories together. I don't need
+                every day to be perfect because having you around makes even
+                the simplest days feel meaningful. I hope this new chapter
+                of your life brings you endless happiness and beautiful
+                experiences and everything your heart wishes for.
               </p>
 
               <p>
-                Once again happy birthday Dempul! Thank you for being yourself and for bringing so much joy into my life and for making so many ordinary moments unforgettable. No matter how many birthdays come and go I hope you never forget how special you are. May your days always be filled with happiness and your dreams slowly turn into reality.
+                Once again happy birthday Dempul! Thank you for being yourself
+                and for bringing so much joy into my life and for making so
+                many ordinary moments unforgettable. No matter how many
+                birthdays come and go I hope you never forget how special you
+                are. May your days always be filled with happiness and your
+                dreams slowly turn into reality.
               </p>
 
               <p class="signature">With love, Eky ♡</p>
             </div>
-
           </div>
         </section>
       </section>
@@ -236,6 +292,7 @@
             <span class="star star-one">✦</span>
             <span class="star star-two">✧</span>
             <span class="star star-three">✦</span>
+            <span class="star star-four">♡</span>
           </div>
 
           <div class="song-info">
@@ -249,7 +306,7 @@
                 <small>Pamungkas · our little soundtrack</small>
               </div>
 
-              <button id="audio-play" class="play-button" type="button" aria-label="Putar lagu">▶</button>
+              <button id="audio-play" class="play-button" type="button">▶</button>
 
               <div class="audio-progress">
                 <span id="progress-fill"></span>
@@ -262,18 +319,24 @@
             </div>
 
             <p class="music-note">
-              Musik tetap berjalan saat kamu membuka menu lain. Tekan tombol Play untuk mulai mendengarkan ♡
+              Musik tetap berjalan saat kamu membuka menu lain.
+              Tekan tombol Play untuk mulai mendengarkan ♡
             </p>
           </div>
         </section>
       </section>
 
-      <!-- TIMELINE -->
+      <!-- OUR TIME -->
       <section class="page" id="page-timeline" data-page-panel="timeline" hidden>
         <section class="section timeline-section">
 
-          <p class="eyebrow">LITTLE BY LITTLE</p>
-          <h2>Our <em>Timeline</em></h2>
+          <div class="timeline-heading">
+            <p class="eyebrow">LITTLE BY LITTLE</p>
+            <h2>Our <em>Timeline</em></h2>
+            <p class="section-copy">
+              A little collection of moments that mean so much ♡
+            </p>
+          </div>
 
           <div class="timeline">
             <article class="timeline-item">
@@ -304,6 +367,47 @@
             </article>
           </div>
 
+          <div class="timeline-photo-wall">
+            <div class="timeline-photo-title">
+              <span>✧</span>
+              <h3>Little Pieces of Us</h3>
+              <p>Some pictures, a thousand little memories.</p>
+            </div>
+
+            <div class="timeline-gallery">
+              <figure class="time-photo">
+                <img src="./memory-1.webp" alt="Kenangan pertama" loading="lazy">
+                <figcaption>our little moment ♡</figcaption>
+              </figure>
+
+              <figure class="time-photo">
+                <img src="./memory-2.webp" alt="Kenangan bersama" loading="lazy">
+                <figcaption>just us</figcaption>
+              </figure>
+
+              <figure class="time-photo">
+                <img src="./memory-3.webp" alt="Kenangan indah" loading="lazy">
+                <figcaption>one lovely day</figcaption>
+              </figure>
+
+              <figure class="time-photo">
+                <img src="./memory-4.webp" alt="Kenangan photobooth" loading="lazy">
+                <figcaption>little happiness</figcaption>
+              </figure>
+
+              <figure class="time-photo">
+                <img src="./memory-5.webp" alt="Foto kenangan" loading="lazy">
+                <figcaption>favorite memories</figcaption>
+              </figure>
+
+              <figure class="time-photo">
+                <img src="./memory-6.webp" alt="Foto kenangan lainnya" loading="lazy">
+                <figcaption>always remembered ♡</figcaption>
+              </figure>
+            </div>
+
+            <p class="timeline-ending">And the story goes on... ♡</p>
+          </div>
         </section>
       </section>
 
