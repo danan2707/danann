@@ -53,7 +53,6 @@
       <span class="washi-tape tape-top-left" aria-hidden="true"></span>
       <span class="washi-tape tape-top-right" aria-hidden="true"></span>
 
-      <!-- Prangko & Cap Pos Surat Cinta -->
       <div class="airmail-stamp" aria-hidden="true">
         <span>FOR DEMPUL</span>
         <strong>♡</strong>
@@ -104,7 +103,7 @@
 
   <!-- WEBSITE UTAMA -->
   <div id="site" class="site-hidden">
-    <!-- Latar Belakang Rol Film 35mm Berjalan Nuansa Vintage -->
+    <!-- Latar Belakang Rol Film 35mm Berjalan Nuansa Vintage (5 baris penuh layar) -->
     <div class="vintage-bg-gallery" id="vintage-bg-gallery" aria-hidden="true"></div>
     <div class="vintage-bg-veil" aria-hidden="true"></div>
 
@@ -116,11 +115,11 @@
       <span class="pressed-flower pf-bl">❀</span>
     </div>
 
-    <!-- Efek Kilau Cahaya Hangat, Hati, Kelopak & Jejak Kursor -->
+    <!-- Efek Cahaya Hangat, Hati, Kelopak & Bunga Sentuhan Layar -->
     <div id="dust-layer" aria-hidden="true"></div>
     <div id="floating-hearts" aria-hidden="true"></div>
     <div id="petal-layer" aria-hidden="true"></div>
-    <div id="trail-layer" aria-hidden="true"></div>
+    <div id="touch-flower-layer" aria-hidden="true"></div>
 
     <!-- Kilatan Kamera Analog Saat Masuk Home -->
     <div class="shutter-flash" id="shutter-flash" aria-hidden="true"></div>
@@ -139,6 +138,15 @@
       <div class="photo-3d-actions" id="photo-3d-actions">
         <button type="button" class="small-button photo-flip-btn" id="photo-flip-btn">✎ Balik lihat catatan</button>
         <button type="button" class="small-button photo-close-btn" id="photo-close-btn">✕ Tutup</button>
+      </div>
+    </div>
+
+    <!-- Modal Interaktif (Toples Surat / Kupon / Kue Ulang Tahun / Buket Bunga) -->
+    <div id="interactive-modal" class="interactive-modal" hidden aria-modal="true" role="dialog">
+      <div class="interactive-modal-backdrop" id="modal-backdrop"></div>
+      <div class="interactive-modal-card" id="modal-card">
+        <button type="button" class="modal-close-x" id="modal-close-x" aria-label="Tutup">✕</button>
+        <div id="modal-body"></div>
       </div>
     </div>
 
@@ -239,7 +247,7 @@
           </div>
 
           <div class="moments-scrapbook reveal">
-            <!-- Kolom Kiri: Timeline + Toples Pesan Rahasia -->
+            <!-- Kolom Kiri: Timeline + Toples Surat -->
             <div class="moments-left-col">
               <div class="timeline">
                 <article class="timeline-item">
@@ -267,13 +275,13 @@
                 </article>
               </div>
 
-              <!-- Toples Pesan Rahasia -->
+              <!-- Toples Surat -->
               <div class="jar-widget" id="jar-widget">
-                <button type="button" class="jar-btn" id="jar-btn" aria-label="Ambil pesan rahasia dari toples">
+                <button type="button" class="jar-btn" id="jar-btn" aria-label="Buka surat dari toples">
                   <span class="jar-icon">🫙</span>
-                  <span>Toples Pesan · Ambil 1 ♡</span>
+                  <span>Toples Surat · Buka ♡</span>
                 </button>
-                <p class="jar-note-display" id="jar-note-display">Klik toplesnya untuk mengambil gulungan pesan dari Eky...</p>
+                <p class="jar-note-display" id="jar-note-display">Klik toplesnya untuk membuka surat kecil dari Eky...</p>
               </div>
             </div>
 
@@ -294,22 +302,22 @@
 
               <!-- 3 Kupon Cinta Vintage -->
               <div class="coupons-section">
-                <small class="coupons-title">VINTAGE LOVE COUPONS (KLIK UNTUK KLAIM)</small>
+                <small class="coupons-title">VINTAGE LOVE COUPONS (KLIK UNTUK BUKA KEJUTAN)</small>
                 <div class="coupons-grid">
-                  <button type="button" class="coupon-card" data-coupon="1">
+                  <button type="button" class="coupon-card" data-coupon="liburan">
                     <strong>Kupon Liburan</strong>
                     <span>1x Jalan Berdua</span>
-                    <em class="coupon-status">Tersedia</em>
+                    <em class="coupon-status">Klik aku ♡</em>
                   </button>
-                  <button type="button" class="coupon-card" data-coupon="2">
+                  <button type="button" class="coupon-card" data-coupon="peluk">
                     <strong>Kupon Peluk</strong>
                     <span>Peluk Sepuasnya</span>
-                    <em class="coupon-status">Tersedia</em>
+                    <em class="coupon-status">Klik aku ♡</em>
                   </button>
-                  <button type="button" class="coupon-card" data-coupon="3">
+                  <button type="button" class="coupon-card" data-coupon="cerita">
                     <strong>Kupon Cerita</strong>
                     <span>Dengar Kamu Kapan Saja</span>
-                    <em class="coupon-status">Tersedia</em>
+                    <em class="coupon-status">Klik aku ♡</em>
                   </button>
                 </div>
               </div>
@@ -429,14 +437,12 @@
                   </div>
                 </div>
 
-                <!-- Vintage Soundwave Visualizer -->
                 <div class="soundwave" id="soundwave" aria-hidden="true">
                   <span></span><span></span><span></span><span></span><span></span>
                   <span></span><span></span><span></span><span></span><span></span>
                 </div>
               </div>
 
-              <!-- Liner Note Tulisan Tangan -->
               <div class="liner-note">
                 <small>LINER NOTE</small>
                 <p>“Press play, my favorite person. Some songs just feel like home.” ♡</p>
@@ -513,20 +519,19 @@
             </article>
           </div>
 
-          <!-- Kue Lilin Interaktif + Buket Bunga Akhir -->
+          <!-- Tombol Aksi Kue Ulang Tahun & Buket Bunga -->
           <div class="time-interactive-row reveal">
             <button type="button" class="cake-wish-btn" id="cake-wish-btn">
               <span class="cake-graphic">
-                <span class="candle-flame" id="candle-flame">🔥</span>
-                <span class="candle-smoke" id="candle-smoke" hidden>💨</span>
+                <span class="candle-flame">🔥</span>
                 <span class="cake-base">🎂</span>
               </span>
-              <span class="cake-label" id="cake-label">Tiup Lilin &amp; Make a Wish ♡</span>
+              <span class="cake-label">Tiup Lilin &amp; Make a Wish ♡</span>
             </button>
 
             <button type="button" class="bouquet-gift-btn" id="bouquet-gift-btn">
               <span class="bouquet-emoji">💐</span>
-              <span class="bouquet-label" id="bouquet-label">Ambil Bunga Untukmu ♡</span>
+              <span class="bouquet-label">Ambil Bunga Untukmu ♡</span>
             </button>
           </div>
 
