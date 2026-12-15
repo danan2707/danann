@@ -5,21 +5,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>butettdempullll ♡</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-  <!-- PASSWORD GATE -->
+  <!-- PASSWORD -->
   <section class="gate" id="gate">
-    <div class="gate-flower flower-a">✿</div>
-    <div class="gate-flower flower-b">❀</div>
-    <div class="gate-flower flower-c">✿</div>
+    <span class="gate-flower flower-a">✿</span>
+    <span class="gate-flower flower-b">❀</span>
+    <span class="gate-flower flower-c">✿</span>
 
     <div class="gate-card">
       <span class="gate-stamp">♡</span>
@@ -30,69 +27,264 @@
         Ada sesuatu yang ingin kusimpan di sini.
         Masukkan tanggal rahasia kita untuk membukanya.
       </p>
-
       <form id="password-form">
-        <input
-          type="password"
-          id="password-input"
-          placeholder="Our little secret..."
-          autocomplete="off"
-          required
-        >
-        <button class="primary-button" type="submit">
-          Open your gift ♡
-        </button>
+        <input type="password" id="password-input"
+          placeholder="Our little secret..." autocomplete="off" required>
+        <button class="primary-button" type="submit">Open your gift ♡</button>
       </form>
-
       <p class="error" id="password-error"></p>
       <span class="gate-foot">made with love, just for you</span>
     </div>
   </section>
 
-  <!-- MAIN WEBSITE -->
+  <!-- WEBSITE -->
   <div id="site" class="site-hidden">
-
     <div class="paper-grain"></div>
     <div id="floating-hearts"></div>
-    <div id="cursor-sparkles"></div>
     <div id="petal-layer"></div>
+    <div id="transition-layer"></div>
+    <div id="burst-layer"></div>
 
-    <!-- NAVIGATION -->
-    <header class="topbar">
-      <button class="brand" data-scroll="home">♡ butettdempullll</button>
-
-      <nav>
-        <button class="nav-button active" data-scroll="home">Home</button>
-        <button class="nav-button" data-scroll="memories">Memories</button>
-        <button class="nav-button" data-scroll="letter">Letter</button>
-        <button class="nav-button" data-scroll="song">Our song</button>
-        <button class="nav-button" data-scroll="timeline">Our Time</button>
-      </nav>
-
-      <button class="music-mini" id="music-toggle">♫ Play music</button>
-    </header>
-
-    <!-- MUSIC -->
     <audio id="audio" preload="metadata" loop>
       <source src="Pamungkas_-_To_The_Bone_(mp3.pm).aac" type="audio/aac">
     </audio>
 
-    <!-- MUSIC PLAYER -->
+    <button class="music-mini" id="music-toggle">♫ Play music</button>
+
+    <main id="page-container">
+
+      <!-- HOME -->
+      <section class="page active" id="page-home" data-page="home">
+        <div class="page-decoration deco-one">✿</div>
+        <div class="page-decoration deco-two">❀</div>
+
+        <div class="home-layout">
+          <div class="hero-content reveal">
+            <span class="tape-label">a little surprise for you</span>
+            <p class="eyebrow">A DAY TO REMEMBER</p>
+            <h1>Happy Birthday<br><em>Dempullllkuuuu</em></h1>
+            <div class="ornament">✦ ─── ♡ ─── ✦</div>
+            <p class="hero-copy">
+              sayang maafyaa baruka pertama kali buat ini,
+              maaff sayang kalo terlalu simpel.
+            </p>
+            <p class="home-hint">
+              Ada banyak cerita kecil di sini. Coba buka satu-satu, ya ♡
+            </p>
+          </div>
+
+          <div class="hero-photo-wrap reveal">
+            <span class="photo-pin">✿</span>
+            <figure class="hero-photo photo-clickable">
+              <img src="memory-1.webp" alt="Our favorite moment">
+              <figcaption>our favorite little moment</figcaption>
+            </figure>
+            <span class="floating-tag tag-left">little moments</span>
+            <span class="floating-tag tag-right">♡ forever memories</span>
+          </div>
+        </div>
+
+        <div class="page-bottom">
+          <span class="page-number">01 / 05</span>
+          <button class="page-button next" data-next="memories">
+            Buka kenangan kita <span>→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- MEMORIES -->
+      <section class="page" id="page-memories" data-page="memories">
+        <div class="page-heading reveal">
+          <p class="eyebrow">OUR LITTLE ALBUM</p>
+          <h2>Sweet <em>Memories</em></h2>
+          <p>Potongan cerita yang mungkin sederhana, tapi selalu punya tempat tersendiri.</p>
+        </div>
+
+        <div class="gallery-wrap">
+          <div class="gallery" id="memories-gallery"></div>
+          <div class="gallery-controls">
+            <button class="small-button" id="memories-prev">← Foto sebelumnya</button>
+            <span class="gallery-count" id="memories-count">1–6 / 26</span>
+            <button class="small-button" id="memories-next">Foto berikutnya →</button>
+          </div>
+        </div>
+
+        <div class="page-bottom">
+          <button class="page-button previous" data-prev="home">← Sebelumnya</button>
+          <span class="page-number">02 / 05</span>
+          <button class="page-button next" data-next="letter">Selanjutnya →</button>
+        </div>
+      </section>
+
+      <!-- LETTER -->
+      <section class="page" id="page-letter" data-page="letter">
+        <div class="letter-card reveal">
+          <span class="letter-flower">❀</span>
+          <p class="eyebrow">A LETTER FOR YOU</p>
+          <h2>A little <em>love note</em></h2>
+          <p class="letter-intro">Ada surat kecil yang ingin kusampaikan. Buka amplopnya, ya.</p>
+
+          <div class="envelope-scene" id="envelope">
+            <div class="envelope-back"></div>
+            <div class="letter-paper">
+              <span>For you,</span>
+              <span class="paper-heart">♡</span>
+              <small>with love</small>
+            </div>
+            <div class="envelope-front"></div>
+            <div class="envelope-flap"></div>
+          </div>
+
+          <button class="envelope-button" id="envelope-button">
+            ✉ Open my letter
+          </button>
+
+          <article class="letter-content" id="letter-content" hidden>
+            <p>To my favorite person,</p>
+            <p>
+              I don't know how to put everything into words,
+              but I'm really grateful that you came into my life.
+              You make ordinary days feel a little more special.
+            </p>
+            <p>
+              Thank you for every laugh, every little moment,
+              and every memory we've made together.
+              I hope we get to make many more.
+            </p>
+            <p>
+              I may not always be perfect, but I hope you know
+              that every little thing I make comes from a sincere heart.
+            </p>
+            <p>
+              Happy birthday once again.
+              Semoga banyak hal baik datang ke hidupmu.
+            </p>
+            <p class="signature">With love, Eky ♡</p>
+          </article>
+        </div>
+
+        <div class="page-bottom">
+          <button class="page-button previous" data-prev="memories">← Sebelumnya</button>
+          <span class="page-number">03 / 05</span>
+          <button class="page-button next" data-next="song">Selanjutnya →</button>
+        </div>
+      </section>
+
+      <!-- SONG -->
+      <section class="page" id="page-song" data-page="song">
+        <div class="song-layout">
+          <div class="song-art-wrap reveal">
+            <div class="song-art">
+              <div class="cassette">
+                <div class="cassette-top"><span>LOVE NOTES</span><span>✿</span></div>
+                <div class="cassette-window">
+                  <div class="reel"></div>
+                  <div class="tape-line"></div>
+                  <div class="reel"></div>
+                </div>
+                <div class="cassette-bottom">
+                  <span>SIDE A</span><span>♡</span><span>FOREVER</span>
+                </div>
+              </div>
+            </div>
+            <span class="cassette-flower flower-one">✿</span>
+            <span class="cassette-flower flower-two">❀</span>
+          </div>
+
+          <div class="song-info reveal">
+            <p class="eyebrow">A SONG THAT REMINDS ME OF YOU</p>
+            <h2>Songs <em>for you</em></h2>
+            <p class="section-copy">
+              Ada lagu yang mungkin terdengar biasa,
+              tapi selalu punya cerita tersendiri saat didengarkan.
+            </p>
+
+            <div class="song-player-card">
+              <div class="track-name">
+                <strong>To The Bone</strong>
+                <small>Pamungkas · our little soundtrack</small>
+              </div>
+              <button class="play-button" id="audio-play">▶</button>
+              <div class="audio-progress"><span id="audio-progress"></span></div>
+              <div class="audio-times">
+                <span id="audio-current">0:00</span>
+                <span id="audio-duration">0:00</span>
+              </div>
+            </div>
+            <p class="music-note">"Some songs just feel like home." ♡</p>
+          </div>
+        </div>
+
+        <div class="page-bottom">
+          <button class="page-button previous" data-prev="letter">← Sebelumnya</button>
+          <span class="page-number">04 / 05</span>
+          <button class="page-button next" data-next="timeline">Selanjutnya →</button>
+        </div>
+      </section>
+
+      <!-- OUR TIME -->
+      <section class="page" id="page-timeline" data-page="timeline">
+        <div class="page-heading reveal">
+          <p class="eyebrow">LITTLE BY LITTLE</p>
+          <h2>Our <em>Timeline</em></h2>
+          <p>A little collection of moments that mean so much ♡</p>
+        </div>
+
+        <div class="timeline-content">
+          <div class="timeline">
+            <article class="timeline-item">
+              <span class="timeline-dot">♡</span>
+              <small>THE BEGINNING</small>
+              <h3>Awal cerita</h3>
+              <p>Satu momen sederhana yang buatki bisa bersama.</p>
+            </article>
+            <article class="timeline-item">
+              <span class="timeline-dot">♡</span>
+              <small>THE ADVENTURES</small>
+              <h3>Hari-hari penuh cerita</h3>
+              <p>Setiap hari libur haruski sempatkan sedikit waktu buat kita berdua.</p>
+            </article>
+            <article class="timeline-item">
+              <span class="timeline-dot">♡</span>
+              <small>MORE TO COME</small>
+              <h3>Mauka sama kamu selamanya</h3>
+              <p>Semoga ada lebih banyak hal baik untuk dikenang.</p>
+            </article>
+          </div>
+
+          <div class="timeline-photo-wall">
+            <div class="timeline-photo-title">
+              <span>✿</span>
+              <h3>Our little <em>gallery</em></h3>
+              <p>Every picture holds a little piece of us.</p>
+            </div>
+            <div class="timeline-gallery" id="timeline-gallery"></div>
+            <div class="gallery-controls">
+              <button class="small-button" id="timeline-prev">← Foto sebelumnya</button>
+              <span class="gallery-count" id="timeline-count">1–6 / 26</span>
+              <button class="small-button" id="timeline-next">Foto berikutnya →</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="timeline-ending">And our story goes on... ♡</p>
+
+        <div class="page-bottom">
+          <button class="page-button previous" data-prev="song">← Kembali</button>
+          <span class="page-number">05 / 05</span>
+          <button class="page-button next" data-next="home">Kembali ke Awal ♡</button>
+        </div>
+      </section>
+    </main>
+
     <aside class="global-player">
       <div class="global-track">
-        <div class="music-note-icon">♫</div>
-        <div>
-          <strong>To The Bone</strong>
-          <small>Pamungkas · our little soundtrack</small>
-        </div>
+        <span class="music-note-icon">♫</span>
+        <div><strong>To The Bone</strong><small>Pamungkas</small></div>
       </div>
-
       <button class="global-play" id="global-play">▶</button>
-
       <div class="global-progress-wrap">
-        <div class="global-progress">
-          <span id="global-progress"></span>
-        </div>
+        <div class="global-progress"><span id="global-progress"></span></div>
         <div class="global-times">
           <span id="current-time">0:00</span>
           <span id="duration">0:00</span>
@@ -100,263 +292,10 @@
       </div>
     </aside>
 
-    <main id="page-container">
-
-      <!-- HOME -->
-      <section class="page hero-section" id="home">
-        <div class="floral-corner floral-left">✿ ❀ ✿</div>
-        <div class="floral-corner floral-right">❀ ✿ ❀</div>
-
-        <div class="hero-content reveal">
-          <span class="tape-label">a little surprise for you</span>
-
-          <p class="eyebrow">A DAY TO REMEMBER</p>
-
-          <h1>Happy Birthday<br>
-            <em>Dempullllkuuuu</em>
-          </h1>
-
-          <div class="ornament">✦ ─── ♡ ─── ✦</div>
-
-          <p class="hero-copy">
-            sayang maafyaa baruka pertama kali buat ini,
-            maaff sayang kalo terlalu simpel.
-          </p>
-
-          <button class="primary-button" data-scroll="memories">
-            Buka kenangan kita ♡
-          </button>
-        </div>
-
-        <div class="hero-photo-wrap reveal">
-          <span class="photo-pin">✿</span>
-          <div class="hero-photo-shadow"></div>
-
-          <figure class="hero-photo">
-            <img src="memory-1.webp" alt="Our favorite moment">
-            <figcaption>our favorite little moment</figcaption>
-          </figure>
-
-          <span class="floating-tag tag-left">little moments</span>
-          <span class="floating-tag tag-right">♡ forever memories</span>
-        </div>
-
-        <p class="home-hint reveal">
-          Ada banyak cerita kecil di sini. Coba buka satu-satu, ya ♡
-        </p>
-
-        <div class="scroll-indicator">
-          <span>scroll to explore</span>
-          <span class="scroll-arrow">↓</span>
-        </div>
-      </section>
-
-      <!-- INTRO -->
-      <section class="intro-section section reveal">
-        <p class="eyebrow">OUR LITTLE WORLD</p>
-        <h2>Little things, <em>big memories</em></h2>
-
-        <p class="section-copy">
-          Di bawah langit senja kita bertemu dalam kesederhanaan.
-          Ditemani es teh hangat dan rintik hujan.
-          Setiap gambar punya cerita dan setiap lagu menyimpan
-          kenangan yang layak dikenang.
-        </p>
-
-        <div class="heart-divider">♡ <span>✦</span> ♡</div>
-      </section>
-
-      <!-- MEMORIES -->
-      <section class="section memories-section" id="memories">
-        <div class="section-heading reveal">
-          <p class="eyebrow">OUR LITTLE ALBUM</p>
-          <h2>Sweet <em>Memories</em></h2>
-          <p class="section-copy">
-            Potongan cerita yang mungkin sederhana,
-            tapi selalu punya tempat tersendiri.
-          </p>
-        </div>
-
-        <div class="gallery" id="memories-gallery"></div>
-
-        <p class="gallery-note reveal">
-          If I could keep one thing forever, it would be these moments ♡
-        </p>
-      </section>
-
-      <!-- LETTER -->
-      <section class="section letter-section" id="letter">
-        <div class="letter-card reveal">
-          <div class="letter-flower">❀</div>
-          <p class="eyebrow">A LETTER FOR YOU</p>
-          <h2>A little <em>love note</em></h2>
-
-          <p class="letter-intro">
-            Ada surat kecil yang ingin kusampaikan.
-            Buka amplopnya, ya.
-          </p>
-
-          <div class="envelope-scene" id="envelope">
-            <div class="envelope-back"></div>
-
-            <div class="letter-paper">
-              <span>For you,</span>
-              <span class="paper-heart">♡</span>
-              <small>with love</small>
-            </div>
-
-            <div class="envelope-front"></div>
-            <div class="envelope-flap"></div>
-          </div>
-
-          <button class="envelope-button" id="envelope-button">
-            <span class="envelope-emoji">✉</span>
-            Open my letter
-          </button>
-
-          <article class="letter-content" id="letter-content" hidden>
-            <p>To my favorite person,</p>
-
-            <p>
-              I don't know how to put everything into words,
-              but I'm really grateful that you came into my life.
-              You make ordinary days feel a little more special.
-            </p>
-
-            <p>
-              Thank you for every laugh, every little moment,
-              and every memory we've made together.
-              I hope we get to make many more.
-            </p>
-
-            <p>
-              I may not always be perfect, but I hope you know
-              that every little thing I make comes from a sincere heart.
-            </p>
-
-            <p>
-              Happy birthday once again.
-              Semoga banyak hal baik datang ke hidupmu.
-            </p>
-
-            <p class="signature">With love, Eky ♡</p>
-          </article>
-        </div>
-      </section>
-
-      <!-- SONG -->
-      <section class="section song-section" id="song">
-        <div class="song-art-wrap reveal">
-          <div class="song-art">
-            <div class="cassette">
-              <div class="cassette-top">
-                <span>LOVE NOTES</span>
-                <span>✿</span>
-              </div>
-
-              <div class="cassette-window">
-                <div class="reel"></div>
-                <div class="tape-line"></div>
-                <div class="reel"></div>
-              </div>
-
-              <div class="cassette-bottom">
-                <span>SIDE A</span>
-                <span>♡</span>
-                <span>FOREVER</span>
-              </div>
-            </div>
-          </div>
-          <span class="cassette-flower flower-one">✿</span>
-          <span class="cassette-flower flower-two">❀</span>
-        </div>
-
-        <div class="song-info reveal">
-          <p class="eyebrow">A SONG THAT REMINDS ME OF YOU</p>
-          <h2>Songs <em>for you</em></h2>
-
-          <p class="section-copy">
-            Ada lagu yang mungkin terdengar biasa,
-            tapi selalu punya cerita tersendiri saat didengarkan.
-          </p>
-
-          <div class="song-player-card">
-            <div class="track-name">
-              <strong>To The Bone</strong>
-              <small>Pamungkas · our little soundtrack</small>
-            </div>
-
-            <button class="play-button" id="audio-play">▶</button>
-
-            <div class="audio-progress">
-              <span id="audio-progress"></span>
-            </div>
-
-            <div class="audio-times">
-              <span id="audio-current">0:00</span>
-              <span id="audio-duration">0:00</span>
-            </div>
-          </div>
-
-          <p class="music-note">
-            "Some songs just feel like home." ♡
-          </p>
-        </div>
-      </section>
-
-      <!-- TIMELINE -->
-      <section class="section timeline-section" id="timeline">
-        <div class="section-heading timeline-heading reveal">
-          <p class="eyebrow">LITTLE BY LITTLE</p>
-          <h2>Our <em>Timeline</em></h2>
-          <p class="section-copy">
-            A little collection of moments that mean so much ♡
-          </p>
-        </div>
-
-        <div class="timeline">
-          <article class="timeline-item reveal">
-            <span class="timeline-dot">♡</span>
-            <small>THE BEGINNING</small>
-            <h3>Awal cerita</h3>
-            <p>Satu momen sederhana yang buatki bisa bersama.</p>
-          </article>
-
-          <article class="timeline-item reveal">
-            <span class="timeline-dot">♡</span>
-            <small>THE ADVENTURES</small>
-            <h3>Hari-hari penuh cerita</h3>
-            <p>Setiap hari libur haruski sempatkan sedikit waktu buat kita berdua.</p>
-          </article>
-
-          <article class="timeline-item reveal">
-            <span class="timeline-dot">♡</span>
-            <small>MORE TO COME</small>
-            <h3>Mauka sama kamu selamanya</h3>
-            <p>Semoga ada lebih banyak hal baik untuk dikenang.</p>
-          </article>
-        </div>
-
-        <div class="timeline-photo-wall reveal">
-          <div class="timeline-photo-title">
-            <span>✿</span>
-            <h3>Our little <em>gallery</em></h3>
-            <p>Every picture holds a little piece of us.</p>
-          </div>
-
-          <div class="timeline-gallery" id="timeline-gallery"></div>
-        </div>
-
-        <p class="timeline-ending">And our story goes on... ♡</p>
-      </section>
-
-    </main>
-
     <footer>
       <p>made with ♡ · Danann dan Butett</p>
       <span>some memories are meant to stay forever</span>
     </footer>
-
   </div>
 
   <script src="script.js"></script>
