@@ -4,498 +4,314 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fff0f6">
-
+  <meta name="description" content="A little place made with love and memories.">
   <title>butettdempullll ♡</title>
-
   <link rel="stylesheet" href="./style.css">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
 </head>
-
 <body>
 
-<!-- HALAMAN KATA SANDI -->
-<div class="gate" id="gate">
-  <div class="gate-card">
+  <div class="gate" id="gate">
+    <div class="gate-card">
+      <div class="gate-heart">♡</div>
+      <p class="eyebrow">A LITTLE PLACE JUST FOR US</p>
+      <h1>butett<br><em>dempullll</em></h1>
+      <p class="gate-copy">Ada cerita dan kenangan kecil di dalam sini.<br>Masukkan kata sandi untuk membukanya.</p>
 
-    <div class="gate-heart">♡</div>
+      <form id="password-form">
+        <input id="password-input" type="password" placeholder="Masukkan kata sandi" autocomplete="current-password" required>
+        <button class="primary-button" type="submit">Open our story ♡</button>
+        <p class="error" id="password-error" aria-live="polite"></p>
+      </form>
 
-    <p class="eyebrow">A LITTLE PLACE JUST FOR US</p>
-
-    <h1>
-      butett<br>
-      <em>dempullll</em>
-    </h1>
-
-    <p class="gate-copy">
-      Ada cerita dan kenangan kecil di dalam sini.<br>
-      Masukkan kata sandi untuk membukanya.
-    </p>
-
-    <form id="password-form">
-      <input
-        id="password-input"
-        type="password"
-        placeholder="Masukkan kata sandi"
-        autocomplete="current-password"
-        required
-      >
-
-      <button class="primary-button" type="submit">
-        Open our story ♡
-      </button>
-
-      <p class="error" id="password-error" aria-live="polite"></p>
-    </form>
-
-    <span class="gate-foot">
-      made with love and little memories
-    </span>
-
+      <span class="gate-foot">made with love and little memories</span>
+    </div>
   </div>
-</div>
 
+  <div id="site" class="site-hidden" aria-hidden="true">
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div id="floating-hearts" aria-hidden="true"></div>
+    <div id="cursor-sparkles" aria-hidden="true"></div>
 
-<!-- ISI WEBSITE -->
-<div id="site" class="site-hidden" aria-hidden="true">
+    <header class="topbar">
+      <button class="brand nav-button" type="button" data-page="home">♡ butettdempullll</button>
 
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
-  <div id="floating-hearts"></div>
+      <nav aria-label="Navigasi utama">
+        <button class="nav-button active" type="button" data-page="home">Home</button>
+        <button class="nav-button" type="button" data-page="memories">Memories</button>
+        <button class="nav-button" type="button" data-page="letter">Letter</button>
+        <button class="nav-button" type="button" data-page="song">Our song</button>
+        <button class="nav-button" type="button" data-page="timeline">Timeline</button>
+      </nav>
 
+      <button class="music-mini" id="music-toggle" type="button" aria-label="Putar atau jeda lagu">
+        ♫ <span id="music-label">Play music</span>
+      </button>
+    </header>
 
-  <!-- NAVIGASI -->
-  <header class="topbar">
-
-    <a class="brand" href="#home">
-      ♡ butettdempullll
-    </a>
-
-    <nav>
-      <a href="#memories">Memories</a>
-      <a href="#letter">Letter</a>
-      <a href="#song">Our song</a>
-      <a href="#timeline">Timeline</a>
-    </nav>
-
-    <button class="music-mini" id="music-toggle">
-      ♫ <span id="music-label">Play music</span>
-    </button>
-
-  </header>
-
-
-  <main>
-
-    <!-- HALAMAN UTAMA -->
-    <section class="hero section" id="home">
-
-      <div class="hero-sparkle sparkle-a">✦</div>
-      <div class="hero-sparkle sparkle-b">✧</div>
-
-      <p class="eyebrow">
-        A LITTLE PLACE MADE WITH LOVE
-      </p>
-
-      <h1>
-        Happy Birthday<br>
-        <em>Dempullllkuuuu</em>
-      </h1>
-
-      <p class="hero-copy">
-        sayang maafyaa baruka pertama kali buat ini, 
-        maaff sayang kalo terlalu simpel.
-      </p>
-
-      <a class="primary-button" href="#memories">
-        Play musiknya dulu baru klik ini sayang ♡
-      </a>
-
-      <div class="hero-photo-wrap">
-
-        <div class="orbit orbit-one"></div>
-        <div class="orbit orbit-two"></div>
-
-        <div class="hero-photo">
-          <img
-            src="./memory-1.webp"
-            alt="Kenangan di pantai saat matahari terbenam"
-            fetchpriority="high"
-          >
-        </div>
-
-        <span class="floating-tag tag-left">
-          little moments
+    <div class="global-player" aria-label="Pemutar musik">
+      <div class="global-track">
+        <span class="music-note-icon">♫</span>
+        <span>
+          <strong>To The Bone</strong>
+          <small>Pamungkas · our little soundtrack</small>
         </span>
-
-        <span class="floating-tag tag-right">
-          ♡ forever memories
-        </span>
-
       </div>
 
-      <a class="scroll-cue" href="#memories">
-        SCROLL TO EXPLORE
-        <span>↓</span>
-      </a>
+      <button id="global-play" class="global-play" type="button" aria-label="Putar lagu">▶</button>
 
-    </section>
-
-
-    <!-- BAGIAN INTRO -->
-    <section class="section intro-section">
-
-      <p class="eyebrow">
-        A NOTE TO REMEMBER
-      </p>
-
-      <h2>
-        Some moments Dempul<br>
-        <em>their own little home.</em>
-      </h2>
-
-      <p class="section-copy">
-        Di bawah langit senja kita bertemu dalam kesederhanaan. 
-        Ditemani es teh hangat dan rintik hujan. 
-        Setiap gambar punya cerita dan setiap lagu menyimpan kenangan yang layak dikenang.
-      </p>
-
-      <div class="heart-divider">
-        ♡ <span>✧</span> ♡
-      </div>
-
-    </section>
-
-
-    <!-- GALERI FOTO -->
-    <section class="section memories-section" id="memories">
-
-      <div class="section-heading">
-
-        <p class="eyebrow">
-          THE BUTET DEMPUL PHOTO
-        </p>
-
-        <h2>
-          Our <em>Memories</em>
-        </h2>
-
-        <p class="section-copy">
-          Kumpulan foto yang menurutku punya another feeling, 
-          another story worth remembering.
-        </p>
-
-      </div>
-
-
-      <div class="gallery">
-
-        <figure class="polaroid tilt-left">
-          <img
-            src="./memory-1.webp"
-            alt="Foto di pantai saat senja"
-            loading="lazy"
-          >
-          <figcaption>golden hour ♡</figcaption>
-        </figure>
-
-
-        <figure class="polaroid tilt-right">
-          <img
-            src="./memory-2.webp"
-            alt="Kenangan di antara bebatuan"
-            loading="lazy"
-          >
-          <figcaption>little adventure</figcaption>
-        </figure>
-
-
-        <figure class="polaroid tilt-left lower">
-          <img
-            src="./memory-3.webp"
-            alt="Foto bersama"
-            loading="lazy"
-          >
-          <figcaption>one lovely day</figcaption>
-        </figure>
-
-
-        <figure class="polaroid tilt-right lower">
-          <img
-            src="./memory-4.webp"
-            alt="Foto photobooth"
-            loading="lazy"
-          >
-          <figcaption>sweet memories</figcaption>
-        </figure>
-
-
-        <figure class="polaroid tilt-left">
-          <img
-            src="./memory-5.webp"
-            alt="Foto photobooth kenangan"
-            loading="lazy"
-          >
-          <figcaption>tiny moments</figcaption>
-        </figure>
-
-
-        <figure class="polaroid tilt-right">
-          <img
-            src="./memory-6.webp"
-            alt="Foto photobooth lainnya"
-            loading="lazy"
-          >
-          <figcaption>always a favorite ♡</figcaption>
-        </figure>
-
-      </div>
-
-    </section>
-
-
-    <!-- BAGIAN SURAT -->
-    <section class="letter-section section" id="letter">
-
-      <div class="letter-card">
-
-        <div class="letter-flower">✿</div>
-
-        <p class="eyebrow">
-          A LITTLE MESSAGE
-        </p>
-
-        <h2>
-          A Letter <em>For You</em>
-        </h2>
-
-        <p class="section-copy">
-          Baca ini dan janganki pake translet, usahaki mengerti sendiri.
-        </p>
-
-        <button
-          class="envelope-button"
-          id="letter-button"
-          aria-expanded="false"
-          type="button"
-        >
-
-          <span class="envelope">💌</span>
-
-          <span id="letter-button-text">
-            Tap to open
-          </span>
-
-        </button>
-
-
-        <div
-          class="letter-content"
-          id="letter-content"
-          hidden
-        >
-
-          <p>
-            Happy Birthday My Favorite Person Dempul!
-            Every moment we spend together is truly extraordinary
-            I wish you knew just how much those little moments mean to me. 
-            From our little conversations and silly laughter 
-            to the simplest things we do together every second 
-            becomes a beautiful memory. You make ordinary days feel 
-            special and I hope you know how grateful I am to have someone like you in my life.
-          <p>
-            Every day with you adds another beautiful chapter to my journey. 
-            Just when I think I couldn't possibly love and appreciate you 
-            more you prove me wrong in the sweetest ways. You do a million 
-            little things that bring happiness into my life sometimes without even realizing it.
-            Your presence and kindness and the way you make me smile 
-            mean more to me than words could ever explain.
-          <p>
-            I know fairy tales can come true because I have you. 
-            You are one of the most beautiful parts of my story 
-            and I hope we get to create many more wonderful memories together. 
-            I don't need every day to be perfect because having you 
-            around makes even the simplest days feel meaningful. 
-            I hope this new chapter of your life brings you endless 
-            happiness and beautiful experiences and everything your heart wishes for.
-          </p>
-
-           <p>
-           Once again happy birthday Dempul!
-           Thank you for being yourself and for bringing so much joy 
-           into my life and for making so many ordinary moments unforgettable. 
-           No matter how many birthdays come and go I hope you never forget how special you are. 
-           May your days always be filled with happiness and your dreams slowly turn into reality.
-          </p>
-
-          <p class="signature">
-            With love, Eky ♡
-          </p>
-
+      <div class="global-progress-wrap">
+        <div class="global-progress">
+          <span id="global-progress-fill"></span>
         </div>
-
+        <div class="global-times">
+          <span id="global-current-time">0:00</span>
+          <span id="global-duration">0:00</span>
+        </div>
       </div>
+    </div>
 
-    </section>
+    <audio id="audio" src="./Pamungkas_-_To_The_Bone_(mp3.pm).aac" preload="metadata"></audio>
 
+    <main id="page-container" aria-live="polite">
 
-    <!-- BAGIAN LAGU -->
-    <section class="section song-section" id="song">
+      <!-- HOME -->
+      <section class="page active" id="page-home" data-page-panel="home">
+        <div class="hero section">
+          <span class="hero-sparkle sparkle-a">✦</span>
+          <span class="hero-sparkle sparkle-b">✧</span>
 
-      <div class="song-art">
+          <p class="eyebrow">A LITTLE PLACE MADE WITH LOVE</p>
 
-        <div class="moon">☾</div>
+          <h1>Happy Birthday<br><em>Dempullllkuuuu</em></h1>
 
-        <div class="song-heart">♡</div>
+          <p class="hero-copy">
+            sayang maafyaa baruka pertama kali buat ini, maaff sayang kalo terlalu simpel.
+          </p>
 
-        <span class="star star-one">✦</span>
-        <span class="star star-two">✧</span>
-        <span class="star star-three">✦</span>
-
-      </div>
-
-
-      <div class="song-info">
-
-        <p class="eyebrow">
-          A MELODY TO KEEP
-        </p>
-
-        <h2>
-          Our Favorite <em>Song</em>
-        </h2>
-
-        <p class="section-copy">
-          To the Bone — Pamungkas
-        </p>
-
-
-        <div class="audio-player">
-
-          <div class="track-name">
-            <strong>To the Bone</strong>
-            <small>Pamungkas · our little soundtrack</small>
-          </div>
-
-          <audio
-            id="audio"
-            src="./Pamungkas_-_To_The_Bone_(mp3.pm).aac"
-            preload="metadata"
-          ></audio>
-
-          <button
-            id="audio-play"
-            class="play-button"
-            aria-label="Putar lagu"
-            type="button"
-          >
-            ▶
+          <button class="primary-button" type="button" data-go="memories">
+            Lihat kenangan kita ♡
           </button>
 
-          <div class="audio-progress">
-            <span id="progress-fill"></span>
+          <div class="hero-photo-wrap">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+
+            <div class="hero-photo">
+              <img src="./memory-1.webp" alt="Kenangan di pantai saat matahari terbenam" fetchpriority="high">
+            </div>
+
+            <span class="floating-tag tag-left">little moments</span>
+            <span class="floating-tag tag-right">♡ forever memories</span>
           </div>
 
-          <div class="audio-times">
-            <span id="current-time">0:00</span>
-            <span id="duration">0:00</span>
-          </div>
-
+          <p class="home-hint">Pilih menu di atas untuk membuka setiap cerita ♡</p>
         </div>
 
-        <p class="music-note">
-          File audio: Pamungkas_-_To_The_Bone_(mp3.pm).aac.
-          Pastikan file berada sejajar dengan index.html.
-        </p>
+        <div class="section intro-section">
+          <p class="eyebrow">A NOTE TO REMEMBER</p>
 
-      </div>
+          <h2>Some moments Dempul<br><em>their own little home.</em></h2>
 
-    </section>
+          <p class="section-copy">
+            Di bawah langit senja kita bertemu dalam kesederhanaan. Ditemani es teh hangat dan rintik hujan. Setiap gambar punya cerita dan setiap lagu menyimpan kenangan yang layak dikenang.
+          </p>
 
+          <div class="heart-divider">♡ <span>✧</span> ♡</div>
+        </div>
+      </section>
 
-    <!-- TIMELINE -->
-    <section class="section timeline-section" id="timeline">
+      <!-- MEMORIES -->
+      <section class="page" id="page-memories" data-page-panel="memories" hidden>
+        <section class="section memories-section">
 
-      <p class="eyebrow">
-        LITTLE BY LITTLE
-      </p>
-
-      <h2>
-        Our <em>Timeline</em>
-      </h2>
-
-      <div class="timeline">
-
-        <div class="timeline-item">
-
-          <span class="timeline-dot">♡</span>
-
-          <div>
-            <small>THE BEGINNING</small>
-
-            <h3>Awal cerita</h3>
-
-            <p>
-              Satu momen sederhana yang buatki bisa bersama.
+          <div class="section-heading">
+            <p class="eyebrow">THE BUTET DEMPUL PHOTO</p>
+            <h2>Our <em>Memories</em></h2>
+            <p class="section-copy">
+              Kumpulan foto yang menurutku punya another feeling, another story worth remembering.
             </p>
           </div>
 
-        </div>
+          <div class="gallery">
+            <figure class="polaroid tilt-left">
+              <img src="./memory-1.webp" alt="Foto di pantai saat senja" loading="lazy">
+              <figcaption>golden hour ♡</figcaption>
+            </figure>
 
+            <figure class="polaroid tilt-right">
+              <img src="./memory-2.webp" alt="Kenangan di antara bebatuan" loading="lazy">
+              <figcaption>little adventure</figcaption>
+            </figure>
 
-        <div class="timeline-item">
+            <figure class="polaroid tilt-left lower">
+              <img src="./memory-3.webp" alt="Foto bersama" loading="lazy">
+              <figcaption>one lovely day</figcaption>
+            </figure>
 
-          <span class="timeline-dot">♡</span>
+            <figure class="polaroid tilt-right lower">
+              <img src="./memory-4.webp" alt="Foto photobooth" loading="lazy">
+              <figcaption>sweet memories</figcaption>
+            </figure>
 
-          <div>
-            <small>THE ADVENTURES</small>
+            <figure class="polaroid tilt-left">
+              <img src="./memory-5.webp" alt="Foto photobooth kenangan" loading="lazy">
+              <figcaption>tiny moments</figcaption>
+            </figure>
 
-            <h3>Hari-hari penuh cerita</h3>
-
-            <p>
-              Setiap hari  libur haruski sempatkan sedikit waktu buat kita berdua.
-            </p>
+            <figure class="polaroid tilt-right">
+              <img src="./memory-6.webp" alt="Foto photobooth lainnya" loading="lazy">
+              <figcaption>always a favorite ♡</figcaption>
+            </figure>
           </div>
 
-        </div>
+          <p class="section-copy gallery-note">Setiap foto menyimpan cerita kecil kita ♡</p>
+        </section>
+      </section>
 
+      <!-- LETTER -->
+      <section class="page" id="page-letter" data-page-panel="letter" hidden>
+        <section class="section letter-section">
+          <div class="letter-card">
 
-        <div class="timeline-item">
+            <div class="letter-flower">✿</div>
 
-          <span class="timeline-dot">♡</span>
+            <p class="eyebrow">A LITTLE MESSAGE</p>
 
-          <div>
-            <small>MORE TO COME</small>
+            <h2>A Letter <em>For You</em></h2>
 
-            <h3>Mauka sama kamu selamanya</h3>
-
-            <p>
-              Semoga ada lebih banyak hal baik untuk dikenang.
+            <p class="section-copy">
+              Baca ini dan janganki pake translet, usahaki mengerti sendiri.
             </p>
+
+            <div class="envelope-scene" id="envelope-scene">
+              <div class="envelope-back"></div>
+              <div class="letter-paper">
+                <span class="paper-heart">♡</span>
+                <span>A little letter for you</span>
+              </div>
+              <div class="envelope-front"></div>
+              <div class="envelope-flap"></div>
+            </div>
+
+            <button class="envelope-button" id="letter-button" type="button" aria-expanded="false" aria-controls="letter-content">
+              <span class="envelope-emoji">💌</span>
+              <span id="letter-button-text">Tap to open</span>
+            </button>
+
+            <div class="letter-content" id="letter-content" hidden>
+              <p>
+                Happy Birthday My Favorite Person Dempul! Every moment we spend together is truly extraordinary. I wish you knew just how much those little moments mean to me. From our little conversations and silly laughter to the simplest things we do together every second becomes a beautiful memory. You make ordinary days feel special and I hope you know how grateful I am to have someone like you in my life.
+              </p>
+
+              <p>
+                Every day with you adds another beautiful chapter to my journey. Just when I think I couldn't possibly love and appreciate you more you prove me wrong in the sweetest ways. You do a million little things that bring happiness into my life sometimes without even realizing it. Your presence and kindness and the way you make me smile mean more to me than words could ever explain.
+              </p>
+
+              <p>
+                I know fairy tales can come true because I have you. You are one of the most beautiful parts of my story and I hope we get to create many more wonderful memories together. I don't need every day to be perfect because having you around makes even the simplest days feel meaningful. I hope this new chapter of your life brings you endless happiness and beautiful experiences and everything your heart wishes for.
+              </p>
+
+              <p>
+                Once again happy birthday Dempul! Thank you for being yourself and for bringing so much joy into my life and for making so many ordinary moments unforgettable. No matter how many birthdays come and go I hope you never forget how special you are. May your days always be filled with happiness and your dreams slowly turn into reality.
+              </p>
+
+              <p class="signature">With love, Eky ♡</p>
+            </div>
+
+          </div>
+        </section>
+      </section>
+
+      <!-- SONG -->
+      <section class="page" id="page-song" data-page-panel="song" hidden>
+        <section class="section song-section">
+
+          <div class="song-art">
+            <div class="moon">☾</div>
+            <div class="song-heart">♡</div>
+            <span class="star star-one">✦</span>
+            <span class="star star-two">✧</span>
+            <span class="star star-three">✦</span>
           </div>
 
-        </div>
+          <div class="song-info">
+            <p class="eyebrow">A MELODY TO KEEP</p>
+            <h2>Our Favorite <em>Song</em></h2>
+            <p class="section-copy">To the Bone — Pamungkas</p>
 
-      </div>
+            <div class="song-player-card">
+              <div class="track-name">
+                <strong>To the Bone</strong>
+                <small>Pamungkas · our little soundtrack</small>
+              </div>
 
-    </section>
+              <button id="audio-play" class="play-button" type="button" aria-label="Putar lagu">▶</button>
 
-  </main>
+              <div class="audio-progress">
+                <span id="progress-fill"></span>
+              </div>
 
+              <div class="audio-times">
+                <span id="current-time">0:00</span>
+                <span id="duration">0:00</span>
+              </div>
+            </div>
 
-  <!-- FOOTER -->
-  <footer>
-    made with ♡ · Danann dan Butett
-  </footer>
+            <p class="music-note">
+              Musik tetap berjalan saat kamu membuka menu lain. Tekan tombol Play untuk mulai mendengarkan ♡
+            </p>
+          </div>
+        </section>
+      </section>
 
-</div>
+      <!-- TIMELINE -->
+      <section class="page" id="page-timeline" data-page-panel="timeline" hidden>
+        <section class="section timeline-section">
 
+          <p class="eyebrow">LITTLE BY LITTLE</p>
+          <h2>Our <em>Timeline</em></h2>
 
-<!-- JAVASCRIPT -->
-<script src="./script.js"></script>
+          <div class="timeline">
+            <article class="timeline-item">
+              <span class="timeline-dot">♡</span>
+              <div>
+                <small>THE BEGINNING</small>
+                <h3>Awal cerita</h3>
+                <p>Satu momen sederhana yang buatki bisa bersama.</p>
+              </div>
+            </article>
 
+            <article class="timeline-item">
+              <span class="timeline-dot">♡</span>
+              <div>
+                <small>THE ADVENTURES</small>
+                <h3>Hari-hari penuh cerita</h3>
+                <p>Setiap hari libur haruski sempatkan sedikit waktu buat kita berdua.</p>
+              </div>
+            </article>
+
+            <article class="timeline-item">
+              <span class="timeline-dot">♡</span>
+              <div>
+                <small>MORE TO COME</small>
+                <h3>Mauka sama kamu selamanya</h3>
+                <p>Semoga ada lebih banyak hal baik untuk dikenang.</p>
+              </div>
+            </article>
+          </div>
+
+        </section>
+      </section>
+
+    </main>
+
+    <footer>made with ♡ · Danann dan Butett</footer>
+  </div>
+
+  <script src="./script.js"></script>
 </body>
 </html>
