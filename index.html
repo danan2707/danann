@@ -17,7 +17,6 @@
     <div class="gate-lace gate-lace-top" aria-hidden="true"></div>
     <div class="gate-lace gate-lace-bottom" aria-hidden="true"></div>
 
-    <!-- Dekorasi Bunga Sudut -->
     <svg class="gate-botanical botanical-tl" viewBox="0 0 180 180" aria-hidden="true">
       <g fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.55">
         <path d="M18,160 C42,115 80,82 145,42"/>
@@ -103,11 +102,11 @@
 
   <!-- WEBSITE UTAMA -->
   <div id="site" class="site-hidden">
-    <!-- Latar Belakang Rol Film 35mm Berjalan Nuansa Vintage (5 baris penuh layar) -->
+    <!-- Latar Belakang Rol Film 35mm Berjalan Nuansa Vintage -->
     <div class="vintage-bg-gallery" id="vintage-bg-gallery" aria-hidden="true"></div>
     <div class="vintage-bg-veil" aria-hidden="true"></div>
 
-    <!-- Tekstur Kertas, Vignette & Bingkai Lipatan Album Fisik -->
+    <!-- Tekstur Kertas, Vignette & Bingkai Album -->
     <div class="paper-grain"></div>
     <div class="vignette-overlay" aria-hidden="true"></div>
     <div class="album-book-frame" aria-hidden="true">
@@ -121,13 +120,10 @@
     <div id="petal-layer" aria-hidden="true"></div>
     <div id="touch-flower-layer" aria-hidden="true"></div>
 
-    <!-- Kilatan Kamera Analog Saat Masuk Home -->
     <div class="shutter-flash" id="shutter-flash" aria-hidden="true"></div>
-
-    <!-- Canvas Transisi Ribuan Bunga -->
     <canvas id="flower-transition-canvas" aria-hidden="true"></canvas>
 
-    <!-- Stage Animasi Foto 3D + Bunga dari Belakang + Balik Catatan Polaroid -->
+    <!-- Stage Animasi Foto 3D + Bunga dari Belakang + Balik Semua Foto -->
     <div id="photo-3d-stage" class="photo-3d-stage" hidden aria-hidden="true">
       <div class="photo-3d-backdrop" id="photo-3d-backdrop"></div>
       <div class="photo-3d-world">
@@ -141,7 +137,7 @@
       </div>
     </div>
 
-    <!-- Modal Interaktif (Toples Surat / Kupon / Kue Ulang Tahun / Buket Bunga) -->
+    <!-- Modal Interaktif -->
     <div id="interactive-modal" class="interactive-modal" hidden aria-modal="true" role="dialog">
       <div class="interactive-modal-backdrop" id="modal-backdrop"></div>
       <div class="interactive-modal-card" id="modal-card">
@@ -150,12 +146,12 @@
       </div>
     </div>
 
-    <!-- Audio (tidak otomatis diputar saat dibuka) -->
+    <!-- Audio (Tetap menggunakan Pamungkas_-_To_The_Bone_(mp3.pm).aac, tidak autoplay) -->
     <audio id="audio" preload="metadata" loop>
       <source src="Pamungkas_-_To_The_Bone_(mp3.pm).aac" type="audio/aac">
     </audio>
 
-    <!-- Kontrol Pojok Kanan Atas: Candlelight Mode + Pemutar Musik Ringkas -->
+    <!-- Kontrol Pojok Kanan Atas -->
     <div class="top-right-dock">
       <button
         type="button"
@@ -185,11 +181,86 @@
       </aside>
     </div>
 
-    <!-- Kontainer Halaman Penuh Layar -->
+    <!-- Kontainer 19 Halaman Penuh Layar -->
     <main id="page-container">
 
-      <!-- 1. HOME -->
-      <section class="page active" id="page-home" data-page="home" data-chapter="Home">
+      <!-- 01. OUR SONG (HALAMAN PERTAMA) -->
+      <section class="page active" id="page-song" data-page="song" data-chapter="Our Song">
+        <div class="page-body song-body">
+          <div class="song-layout">
+            <div class="song-art-wrap reveal">
+              <div class="song-art" id="song-art-card">
+                <div class="vinyl-peek" id="vinyl-peek" aria-hidden="true">
+                  <div class="vinyl-center">♡</div>
+                </div>
+                <div class="cassette">
+                  <div class="cassette-top"><span>LOVE NOTES</span><span>✿</span></div>
+                  <div class="cassette-label-strip">To The Bone · Pamungkas</div>
+                  <div class="cassette-window">
+                    <div class="reel" id="reel-left"></div>
+                    <div class="tape-line"></div>
+                    <div class="reel" id="reel-right"></div>
+                  </div>
+                  <div class="cassette-bottom">
+                    <span>SIDE A</span><span>♡</span><span>FOREVER</span>
+                  </div>
+                </div>
+
+                <div class="soundwave" id="soundwave" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+
+              <div class="liner-note">
+                <small>LINER NOTE</small>
+                <p>“Tekan Play dulu ya ayang, biar lagunya nemenin kamu baca semua halaman ♡”</p>
+              </div>
+
+              <span class="cassette-flower flower-one" aria-hidden="true">✿</span>
+              <span class="cassette-flower flower-two" aria-hidden="true">❀</span>
+            </div>
+
+            <div class="song-info reveal">
+              <p class="eyebrow">PLAY THIS FIRST · OUR SOUNDTRACK</p>
+              <h2>Our <em>Song</em></h2>
+              <p class="section-copy">
+                Ada lagu yang mungkin terdengar biasa,
+                tapi selalu punya cerita tersendiri saat didengarkan.
+              </p>
+
+              <div class="song-player-card">
+                <div class="track-name">
+                  <strong>To The Bone</strong>
+                  <small>Pamungkas · our little soundtrack</small>
+                </div>
+                <button class="play-button" id="audio-play" type="button" aria-label="Putar lagu">▶</button>
+                <div class="audio-progress" id="audio-seek" role="slider" aria-label="Progres lagu" tabindex="0">
+                  <span id="audio-progress"></span>
+                </div>
+                <div class="audio-times">
+                  <span id="audio-current">0:00</span>
+                  <span id="audio-duration">0:00</span>
+                </div>
+              </div>
+
+              <div class="lyric-quote-card">
+                <span class="lyric-mark">♪</span>
+                <p id="lyric-rotator">“Take me home, I'm fallin', love me long, I'm rollin'…”</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="page-bottom">
+          <span class="page-spacer" aria-hidden="true"></span>
+          <span class="page-bookmark"><em class="bookmark-name">Our Song</em> · <span class="page-number">01 / 19</span></span>
+          <button class="page-button next" type="button">Selanjutnya <span>→</span></button>
+        </div>
+      </section>
+
+      <!-- 02. HOME -->
+      <section class="page" id="page-home" data-page="home" data-chapter="Home">
         <div class="page-ornament ornament-tl" aria-hidden="true">✿</div>
         <div class="page-ornament ornament-br" aria-hidden="true">❀</div>
 
@@ -227,17 +298,15 @@
         </div>
 
         <div class="page-bottom">
-          <span class="page-spacer" aria-hidden="true"></span>
-          <span class="page-bookmark"><em class="bookmark-name">Home</em> · <span class="page-number">01 / 10</span></span>
-          <button class="page-button next" type="button">
-            Selanjutnya <span>→</span>
-          </button>
+          <button class="page-button previous" type="button">← Sebelumnya</button>
+          <span class="page-bookmark"><em class="bookmark-name">Home</em> · <span class="page-number">02 / 19</span></span>
+          <button class="page-button next" type="button">Selanjutnya <span>→</span></button>
         </div>
       </section>
 
-      <!-- HALAMAN MEMORIES 1..N AKAN DIHASILKAN OTOMATIS OLEH script.js DI SINI -->
+      <!-- 03–07. HALAMAN MEMORIES 1..5 AKAN DISISIPKAN OTOMATIS OLEH script.js DI SINI -->
 
-      <!-- OUR MOMENTS -->
+      <!-- 08. OUR MOMENTS -->
       <section class="page" id="page-moments" data-page="moments" data-chapter="Our Moments">
         <div class="page-body moments-body">
           <div class="page-heading reveal">
@@ -247,7 +316,6 @@
           </div>
 
           <div class="moments-scrapbook reveal">
-            <!-- Kolom Kiri: Timeline + Toples Surat -->
             <div class="moments-left-col">
               <div class="timeline">
                 <article class="timeline-item">
@@ -275,7 +343,6 @@
                 </article>
               </div>
 
-              <!-- Toples Surat -->
               <div class="jar-widget" id="jar-widget">
                 <button type="button" class="jar-btn" id="jar-btn" aria-label="Buka surat dari toples">
                   <span class="jar-icon">🫙</span>
@@ -285,7 +352,6 @@
               </div>
             </div>
 
-            <!-- Kolom Kanan: Buket Kartu Afirmasi + 3 Kupon Cinta -->
             <div class="moments-board">
               <div class="board-cloth-patch" aria-hidden="true"></div>
               <div class="moments-bouquet-card">
@@ -300,7 +366,6 @@
                 </ul>
               </div>
 
-              <!-- 3 Kupon Cinta Vintage -->
               <div class="coupons-section">
                 <small class="coupons-title">VINTAGE LOVE COUPONS (KLIK UNTUK BUKA KEJUTAN)</small>
                 <div class="coupons-grid">
@@ -332,12 +397,12 @@
 
         <div class="page-bottom">
           <button class="page-button previous" type="button">← Sebelumnya</button>
-          <span class="page-bookmark"><em class="bookmark-name">Our Moments</em> · <span class="page-number">07 / 10</span></span>
+          <span class="page-bookmark"><em class="bookmark-name">Our Moments</em> · <span class="page-number">08 / 19</span></span>
           <button class="page-button next" type="button">Selanjutnya <span>→</span></button>
         </div>
       </section>
 
-      <!-- LETTER -->
+      <!-- 09. LETTER -->
       <section class="page" id="page-letter" data-page="letter" data-chapter="Love Letter">
         <div class="page-body letter-body">
           <div class="letter-card deckle-paper reveal">
@@ -356,7 +421,6 @@
               <p class="letter-intro">Ada surat kecil yang ingin kusampaikan. Tekan segel lilinnya untuk membuka, ya.</p>
             </div>
 
-            <!-- Amplop Segel Lilin -->
             <div class="envelope-wrapper" id="envelope-wrapper">
               <div class="envelope-scene" id="envelope" role="button" tabindex="0" aria-label="Buka amplop surat">
                 <div class="envelope-back"></div>
@@ -374,7 +438,6 @@
               </button>
             </div>
 
-            <!-- Isi Surat (dibagi 2 halaman kertas vintage agar tulisan tetap nyaman dibaca) -->
             <article class="letter-booklet" id="letter-content" hidden>
               <div class="letter-ribbon-top" aria-hidden="true">✦ ── ✿ ── ✦</div>
 
@@ -410,87 +473,14 @@
 
         <div class="page-bottom">
           <button class="page-button previous" type="button">← Sebelumnya</button>
-          <span class="page-bookmark"><em class="bookmark-name">Love Letter</em> · <span class="page-number">08 / 10</span></span>
+          <span class="page-bookmark"><em class="bookmark-name">Love Letter</em> · <span class="page-number">09 / 19</span></span>
           <button class="page-button next" type="button">Selanjutnya <span>→</span></button>
         </div>
       </section>
 
-      <!-- OUR SONG -->
-      <section class="page" id="page-song" data-page="song" data-chapter="Our Song">
-        <div class="page-body song-body">
-          <div class="song-layout">
-            <div class="song-art-wrap reveal">
-              <div class="song-art" id="song-art-card">
-                <div class="vinyl-peek" id="vinyl-peek" aria-hidden="true">
-                  <div class="vinyl-center">♡</div>
-                </div>
-                <div class="cassette">
-                  <div class="cassette-top"><span>LOVE NOTES</span><span>✿</span></div>
-                  <div class="cassette-label-strip">To The Bone · Pamungkas</div>
-                  <div class="cassette-window">
-                    <div class="reel" id="reel-left"></div>
-                    <div class="tape-line"></div>
-                    <div class="reel" id="reel-right"></div>
-                  </div>
-                  <div class="cassette-bottom">
-                    <span>SIDE A</span><span>♡</span><span>FOREVER</span>
-                  </div>
-                </div>
+      <!-- 10–18. HALAMAN TAMBAHAN INTERAKTIF AKAN DISISIPKAN OTOMATIS OLEH script.js DI SINI -->
 
-                <div class="soundwave" id="soundwave" aria-hidden="true">
-                  <span></span><span></span><span></span><span></span><span></span>
-                  <span></span><span></span><span></span><span></span><span></span>
-                </div>
-              </div>
-
-              <div class="liner-note">
-                <small>LINER NOTE</small>
-                <p>“Press play, my favorite person. Some songs just feel like home.” ♡</p>
-              </div>
-
-              <span class="cassette-flower flower-one" aria-hidden="true">✿</span>
-              <span class="cassette-flower flower-two" aria-hidden="true">❀</span>
-            </div>
-
-            <div class="song-info reveal">
-              <p class="eyebrow">A SONG THAT REMINDS ME OF YOU</p>
-              <h2>Our <em>Song</em></h2>
-              <p class="section-copy">
-                Ada lagu yang mungkin terdengar biasa,
-                tapi selalu punya cerita tersendiri saat didengarkan.
-              </p>
-
-              <div class="song-player-card">
-                <div class="track-name">
-                  <strong>To The Bone</strong>
-                  <small>Pamungkas · our little soundtrack</small>
-                </div>
-                <button class="play-button" id="audio-play" type="button" aria-label="Putar lagu">▶</button>
-                <div class="audio-progress" id="audio-seek" role="slider" aria-label="Progres lagu" tabindex="0">
-                  <span id="audio-progress"></span>
-                </div>
-                <div class="audio-times">
-                  <span id="audio-current">0:00</span>
-                  <span id="audio-duration">0:00</span>
-                </div>
-              </div>
-
-              <div class="lyric-quote-card">
-                <span class="lyric-mark">♪</span>
-                <p id="lyric-rotator">“Take me home, I'm fallin', love me long, I'm rollin'…”</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="page-bottom">
-          <button class="page-button previous" type="button">← Sebelumnya</button>
-          <span class="page-bookmark"><em class="bookmark-name">Our Song</em> · <span class="page-number">09 / 10</span></span>
-          <button class="page-button next" type="button">Selanjutnya <span>→</span></button>
-        </div>
-      </section>
-
-      <!-- OUR TIME -->
+      <!-- 19. OUR TIME (PENUTUP DENGAN 2 KARTU SVG HIDUP) -->
       <section class="page" id="page-time" data-page="time" data-chapter="Our Time">
         <div class="page-body time-body">
           <div class="page-heading reveal">
@@ -519,19 +509,61 @@
             </article>
           </div>
 
-          <!-- Tombol Aksi Kue Ulang Tahun & Buket Bunga -->
+          <!-- 2 Kartu Ilustrasi SVG Hidup (Kue Ulang Tahun Menyala & Buket Bunga Bergoyang) -->
           <div class="time-interactive-row reveal">
-            <button type="button" class="cake-wish-btn" id="cake-wish-btn">
-              <span class="cake-graphic">
-                <span class="candle-flame">🔥</span>
-                <span class="cake-base">🎂</span>
+            <button type="button" class="living-card-btn cake-card-btn" id="cake-wish-btn">
+              <span class="living-svg-wrap">
+                <svg class="mini-cake-svg" viewBox="0 0 90 86" aria-hidden="true">
+                  <ellipse cx="45" cy="76" rx="34" ry="6" fill="#e6d2b9" stroke="#b99a67" stroke-width="1.5"/>
+                  <rect x="16" y="48" width="58" height="25" rx="6" fill="#d9a5a0" stroke="#803b48" stroke-width="1.5"/>
+                  <path d="M16,55 Q26,63 36,55 T56,55 T74,55 L74,48 L16,48 Z" fill="#fff9ed"/>
+                  <rect x="25" y="31" width="40" height="19" rx="5" fill="#f3d5d1" stroke="#803b48" stroke-width="1.5"/>
+                  <path d="M25,37 Q34,43 43,37 T65,37 L65,31 L25,31 Z" fill="#fff9ed"/>
+                  <rect x="33" y="18" width="4" height="13" rx="1.5" fill="#b66e70"/>
+                  <rect x="43" y="15" width="4" height="16" rx="1.5" fill="#b99a67"/>
+                  <rect x="53" y="18" width="4" height="13" rx="1.5" fill="#803b48"/>
+                  <circle class="flame-glow" cx="35" cy="11" r="6" fill="rgba(255,174,66,0.35)"/>
+                  <circle class="flame-glow" cx="45" cy="8" r="7" fill="rgba(255,174,66,0.4)"/>
+                  <circle class="flame-glow" cx="55" cy="11" r="6" fill="rgba(255,174,66,0.35)"/>
+                  <path class="svg-flame" d="M35,5 C38,10 38,15 35,16.5 C32,15 32,10 35,5 Z" fill="#ff9a2e"/>
+                  <path class="svg-flame" d="M45,2 C48.5,8 48.5,13 45,14.5 C41.5,13 41.5,8 45,2 Z" fill="#ff9a2e"/>
+                  <path class="svg-flame" d="M55,5 C58,10 58,15 55,16.5 C52,15 52,10 55,5 Z" fill="#ff9a2e"/>
+                </svg>
               </span>
-              <span class="cake-label">Tiup Lilin &amp; Make a Wish ♡</span>
+              <span class="living-card-text">
+                <strong>Tiup Lilin &amp; Make a Wish</strong>
+                <small>Klik kuenya untuk tiup apinya ♡</small>
+              </span>
             </button>
 
-            <button type="button" class="bouquet-gift-btn" id="bouquet-gift-btn">
-              <span class="bouquet-emoji">💐</span>
-              <span class="bouquet-label">Ambil Bunga Untukmu ♡</span>
+            <button type="button" class="living-card-btn bouquet-card-btn" id="bouquet-gift-btn">
+              <span class="living-svg-wrap">
+                <svg class="mini-bouquet-svg" viewBox="0 0 90 90" aria-hidden="true">
+                  <ellipse cx="30" cy="36" rx="11" ry="6" transform="rotate(-30 30 36)" fill="#7d9674"/>
+                  <ellipse cx="60" cy="36" rx="11" ry="6" transform="rotate(30 60 36)" fill="#7d9674"/>
+                  <g transform="translate(33,31)">
+                    <circle cx="0" cy="-6" r="5.5" fill="#f3d5d1"/><circle cx="6" cy="-2" r="5.5" fill="#d9a5a0"/>
+                    <circle cx="4" cy="5" r="5.5" fill="#e8b8b4"/><circle cx="-4" cy="5" r="5.5" fill="#d9a5a0"/>
+                    <circle cx="-6" cy="-2" r="5.5" fill="#f3d5d1"/><circle cx="0" cy="0" r="3" fill="#b99a67"/>
+                  </g>
+                  <g transform="translate(57,31)">
+                    <circle cx="0" cy="-6" r="5.5" fill="#d9a5a0"/><circle cx="6" cy="-2" r="5.5" fill="#b66e70"/>
+                    <circle cx="4" cy="5" r="5.5" fill="#d9a5a0"/><circle cx="-4" cy="5" r="5.5" fill="#e8b8b4"/>
+                    <circle cx="-6" cy="-2" r="5.5" fill="#b66e70"/><circle cx="0" cy="0" r="3" fill="#fff3e4"/>
+                  </g>
+                  <g transform="translate(45,23)">
+                    <circle cx="0" cy="-7" r="6.5" fill="#b66e70"/><circle cx="7" cy="-2" r="6.5" fill="#803b48"/>
+                    <circle cx="4" cy="6" r="6.5" fill="#b66e70"/><circle cx="-4" cy="6" r="6.5" fill="#d9a5a0"/>
+                    <circle cx="-7" cy="-2" r="6.5" fill="#803b48"/><circle cx="0" cy="0" r="3.5" fill="#ebd4a2"/>
+                  </g>
+                  <polygon points="22,44 68,44 52,82 38,82" fill="#e6d2b9" stroke="#b99a67" stroke-width="1.5"/>
+                  <rect x="36" y="61" width="18" height="5" rx="2.5" fill="#803b48"/>
+                </svg>
+              </span>
+              <span class="living-card-text">
+                <strong>Ambil Bunga Untukmu</strong>
+                <small>Klik buketnya untuk mekar 💐</small>
+              </span>
             </button>
           </div>
 
@@ -542,7 +574,7 @@
 
         <div class="page-bottom">
           <button class="page-button previous" type="button">← Sebelumnya</button>
-          <span class="page-bookmark"><em class="bookmark-name">Our Time</em> · <span class="page-number">10 / 10</span></span>
+          <span class="page-bookmark"><em class="bookmark-name">Our Time</em> · <span class="page-number">19 / 19</span></span>
           <button class="page-button next" type="button">Kembali ke Awal ♡</button>
         </div>
       </section>
