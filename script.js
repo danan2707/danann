@@ -1,18 +1,11 @@
-/* =========================================================
-   BUTETTDEMPULLLL - SCRIPT.JS
-   Sinkron dengan ID dan class pada index.html.
-   ========================================================= */
-
+/* BUTETTDEMPULLLL - NAVIGASI KLIK + ANIMASI + MUSIK GLOBAL */
 (() => {
   "use strict";
 
   const PAGE_PASSWORD = "112826";
 
-  const $ = (selector, parent = document) =>
-    parent.querySelector(selector);
-
-  const $$ = (selector, parent = document) =>
-    [...parent.querySelectorAll(selector)];
+  const $ = (selector, parent = document) => parent.querySelector(selector);
+  const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)];
 
   const gate = $("#gate");
   const site = $("#site");
@@ -21,418 +14,388 @@
   const passwordError = $("#password-error");
 
   let started = false;
-  let heartInterval = null;
-  let sparkleInterval = null;
+  let heartTimer = null;
+  let sparkleTimer = null;
+  let currentPage = "home";
 
+  // PASSWORD
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
 
-  // ==========================================
-  // PASSWORD GATE
-  // ==========================================
+    if (passwordInput?.value === PAGE_PASSWORD) {
+      gate.hidden = true;
+      site.classList.remove("site-hidden");
+      site.setAttribute("aria-hidden", "false");
 
-  if (form && gate && site) {
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-
-      if (passwordInput?.value === PAGE_PASSWORD) {
-
-        gate.hidden = true;
-        gate.style.display = "none";
-
-        site.classList.remove("site-hidden");
-        site.setAttribute("aria-hidden", "false");
-
-        window.scrollTo(0, 0);
-
-        startEffects();
-
-      } else {
-
-        if (passwordError) {
-          passwordError.textContent =
-            "Kata sandinya belum tepat. Coba lagi, ya ♡";
-        }
-
-        if (passwordInput) {
-          passwordInput.value = "";
-          passwordInput.focus();
-        }
-
+      startEffects();
+      showPage("home", false);
+    } else {
+      if (passwordError) {
+        passwordError.textContent = "Kata sandinya belum tepat. Coba lagi, ya ♡";
       }
+
+      if (passwordInput) {
+        passwordInput.value = "";
+        passwordInput.focus();
+      }
+    }
+  });
+
+  // NAVIGASI HALAMAN
+  function showPage(pageName, animate = true) {
+    const target = $(`[data-page-panel="${pageName}"]`);
+
+    if (!target || (pageName === currentPage && target.classList.contains("active"))) {
+      return;
+    }
+
+    const oldPage = $(`[data-page-panel="${currentPage}"]`);
+
+    if (oldPage) {
+      oldPage.classList.remove("active", "page-enter");
+      oldPage.hidden = true;
+    }
+
+    target.hidden = false;
+    target.classList.add("active");
+
+    if (animate) {
+      target.classList.remove("page-enter");
+      void target.offsetWidth;
+      target.classList.add("page-enter");
+    }
+
+    currentPage = pageName;
+
+    $$(".nav-button[data-page]").forEach((button) => {
+      const isActive = button.dataset.page === pageName;
+
+      button.classList.toggle("active", isActive);
+
+      if (button.tagName === "BUTTON" && button.closest("nav")) {
+        button.setAttribute("aria-current", isActive ? "page" : "false");
+      }
+    });
+
+    if (pageName === "memories" || pageName === "timeline") {
+      animateItems(target);
+    }
+
+    if (pageName === "home") {
+      animateItems(target);
+    }
+  }
+
+  $$(".nav-button[data-page]").forEach((button) => {
+    button.addEventListener("click", () => {
+      showPage(button.dataset.page);
+    });
+  });
+
+  $$("[data-go]").forEach((button) => {
+    button.addEventListener("click", () => {
+      showPage(button.dataset.go);
+    });
+  });
+
+  // ANIMASI MASUK KONTEN
+  function animateItems(container) {
+    const items = $$(".section-heading, .polaroid, .timeline-item, .intro-section > *, .hero > *", container);
+
+    items.forEach((item, index) => {
+      item.classList.remove("item-reveal");
+      void item.offsetWidth;
+
+      item.style.setProperty(
+        "--reveal-delay",
+        `${Math.min(index * 75, 450)}ms`
+      );
+
+      item.classList.add("item-reveal");
     });
   }
 
-
-  // ==========================================
-  // MEMULAI ANIMASI
-  // ==========================================
-
+  // ANIMASI LATAR
   function startEffects() {
-
     if (started) return;
 
     started = true;
 
     for (let i = 0; i < 5; i++) {
-      window.setTimeout(createHeart, i * 240);
+      setTimeout(createHeart, i * 260);
     }
 
-    for (let i = 0; i < 6; i++) {
-      window.setTimeout(createSparkle, i * 180);
+    for (let i = 0; i < 7; i++) {
+      setTimeout(createSparkle, i * 180);
     }
 
-    heartInterval = window.setInterval(createHeart, 950);
+    heartTimer = setInterval(createHeart, 850);
+    sparkleTimer = setInterval(createSparkle, 620);
 
-    sparkleInterval = window.setInterval(createSparkle, 700);
-
-    startScrollReveal();
+    animateItems($('[data-page-panel="home"]'));
   }
 
-
-  // ==========================================
-  // HATI BERGERAK DARI BAWAH
-  // ==========================================
-
+  // HATI BERTERBANGAN
   function createHeart() {
-
     const layer = $("#floating-hearts");
 
-    if (!layer) return;
+    if (!layer || document.hidden) return;
 
     const heart = document.createElement("span");
 
     heart.className = "heart-float";
+    heart.textContent = Math.random() > 0.5 ? "♡" : "♥";
 
-    heart.textContent =
-      Math.random() > 0.5 ? "♡" : "♥";
+    heart.style.left = `${Math.random() * 96 + 2}%`;
+    heart.style.fontSize = `${12 + Math.random() * 19}px`;
 
-    heart.style.left =
-      `${Math.random() * 96 + 2}%`;
+    heart.style.setProperty(
+      "--drift",
+      `${Math.random() * 130 - 65}px`
+    );
 
-    heart.style.fontSize =
-      `${12 + Math.random() * 17}px`;
-
-    heart.style.animationDuration =
-      `${7 + Math.random() * 5}s`;
+    heart.style.animationDuration = `${7 + Math.random() * 6}s`;
 
     layer.appendChild(heart);
 
-    window.setTimeout(() => {
-      heart.remove();
-    }, 13000);
+    setTimeout(() => heart.remove(), 14000);
   }
 
-
-  // ==========================================
-  // BINTANG BERKELAP-KELIP
-  // ==========================================
-
+  // BINTANG BERKILAU
   function createSparkle() {
-
     const layer = $("#floating-hearts");
 
-    if (!layer) return;
+    if (!layer || document.hidden) return;
 
     const sparkle = document.createElement("span");
 
     sparkle.className = "sparkle-float";
+    sparkle.textContent = Math.random() > 0.5 ? "✦" : "✧";
 
-    sparkle.textContent =
-      Math.random() > 0.5 ? "✦" : "✧";
+    sparkle.style.left = `${Math.random() * 96 + 2}%`;
+    sparkle.style.top = `${Math.random() * 88 + 5}%`;
 
-    sparkle.style.left =
-      `${Math.random() * 96 + 2}%`;
-
-    sparkle.style.top =
-      `${Math.random() * 88 + 5}%`;
-
-    sparkle.style.fontSize =
-      `${9 + Math.random() * 10}px`;
-
-    sparkle.style.animationDuration =
-      `${1.4 + Math.random() * 1.4}s`;
+    sparkle.style.fontSize = `${9 + Math.random() * 12}px`;
+    sparkle.style.animationDuration = `${1.3 + Math.random() * 1.8}s`;
 
     layer.appendChild(sparkle);
 
-    window.setTimeout(() => {
-      sparkle.remove();
-    }, 4000);
+    setTimeout(() => sparkle.remove(), 3800);
   }
 
+  // EFEK KURSOR
+  const cursorLayer = $("#cursor-sparkles");
+  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  // ==========================================
-  // FOTO DIKLIK UNTUK MEMPERBESAR
-  // ==========================================
+  if (canHover && cursorLayer) {
+    let lastSparkle = 0;
 
+    document.addEventListener("pointermove", (event) => {
+      const now = performance.now();
+
+      if (now - lastSparkle < 55 || !started) return;
+
+      lastSparkle = now;
+
+      const dot = document.createElement("span");
+
+      dot.className = "cursor-sparkle";
+      dot.textContent = Math.random() > 0.5 ? "✦" : "♡";
+
+      dot.style.left = `${event.clientX}px`;
+      dot.style.top = `${event.clientY}px`;
+
+      cursorLayer.appendChild(dot);
+
+      setTimeout(() => dot.remove(), 850);
+    }, { passive: true });
+  }
+
+  // FOTO BISA DIKLIK
   $$(".polaroid, .hero-photo").forEach((photo) => {
+    photo.setAttribute("tabindex", "0");
+    photo.setAttribute("role", "button");
+    photo.setAttribute("aria-label", "Sorot foto kenangan");
 
-    photo.addEventListener("click", () => {
-
+    const toggle = () => {
       photo.classList.toggle("photo-active");
+    };
 
+    photo.addEventListener("click", toggle);
+
+    photo.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        toggle();
+      }
     });
-
   });
 
-
-  // ==========================================
-  // SURAT / AMPLOP
-  // ==========================================
-
+  // AMPLOP DAN SURAT
   const letterButton = $("#letter-button");
-
   const letterContent = $("#letter-content");
+  const envelopeScene = $("#envelope-scene");
+  const letterButtonText = $("#letter-button-text");
 
-  const letterText = $("#letter-button-text");
+  letterButton?.addEventListener("click", () => {
+    const willOpen = letterContent?.hidden ?? false;
 
-  if (letterButton && letterContent) {
+    if (!letterContent) return;
 
-    letterButton.addEventListener("click", () => {
+    if (willOpen) {
+      letterContent.hidden = false;
 
-      const open = letterContent.hidden;
+      envelopeScene?.classList.add("opened");
+      letterButton.classList.add("letter-open");
 
-      letterContent.hidden = !open;
+      letterButton.setAttribute("aria-expanded", "true");
 
-      letterButton.classList.toggle("letter-open", open);
-
-      letterButton.setAttribute(
-        "aria-expanded",
-        String(open)
-      );
-
-      if (letterText) {
-
-        letterText.textContent = open
-          ? "Close the letter ♡"
-          : "Tap to open the letter";
-
+      if (letterButtonText) {
+        letterButtonText.textContent = "Close the letter ♡";
       }
+    } else {
+      letterContent.hidden = true;
 
-    });
+      envelopeScene?.classList.remove("opened");
+      letterButton.classList.remove("letter-open");
 
-  }
+      letterButton.setAttribute("aria-expanded", "false");
 
-
-  // ==========================================
-  // KONTEN MUNCUL SAAT SCROLL
-  // ==========================================
-
-  function startScrollReveal() {
-
-    const elements = $$(
-      ".intro-section, .memories-section, .letter-section, .song-section, .timeline-section, .timeline-item"
-    );
-
-    if (!("IntersectionObserver" in window)) {
-
-      elements.forEach((element) => {
-        element.classList.add("show-content");
-      });
-
-      return;
+      if (letterButtonText) {
+        letterButtonText.textContent = "Tap to open";
+      }
     }
+  });
 
-    const observer = new IntersectionObserver(
-      (entries, currentObserver) => {
-
-        entries.forEach((entry) => {
-
-          if (entry.isIntersecting) {
-
-            entry.target.classList.add("show-content");
-
-            currentObserver.unobserve(entry.target);
-
-          }
-
-        });
-
-      },
-      {
-        threshold: 0.12,
-        rootMargin: "0px 0px -30px 0px"
-      }
-    );
-
-    elements.forEach((element) => {
-
-      element.classList.add("reveal-content");
-
-      observer.observe(element);
-
-    });
-  }
-
-
-  // ==========================================
-  // PEMUTAR MUSIK
-  // ==========================================
-
+  // MUSIK GLOBAL
   const audio = $("#audio");
 
-  const playButton = $("#audio-play");
-
-  const musicToggle = $("#music-toggle");
+  const playButtons = [
+    $("#audio-play"),
+    $("#global-play"),
+    $("#music-toggle")
+  ].filter(Boolean);
 
   const musicLabel = $("#music-label");
 
-  const progressFill = $("#progress-fill");
+  const progressElements = [
+    $("#progress-fill"),
+    $("#global-progress-fill")
+  ].filter(Boolean);
 
-  const currentTime = $("#current-time");
+  const currentTimeElements = [
+    $("#current-time"),
+    $("#global-current-time")
+  ].filter(Boolean);
 
-  const duration = $("#duration");
+  const durationElements = [
+    $("#duration"),
+    $("#global-duration")
+  ].filter(Boolean);
 
   const musicNote = $(".music-note");
 
+  function formatTime(value) {
+    if (!Number.isFinite(value)) return "0:00";
 
-  function formatTime(seconds) {
-
-    if (!Number.isFinite(seconds)) {
-      return "0:00";
-    }
-
-    const min = Math.floor(seconds / 60);
-
-    const sec = Math.floor(seconds % 60);
-
-    return `${min}:${String(sec).padStart(2, "0")}`;
+    return `${Math.floor(value / 60)}:${String(
+      Math.floor(value % 60)
+    ).padStart(2, "0")}`;
   }
 
+  function updateMusicUI() {
+    if (!audio) return;
 
-  function updateAudioButtons(playing) {
+    const playing = !audio.paused;
 
-    if (playButton) {
+    playButtons.forEach((button) => {
+      if (button.id !== "music-toggle") {
+        button.textContent = playing ? "Ⅱ" : "▶";
+      }
 
-      playButton.textContent =
-        playing ? "Ⅱ" : "▶";
-
-      playButton.setAttribute(
+      button.setAttribute(
         "aria-label",
         playing ? "Jeda lagu" : "Putar lagu"
       );
-
-    }
+    });
 
     if (musicLabel) {
-
-      musicLabel.textContent =
-        playing ? "Pause music" : "Play music";
-
+      musicLabel.textContent = playing ? "Pause music" : "Play music";
     }
   }
 
-
   async function toggleAudio() {
-
     if (!audio) return;
 
     if (audio.paused) {
-
       try {
-
         await audio.play();
 
         if (musicNote) {
-          musicNote.textContent =
-            "Now playing: To the Bone — Pamungkas ♡";
+          musicNote.textContent = "Now playing: To The Bone — Pamungkas ♡";
         }
-
       } catch (error) {
-
         if (musicNote) {
-          musicNote.textContent =
-            "Lagu tidak dapat diputar. Periksa file AAC atau gunakan MP3.";
+          musicNote.textContent = "Lagu belum dapat diputar. Periksa nama dan format file audio di repository GitHub.";
         }
-
       }
-
     } else {
-
       audio.pause();
-
     }
+
+    updateMusicUI();
   }
 
+  playButtons.forEach((button) => {
+    button.addEventListener("click", toggleAudio);
+  });
 
-  if (playButton) {
-    playButton.addEventListener("click", toggleAudio);
-  }
+  audio?.addEventListener("play", updateMusicUI);
+  audio?.addEventListener("pause", updateMusicUI);
+  audio?.addEventListener("ended", updateMusicUI);
 
-  if (musicToggle) {
-    musicToggle.addEventListener("click", toggleAudio);
-  }
+  audio?.addEventListener("timeupdate", () => {
+    const percent = audio.duration
+      ? (audio.currentTime / audio.duration) * 100
+      : 0;
 
-
-  if (audio) {
-
-    audio.addEventListener("play", () => {
-      updateAudioButtons(true);
+    progressElements.forEach((element) => {
+      element.style.width = `${percent}%`;
     });
 
-    audio.addEventListener("pause", () => {
-      updateAudioButtons(false);
+    currentTimeElements.forEach((element) => {
+      element.textContent = formatTime(audio.currentTime);
     });
+  });
 
-    audio.addEventListener("ended", () => {
-      updateAudioButtons(false);
+  audio?.addEventListener("loadedmetadata", () => {
+    durationElements.forEach((element) => {
+      element.textContent = formatTime(audio.duration);
     });
+  });
 
+  audio?.addEventListener("error", () => {
+    if (musicNote) {
+      musicNote.textContent = "File audio tidak terbaca. Pastikan nama file dan ekstensi sama persis dengan file di GitHub.";
+    }
 
-    audio.addEventListener("timeupdate", () => {
+    updateMusicUI();
+  });
 
-      const percent = audio.duration
-        ? (audio.currentTime / audio.duration) * 100
-        : 0;
-
-      if (progressFill) {
-        progressFill.style.width = `${percent}%`;
-      }
-
-      if (currentTime) {
-        currentTime.textContent =
-          formatTime(audio.currentTime);
-      }
-
-    });
-
-
-    audio.addEventListener("loadedmetadata", () => {
-
-      if (duration) {
-        duration.textContent =
-          formatTime(audio.duration);
-      }
-
-    });
-
-
-    audio.addEventListener("error", () => {
-
-      if (musicNote) {
-        musicNote.textContent =
-          "Browser tidak membaca file AAC. Jika perlu, konversi ke MP3 lalu ubah src di index.html.";
-      }
-
-      updateAudioButtons(false);
-
-    });
-
-  }
-
-
-  // ==========================================
-  // MEMBERSIHKAN TIMER
-  // ==========================================
+  // JEDA ANIMASI SAAT TAB TIDAK AKTIF
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      if (heartTimer) clearInterval(heartTimer);
+      if (sparkleTimer) clearInterval(sparkleTimer);
+    } else if (started) {
+      heartTimer = setInterval(createHeart, 850);
+      sparkleTimer = setInterval(createSparkle, 620);
+    }
+  });
 
   window.addEventListener("pagehide", () => {
-
-    if (heartInterval) {
-      clearInterval(heartInterval);
-    }
-
-    if (sparkleInterval) {
-      clearInterval(sparkleInterval);
-    }
-
+    clearInterval(heartTimer);
+    clearInterval(sparkleTimer);
   });
 
 })();
