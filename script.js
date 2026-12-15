@@ -334,19 +334,16 @@ document.addEventListener("DOMContentLoaded", () => {
   const openWhenData = [
     {
       label: "Saat Kangen",
-      sub: "Buka amplop ini kalau lagi kangen",
       title: "Open When You Miss Me ♡",
       body: "Heyyy, Dempul!\n\nMissing me already? WKWKWK. I know, it's hard not having someone annoying around all the time. I wish I could be there right now, talking about random things and laughing at silly jokes with you. For now, just remember that someone is always thinking about you. Don't miss me too much, okay? Save all those stories for when we finally meet again. Miss youuu!"
     },
     {
       label: "Saat Capek",
-      sub: "Buka amplop ini kalau harimu berat",
       title: "Open When You're Tired ♡",
       body: "Hellooo, Dempul!\n\nTired today? Take a little break, okay? Don't push yourself too hard. You don't have to get everything right all the time. Just take things slowly and do your best. Don't forget to eat, drink water and get enough sleep. I'm always proud of you, even for the little things. Keep going, Dempul! And don't forget to smile, because being grumpy all day doesn't suit you WKWKWK."
     },
     {
       label: "Anniversary Berikutnya",
-      sub: "Buka untuk merayakan hari kita lagi",
       title: "Happy Next Anniversary, Dempul! ♡",
       body: "HAPPY ANNIVERSARY, DEMPUL!\n\nAnother little chapter of our story! WKWKWK. Thank you for all the laughs, silly moments, random conversations and memories we've made together. We may not always have perfect days, but that's what makes our story special. I hope we get to experience more adventures, make more memories and celebrate many more anniversaries together. Please keep being your silly self, because that's one of the things that makes you special. Here's to more laughter, more love and more us. Love you, Dempul!"
     }
@@ -518,19 +515,16 @@ document.addEventListener("DOMContentLoaded", () => {
   const firstLettersData = [
     {
       label: "Surat ke-1",
-      sub: "Pertama Kali Kenal",
       title: "Pertama Kali Kenal ♡",
       body: "masih mu ingatji pas pertama kaliki ketemu?anjyyy jujurnaa ndk ku tauko setelahmu dekat sama temku baruk tauko bilang adako di dekatku plee jujur ini ndkk tau awalnya ku liatko kek cwek bisa terus kau juga cwek yang harus ku hindari maaff ya klo nyinggung tpi jngn dluu itu awal awal krna kuliat over terbukakii bagiiiikuu naa yang ku liat, tpi karna something mu buatk tertarik sama kmuu butetttt"
     },
     {
       label: "Surat ke-2",
-      sub: "Pertama Kali Jalan",
       title: "Pertama Kali Jalan ♡",
       body: "jujur pertama kaliki jalan itu gugupk ehh ndkjii kek biasajaaa sii cmn agak senang ndk tau kenapa padahl saya orangnya paling malas keluar apa lgi spend money for another women ehehhe, tpiii kagett anjrrr ada itu pas kakakmu nelpon bilngk aihh ndk jdi dehhh tpi selaluk pastikan perasaanku jdi ku utarankan pas di pantai ehhehhehhe."
     },
     {
       label: "Surat ke-3",
-      sub: "Hari Jadian",
       title: "Hari Jadian Kita ♡",
       body: "jujur nungg awal awal ndk pedulik dgn hal hal yang mu lakukan pas awal pacaranki tapi dengn berjalannya waktu eeaaakk waktuji ndk relak hal yang kupunya di punya orang lain sayanggg maaff ya klo merepotkank jujur bisa lost fealing untuk itu takutk juga ovtk juga kadang numpuk jdi meledak kek bom nuklir trusss ndk mauk pisah sama kau butettttttttttttttttttttttttttttttttttt pakbal anjr iya iya oke oke fine fine itu yang nu mau pantekk pret ngokkk."
     }
