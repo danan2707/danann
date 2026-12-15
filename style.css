@@ -30,6 +30,7 @@ body {
   font-family: "DM Sans", sans-serif;
   background: var(--cream);
   -webkit-font-smoothing: antialiased;
+  transition: background 0.6s ease, color 0.5s ease;
 }
 
 button,
@@ -51,26 +52,93 @@ img {
   display: none !important;
 }
 
-/* TEKSTUR KERTAS VINTAGE & BACKGROUND */
+/* =========================================================
+   LATAR BELAKANG ROL FILM 35MM VINTAGE & TEKSTUR KERTAS
+========================================================= */
 #site {
   position: relative;
   isolation: isolate;
   width: 100%;
   height: 100dvh;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 12% 10%, rgba(255, 252, 245, 0.85), transparent 40%),
-    radial-gradient(ellipse at 88% 82%, rgba(217, 165, 160, 0.24), transparent 42%),
-    radial-gradient(ellipse at 50% 50%, rgba(185, 154, 103, 0.08), transparent 65%),
-    linear-gradient(135deg, #f8efdf, #eedec9 55%, #f9f0e2);
+  background: linear-gradient(135deg, #f6ecdb, #ebd9c4 55%, #f7edde);
+  transition: background 0.7s ease;
 }
 
-.paper-grain {
+.vintage-bg-gallery {
+  position: fixed;
+  z-index: 0;
+  inset: -14% -12%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 16px;
+  transform: rotate(-6deg);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.vintage-bg-row {
+  width: 100%;
+  overflow: hidden;
+  padding: 8px 0;
+  background: rgba(84, 41, 52, 0.08);
+  border-top: 4px dashed rgba(106, 77, 58, 0.25);
+  border-bottom: 4px dashed rgba(106, 77, 58, 0.25);
+}
+
+.vintage-bg-track {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: max-content;
+  will-change: transform;
+}
+
+.vintage-bg-track.dir-left {
+  animation: bgSlideLeft 68s linear infinite;
+}
+
+.vintage-bg-track.dir-right {
+  animation: bgSlideRight 78s linear infinite;
+}
+
+.vintage-bg-track.dir-left-slow {
+  animation: bgSlideLeft 90s linear infinite;
+}
+
+.vintage-bg-photo {
+  flex-shrink: 0;
+  padding: 5px 5px 13px;
+  background: rgba(255, 249, 237, 0.76);
+  border: 1px solid rgba(185, 154, 103, 0.45);
+  box-shadow: 0 6px 18px rgba(68, 38, 28, 0.11);
+}
+
+.vintage-bg-photo img {
+  display: block;
+  height: clamp(88px, 14.5vh, 136px);
+  width: auto;
+  filter: sepia(0.64) contrast(0.92) brightness(0.96) saturate(0.72);
+  opacity: 0.84;
+}
+
+.vintage-bg-veil {
   position: fixed;
   z-index: 1;
   inset: 0;
   pointer-events: none;
-  opacity: 0.28;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(250, 241, 226, 0.77) 0%, rgba(244, 231, 212, 0.65) 60%, rgba(235, 214, 193, 0.75) 100%);
+  transition: background 0.7s ease;
+}
+
+.paper-grain {
+  position: fixed;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.3;
   background-image:
     radial-gradient(rgba(130, 98, 66, 0.38) 0.6px, transparent 0.9px),
     radial-gradient(rgba(255, 255, 255, 0.8) 0.9px, transparent 1.3px),
@@ -80,13 +148,93 @@ img {
 
 .vignette-overlay {
   position: fixed;
-  z-index: 2;
+  z-index: 3;
   inset: 0;
   pointer-events: none;
-  box-shadow: inset 0 0 90px rgba(106, 77, 58, 0.14);
+  box-shadow: inset 0 0 95px rgba(106, 77, 58, 0.2);
 }
 
-/* ORNAMEN RENDA & PITA */
+/* Efek Lipatan Album Fisik & Bunga Kering di Sudut */
+.album-book-frame {
+  position: fixed;
+  z-index: 3;
+  inset: 10px;
+  border: 1px solid rgba(185, 154, 103, 0.28);
+  pointer-events: none;
+}
+
+.album-book-frame::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 28px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, rgba(106, 77, 58, 0.06), transparent);
+}
+
+.pressed-flower {
+  position: absolute;
+  color: rgba(182, 110, 112, 0.34);
+  font-size: 24px;
+}
+
+.pf-tl {
+  top: 8px;
+  left: 12px;
+}
+
+.pf-bl {
+  bottom: 8px;
+  left: 12px;
+}
+
+/* CANDLELIGHT MODE (MALAM LILIN BURGUNDY HANGAT) */
+body.candlelight-mode #site {
+  background: linear-gradient(135deg, #2d181e, #41212a 55%, #28141a);
+}
+
+body.candlelight-mode .vintage-bg-veil {
+  background: radial-gradient(ellipse at 50% 45%, rgba(56, 28, 36, 0.72) 0%, rgba(42, 20, 26, 0.8) 70%, rgba(28, 13, 17, 0.88) 100%);
+}
+
+body.candlelight-mode .eyebrow,
+body.candlelight-mode .page-bookmark,
+body.candlelight-mode .page-number,
+body.candlelight-mode .home-hint,
+body.candlelight-mode .timeline-ending,
+body.candlelight-mode .music-note {
+  color: #f3c6be;
+}
+
+body.candlelight-mode .hero-content h1,
+body.candlelight-mode .page-heading h2,
+body.candlelight-mode .song-info h2 {
+  color: #fff3e4;
+}
+
+body.candlelight-mode .hero-content h1 em,
+body.candlelight-mode .page-heading h2 em,
+body.candlelight-mode .song-info h2 em {
+  color: #e9a39f;
+}
+
+body.candlelight-mode .hero-copy,
+body.candlelight-mode .page-heading > p:last-child,
+body.candlelight-mode .section-copy,
+body.candlelight-mode footer {
+  color: #e4cfc2;
+}
+
+body.candlelight-mode .candle-toggle {
+  background: rgba(84, 41, 52, 0.92);
+  color: #ffe3a3;
+  border-color: #b99a67;
+  box-shadow: 0 0 14px rgba(255, 204, 112, 0.38);
+}
+
+/* ORNAMEN PITA, PRANGKO & CAP POS */
 .washi-tape {
   position: absolute;
   width: 78px;
@@ -94,10 +242,10 @@ img {
   background:
     repeating-linear-gradient(
       45deg,
-      rgba(217, 165, 160, 0.52),
-      rgba(217, 165, 160, 0.52) 6px,
-      rgba(244, 234, 217, 0.68) 6px,
-      rgba(244, 234, 217, 0.68) 12px
+      rgba(217, 165, 160, 0.55),
+      rgba(217, 165, 160, 0.55) 6px,
+      rgba(244, 234, 217, 0.7) 6px,
+      rgba(244, 234, 217, 0.7) 12px
     );
   border-left: 1px dashed rgba(128, 59, 72, 0.2);
   border-right: 1px dashed rgba(128, 59, 72, 0.2);
@@ -117,33 +265,62 @@ img {
   transform: rotate(12deg);
 }
 
+.airmail-stamp {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  padding: 5px 7px;
+  border: 2px dotted rgba(128, 59, 72, 0.45);
+  background: rgba(255, 249, 237, 0.85);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--burgundy);
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transform: rotate(-7deg);
+  pointer-events: none;
+}
+
+.airmail-stamp strong {
+  font-size: 13px;
+  line-height: 1.1;
+}
+
+.airmail-stamp small {
+  font-size: 6.5px;
+}
+
 .postmark {
   position: absolute;
-  top: 16px;
-  right: 18px;
-  width: 58px;
-  height: 58px;
+  top: 14px;
+  right: 16px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
   border: 1.5px dashed rgba(128, 59, 72, 0.4);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: rgba(128, 59, 72, 0.55);
+  color: rgba(128, 59, 72, 0.58);
   font-family: "Cormorant Garamond", serif;
-  font-size: 9px;
+  font-size: 8.5px;
   font-weight: 700;
-  letter-spacing: 1.4px;
+  letter-spacing: 1.3px;
   transform: rotate(12deg);
   pointer-events: none;
 }
 
 .postmark small {
-  font-size: 8px;
+  font-size: 7.5px;
   margin-top: 2px;
 }
 
-/* HALAMAN PASSWORD */
+/* =========================================================
+   HALAMAN PASSWORD
+========================================================= */
 .gate {
   position: fixed;
   z-index: 200;
@@ -156,12 +333,12 @@ img {
     radial-gradient(ellipse at 18% 20%, rgba(217, 165, 160, 0.45), transparent 44%),
     radial-gradient(ellipse at 82% 80%, rgba(185, 154, 103, 0.28), transparent 45%),
     linear-gradient(135deg, #fbf2e4, #efe0cc);
-  transition: opacity 0.55s ease, transform 0.55s ease;
+  transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
 .gate.gate-exit {
   opacity: 0;
-  transform: scale(1.03);
+  transform: scale(1.04);
   pointer-events: none;
 }
 
@@ -217,6 +394,11 @@ img {
   background: rgba(255, 249, 237, 0.96);
   box-shadow: 0 24px 65px var(--shadow);
   animation: cardArrive 0.9s ease both;
+  transition: transform 0.45s ease;
+}
+
+.gate-card.unlocking {
+  transform: translateY(-10px) scale(1.02);
 }
 
 .wax-seal-badge {
@@ -232,6 +414,12 @@ img {
     inset 0 2px 5px rgba(255, 255, 255, 0.25),
     0 6px 14px rgba(84, 41, 52, 0.35);
   font-size: 24px;
+  transition: transform 0.45s ease, opacity 0.45s ease;
+}
+
+.wax-seal-badge.cracked {
+  transform: scale(1.35) rotate(18deg);
+  opacity: 0;
 }
 
 .eyebrow {
@@ -264,15 +452,19 @@ h1 em {
 
 .gate-copy,
 .section-copy {
-  color: var(--muted);
+  color: var(--brown);
   font-size: 13px;
   line-height: 1.75;
 }
 
+.password-input-wrap {
+  position: relative;
+  margin: 16px 0 12px;
+}
+
 .gate input {
   width: 100%;
-  margin: 16px 0 12px;
-  padding: 13px 14px;
+  padding: 13px 40px;
   text-align: center;
   color: var(--wine);
   border: 1px solid #d8bda3;
@@ -284,6 +476,22 @@ h1 em {
 .gate input:focus {
   border-color: var(--burgundy);
   box-shadow: 0 0 0 3px rgba(128, 59, 72, 0.1);
+}
+
+.toggle-eye-btn {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  font-size: 16px;
+  opacity: 0.7;
+  padding: 4px 6px;
+}
+
+.toggle-eye-btn:hover {
+  opacity: 1;
 }
 
 .primary-button {
@@ -314,16 +522,41 @@ h1 em {
   font: 18px "Caveat", cursive;
 }
 
-/* PEMUTAR MUSIK RINGKAS DI POJOK KANAN ATAS */
-.global-player {
+/* =========================================================
+   KONTROL POJOK KANAN ATAS: CANDLELIGHT + PEMUTAR MUSIK
+========================================================= */
+.top-right-dock {
   position: fixed;
   z-index: 80;
   top: 12px;
   right: 16px;
   display: flex;
   align-items: center;
+  gap: 8px;
+}
+
+.candle-toggle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #cfa98a;
+  background: rgba(255, 249, 237, 0.94);
+  box-shadow: 0 6px 16px rgba(67, 45, 29, 0.12);
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+
+.candle-toggle:hover {
+  transform: scale(1.08);
+}
+
+.global-player {
+  display: flex;
+  align-items: center;
   gap: 10px;
-  width: min(255px, calc(100vw - 24px));
+  width: min(240px, calc(100vw - 68px));
   padding: 7px 11px;
   border: 1px solid #cfa98a;
   outline: 1px dashed rgba(128, 59, 72, 0.22);
@@ -338,13 +571,13 @@ h1 em {
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   border: 0;
   border-radius: 50%;
   color: #fff9ed;
   background: linear-gradient(135deg, var(--burgundy), var(--wine));
-  font-size: 11px;
+  font-size: 10px;
   transition: transform 0.2s ease;
 }
 
@@ -411,12 +644,15 @@ h1 em {
   display: none;
 }
 
-/* SISTEM HALAMAN PENUH LAYAR */
+/* =========================================================
+   SISTEM HALAMAN PENUH LAYAR
+========================================================= */
 #page-container {
   position: relative;
   z-index: 10;
   width: 100%;
   height: 100%;
+  perspective: 1400px;
 }
 
 .page {
@@ -428,6 +664,7 @@ h1 em {
   padding: 58px 5% 18px;
   overflow: hidden;
   text-align: center;
+  transform-origin: left center;
 }
 
 .page.active {
@@ -435,11 +672,11 @@ h1 em {
 }
 
 .page.entering {
-  animation: pageEnter 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: bookPageEnter 0.72s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .page.leaving {
-  animation: pageLeave 0.3s ease both;
+  animation: bookPageLeave 0.34s ease both;
   pointer-events: none;
 }
 
@@ -455,7 +692,7 @@ h1 em {
 
 .page-ornament {
   position: absolute;
-  color: rgba(182, 110, 112, 0.22);
+  color: rgba(182, 110, 112, 0.25);
   font-size: 68px;
   pointer-events: none;
 }
@@ -488,10 +725,29 @@ h1 em {
   min-width: 125px;
 }
 
-.page-number {
-  color: #9e846b;
-  font: 16px "Caveat", cursive;
+.page-bookmark {
+  padding: 4px 14px;
+  border-radius: 20px;
+  background: rgba(255, 249, 237, 0.72);
+  border: 1px dashed rgba(185, 154, 103, 0.45);
+  color: var(--brown);
+  font: 15px "Caveat", cursive;
   white-space: nowrap;
+}
+
+.bookmark-name {
+  font-style: normal;
+  color: var(--burgundy);
+  font-weight: 700;
+}
+
+body.candlelight-mode .page-bookmark {
+  background: rgba(65, 33, 42, 0.85);
+  border-color: rgba(233, 163, 159, 0.35);
+}
+
+body.candlelight-mode .bookmark-name {
+  color: #f3c6be;
 }
 
 .page-button {
@@ -531,12 +787,12 @@ h1 em {
 .page-heading > p:last-child {
   max-width: 560px;
   margin: 0 auto;
-  color: var(--muted);
+  color: var(--brown);
   font-size: 12px;
   line-height: 1.5;
 }
 
-/* ANIMASI TULISAN & REVEAL */
+/* ANIMASI REVEAL & TULISAN */
 .reveal {
   opacity: 0;
   transform: translateY(18px);
@@ -558,7 +814,31 @@ h1 em {
   animation: gentleTextGlow 4s ease-in-out infinite;
 }
 
-/* HOME */
+/* =========================================================
+   HOME + KILATAN KAMERA & CETAK POLAROID
+========================================================= */
+.shutter-flash {
+  position: fixed;
+  z-index: 195;
+  inset: 0;
+  background: #fff9ed;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.shutter-flash.fire {
+  animation: shutterFlash 0.75s ease-out forwards;
+}
+
+.developing-photo img {
+  transition: filter 2.2s ease, opacity 1.8s ease;
+}
+
+.developing-photo.is-developing img {
+  filter: sepia(0.85) brightness(1.35) contrast(0.75) blur(1px);
+  opacity: 0.55;
+}
+
 .home-layout {
   display: grid;
   width: min(1020px, 100%);
@@ -590,7 +870,7 @@ h1 em {
 
 .hero-copy {
   max-width: 460px;
-  color: var(--muted);
+  color: var(--brown);
   font-size: 14px;
   line-height: 1.75;
 }
@@ -652,7 +932,9 @@ h1 em {
   transform: rotate(6deg);
 }
 
-/* GALERI MEMORIES — BINGKAI MENGIKUTI RASIO ASLI FOTO */
+/* =========================================================
+   GALERI MEMORIES — BINGKAI MENGIKUTI RASIO ASLI FOTO
+========================================================= */
 .memories-gallery {
   width: min(1040px, 100%);
   display: flex;
@@ -672,7 +954,7 @@ h1 em {
   padding: 9px 9px 26px;
   border: 1px solid #d7c7aa;
   background: #fffaf0;
-  box-shadow: 0 9px 22px rgba(67, 45, 29, 0.15);
+  box-shadow: 0 9px 22px rgba(67, 45, 29, 0.16);
   cursor: pointer;
   transform: rotate(var(--tilt, -2deg));
   transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -759,7 +1041,6 @@ h1 em {
   border-color: #cfa59d;
 }
 
-/* Ornamen Tambahan Pada Bingkai */
 .frame-tape {
   position: absolute;
   z-index: 3;
@@ -830,21 +1111,23 @@ h1 em {
   text-align: center;
 }
 
-/* ANIMASI 3D KETIKA FOTO DIKLIK + BUNGA DARI BELAKANG */
+/* =========================================================
+   ANIMASI 3D FOTO + BUNGA DARI BELAKANG + BALIK CATATAN
+========================================================= */
 .photo-3d-stage {
   position: fixed;
   z-index: 180;
   inset: 0;
   display: grid;
   place-items: center;
-  perspective: 1150px;
+  perspective: 1200px;
   overflow: hidden;
 }
 
 .photo-3d-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(54, 28, 34, 0.36);
+  background: rgba(54, 28, 34, 0.42);
   backdrop-filter: blur(3px);
   opacity: 0;
   transition: opacity 0.4s ease;
@@ -889,19 +1172,33 @@ h1 em {
   z-index: 30;
 }
 
+.photo-3d-flip-wrap {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.25, 0.85, 0.3, 1);
+  will-change: transform;
+}
+
+.photo-3d-flip-wrap.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.photo-3d-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
 .photo-3d-clone {
   margin: 0;
   padding: 12px 12px 34px;
   border: 1px solid #d7c7aa;
   background: #fffaf0;
   box-shadow: 0 30px 70px rgba(42, 20, 25, 0.42);
-  transform-origin: center center;
-  will-change: transform, opacity;
   cursor: pointer;
 }
 
 .photo-3d-clone .photo-frame-inner {
-  max-height: min(62vh, 480px);
+  max-height: min(58vh, 450px);
   width: auto;
   min-width: 180px;
 }
@@ -911,6 +1208,57 @@ h1 em {
   font: 22px "Caveat", cursive;
   color: var(--wine);
   text-align: center;
+}
+
+.photo-3d-back-note {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 26px 22px;
+  border: 1px solid #c9b28d;
+  outline: 1px dashed rgba(128, 59, 72, 0.35);
+  outline-offset: -10px;
+  background: linear-gradient(180deg, #fffaf0, #f5e6d2);
+  box-shadow: 0 30px 70px rgba(42, 20, 25, 0.42);
+  text-align: center;
+}
+
+.photo-3d-back-note small {
+  color: var(--rose);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.photo-3d-back-note p {
+  margin: 12px 0;
+  color: var(--wine);
+  font: 24px / 1.4 "Caveat", cursive;
+}
+
+.photo-3d-back-note span {
+  color: var(--burgundy);
+  font-size: 13px;
+}
+
+.photo-3d-actions {
+  position: fixed;
+  z-index: 40;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.photo-3d-stage.is-open .photo-3d-actions {
+  opacity: 1;
 }
 
 .flower-3d-item {
@@ -940,29 +1288,37 @@ h1 em {
   pointer-events: none;
 }
 
-/* OUR MOMENTS */
+/* =========================================================
+   OUR MOMENTS — TIMELINE, TOPLES PESAN, BUKET & 3 KUPON CINTA
+========================================================= */
 .moments-scrapbook {
   display: grid;
-  width: min(1000px, 100%);
-  grid-template-columns: 0.95fr 1.05fr;
-  gap: 28px;
+  width: min(1020px, 100%);
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 24px;
   align-items: center;
+}
+
+.moments-left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .timeline {
   margin: 0;
-  padding-left: 24px;
+  padding-left: 22px;
   border-left: 1.5px dashed #b99b73;
   text-align: left;
 }
 
 .timeline-item {
   position: relative;
-  margin-bottom: 14px;
-  padding: 12px 16px;
+  margin-bottom: 10px;
+  padding: 10px 14px;
   border: 1px solid #d9c5a7;
-  background: rgba(255, 250, 240, 0.92);
-  box-shadow: 0 7px 18px rgba(67, 45, 29, 0.08);
+  background: rgba(255, 250, 240, 0.94);
+  box-shadow: 0 7px 18px rgba(67, 45, 29, 0.09);
 }
 
 .timeline-item:last-child {
@@ -971,17 +1327,17 @@ h1 em {
 
 .timeline-dot {
   position: absolute;
-  top: 14px;
-  left: -36px;
+  top: 12px;
+  left: -34px;
   display: grid;
-  width: 22px;
-  height: 22px;
+  width: 21px;
+  height: 21px;
   place-items: center;
   color: var(--burgundy);
   border: 1px solid #b99b73;
   border-radius: 50%;
   background: var(--paper);
-  font-size: 11px;
+  font-size: 10px;
 }
 
 .item-stamp {
@@ -995,48 +1351,83 @@ h1 em {
 
 .timeline-item small {
   color: var(--burgundy);
-  font-size: 9px;
+  font-size: 8.5px;
   font-weight: 700;
-  letter-spacing: 1.6px;
+  letter-spacing: 1.5px;
 }
 
 .timeline-item h3 {
-  margin: 4px 0;
+  margin: 3px 0;
   color: var(--wine);
-  font: 600 19px "Playfair Display", serif;
+  font: 600 17px "Playfair Display", serif;
 }
 
 .timeline-item p {
   margin: 2px 0 0;
   color: var(--muted);
-  font-size: 12px;
-  line-height: 1.5;
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+/* Toples Pesan Rahasia */
+.jar-widget {
+  padding: 10px 14px;
+  border: 1px dashed #c9b28d;
+  background: rgba(255, 249, 237, 0.92);
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.jar-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border: 1px solid #cfa98a;
+  border-radius: 4px;
+  background: #f5e6d2;
+  color: var(--burgundy);
+  font: 15px "Caveat", cursive;
+  transition: transform 0.2s ease;
+}
+
+.jar-btn:hover {
+  transform: translateY(-2px);
+}
+
+.jar-note-display {
+  margin: 0;
+  color: var(--brown);
+  font: 14.5px / 1.3 "Caveat", cursive;
 }
 
 .moments-board {
   position: relative;
-  padding: 22px 20px;
+  padding: 18px 18px 20px;
   border: 1px solid #cbb797;
   outline: 1px dashed rgba(128, 59, 72, 0.25);
   outline-offset: -8px;
-  background: rgba(255, 248, 235, 0.9);
-  box-shadow: 0 15px 34px rgba(67, 45, 29, 0.12);
+  background: rgba(255, 248, 235, 0.94);
+  box-shadow: 0 15px 34px rgba(67, 45, 29, 0.13);
   text-align: left;
 }
 
 .board-cloth-patch {
   position: absolute;
   z-index: 0;
-  top: 14px;
-  right: 16px;
-  width: 68px;
-  height: 68px;
-  opacity: 0.38;
+  top: 12px;
+  right: 14px;
+  width: 58px;
+  height: 58px;
+  opacity: 0.35;
   transform: rotate(9deg);
   background-image:
     linear-gradient(90deg, rgba(182, 110, 112, 0.5) 50%, transparent 50%),
     linear-gradient(rgba(182, 110, 112, 0.5) 50%, transparent 50%);
-  background-size: 14px 14px;
+  background-size: 12px 12px;
 }
 
 .moments-bouquet-card {
@@ -1044,21 +1435,28 @@ h1 em {
   z-index: 1;
 }
 
-.bouquet-badge {
-  display: inline-grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--burgundy);
-  color: #fff9ed;
+.bouquet-header-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin-bottom: 8px;
 }
 
+.bouquet-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--burgundy);
+  color: #fff9ed;
+  font-size: 14px;
+}
+
 .moments-bouquet-card h3 {
-  margin: 0 0 10px;
+  margin: 0;
   color: var(--wine);
-  font: 600 22px "Playfair Display", serif;
+  font: 600 19px "Playfair Display", serif;
 }
 
 .affirmation-list {
@@ -1066,50 +1464,108 @@ h1 em {
   margin: 0 0 12px;
   padding: 0;
   display: grid;
-  gap: 8px;
+  gap: 6px;
 }
 
 .affirmation-list li {
   display: flex;
   align-items: baseline;
   gap: 8px;
-  padding: 7px 10px;
-  background: rgba(244, 234, 217, 0.55);
+  padding: 6px 10px;
+  background: rgba(244, 234, 217, 0.6);
   border-left: 2px solid var(--rose);
-  font-size: 12px;
-  line-height: 1.45;
+  font-size: 11.5px;
+  line-height: 1.4;
 }
 
 .affirmation-list li span {
   color: var(--burgundy);
 }
 
-.moments-note {
-  margin: 0;
+/* 3 Kupon Cinta */
+.coupons-section {
+  position: relative;
+  z-index: 1;
+}
+
+.coupons-title {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--rose);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.coupons-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.coupon-card {
+  position: relative;
+  padding: 8px 6px;
+  border: 1.5px dashed #b99a67;
+  background: #fffdf8;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.coupon-card:hover {
+  transform: translateY(-2px);
+}
+
+.coupon-card strong {
+  color: var(--wine);
+  font: 600 12px "Playfair Display", serif;
+}
+
+.coupon-card span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.coupon-status {
+  font-style: normal;
+  font: 13px "Caveat", cursive;
   color: var(--burgundy);
-  font: italic 20px "Caveat", cursive;
+}
+
+.coupon-card.is-claimed {
+  background: #f5e2df;
+  border-color: var(--burgundy);
+}
+
+.coupon-card.is-claimed .coupon-status {
+  font-weight: 700;
 }
 
 .moments-stamp-mark {
   position: absolute;
-  right: 16px;
-  bottom: 14px;
-  padding: 5px 8px;
-  border: 1.5px solid rgba(128, 59, 72, 0.4);
-  color: rgba(128, 59, 72, 0.65);
+  right: 14px;
+  bottom: 10px;
+  padding: 3px 6px;
+  border: 1.5px solid rgba(128, 59, 72, 0.35);
+  color: rgba(128, 59, 72, 0.58);
   text-align: center;
-  font-size: 9px;
+  font-size: 8px;
   font-weight: 700;
   transform: rotate(-7deg);
+  pointer-events: none;
 }
 
 .moments-stamp-mark small {
   display: block;
-  font-size: 7px;
-  letter-spacing: 1px;
+  font-size: 6.5px;
 }
 
-/* LETTER */
+/* =========================================================
+   LETTER — KERTAS SOBEK VINTAGE, TINTA PENA & AMPLOP SEGEL
+========================================================= */
 .letter-card {
   position: relative;
   width: min(720px, 100%);
@@ -1117,9 +1573,20 @@ h1 em {
   border: 1px solid #c9b28d;
   outline: 1px dashed rgba(120, 85, 51, 0.32);
   outline-offset: -8px;
-  background:
-    linear-gradient(180deg, rgba(255, 251, 242, 0.98), rgba(250, 240, 223, 0.96));
+  background: linear-gradient(180deg, rgba(255, 251, 242, 0.98), rgba(250, 240, 223, 0.96));
   box-shadow: 0 18px 45px rgba(67, 45, 29, 0.16);
+}
+
+.deckle-paper::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: -4px;
+  height: 6px;
+  background: radial-gradient(circle at 6px 0, transparent 4px, #f7ebd7 4.5px);
+  background-size: 12px 6px;
+  pointer-events: none;
 }
 
 .letter-tape-l {
@@ -1134,16 +1601,18 @@ h1 em {
   transform: rotate(10deg);
 }
 
+.letter-airmail {
+  left: auto;
+  right: 20px;
+  top: 14px;
+  transform: rotate(8deg);
+}
+
 .letter-corner-flower {
   position: absolute;
   color: rgba(182, 110, 112, 0.45);
   font-size: 26px;
   pointer-events: none;
-}
-
-.lcf-tr {
-  top: 14px;
-  right: 18px;
 }
 
 .lcf-bl {
@@ -1278,6 +1747,10 @@ h1 em {
   text-align: center;
 }
 
+.ink-reveal {
+  animation: inkSpread 1.6s ease both;
+}
+
 .letter-sheet p {
   margin: 0 0 13px;
   color: #5c4534;
@@ -1308,7 +1781,7 @@ h1 em {
   padding: 6px 12px;
   color: var(--burgundy);
   border: 1px solid #c9b28d;
-  background: rgba(255, 249, 237, 0.92);
+  background: rgba(255, 249, 237, 0.94);
   font: 15px "Caveat", cursive;
 }
 
@@ -1327,28 +1800,35 @@ h1 em {
   color: var(--brown);
 }
 
-/* OUR SONG */
+/* =========================================================
+   OUR SONG — KASET, VINYL, SOUNDWAVE & LINER NOTE
+========================================================= */
 .song-layout {
   display: grid;
   width: min(940px, 100%);
   grid-template-columns: 1fr 1fr;
-  gap: 48px;
+  gap: 44px;
   align-items: center;
   text-align: left;
 }
 
 .song-art-wrap {
   position: relative;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
 }
 
 .song-art {
   position: relative;
-  display: grid;
+  display: flex;
+  flex-direction: column;
   width: min(330px, 35vw);
-  aspect-ratio: 1.15;
-  place-items: center;
+  padding: 18px 18px 12px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
   border: 1px solid #d4bba0;
   background: radial-gradient(circle at 50% 45%, #fff9ec, #ead6c2);
   box-shadow: 0 20px 45px rgba(67, 45, 29, 0.16);
@@ -1360,25 +1840,24 @@ h1 em {
   position: absolute;
   top: -22px;
   right: -24px;
-  width: 86px;
-  height: 86px;
+  width: 82px;
+  height: 82px;
   border-radius: 50%;
-  background:
-    repeating-radial-gradient(circle, #2f2326 0 3px, #443136 3px 6px);
+  background: repeating-radial-gradient(circle, #2f2326 0 3px, #443136 3px 6px);
   display: grid;
   place-items: center;
   box-shadow: 0 8px 18px rgba(47, 35, 38, 0.3);
 }
 
 .vinyl-center {
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   background: var(--burgundy);
   color: #fff9ed;
   display: grid;
   place-items: center;
-  font-size: 12px;
+  font-size: 11px;
 }
 
 .song-art.is-playing .vinyl-peek,
@@ -1387,8 +1866,8 @@ h1 em {
 }
 
 .cassette {
-  width: 78%;
-  padding: 15px;
+  width: 88%;
+  padding: 14px;
   border: 1px solid #aaa58d;
   border-radius: 12px;
   background: linear-gradient(145deg, #e8e6d5, #c7c6b0);
@@ -1417,7 +1896,7 @@ h1 em {
 
 .cassette-window {
   display: flex;
-  height: 54px;
+  height: 50px;
   margin: 10px 0;
   padding: 8px 14px;
   align-items: center;
@@ -1428,8 +1907,8 @@ h1 em {
 }
 
 .reel {
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   border: 5px dotted #777767;
   border-radius: 50%;
   background: #e4e0ca;
@@ -1441,21 +1920,72 @@ h1 em {
   background: #777767;
 }
 
+/* Soundwave Vintage */
+.soundwave {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  height: 18px;
+}
+
+.soundwave span {
+  display: block;
+  width: 3px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--burgundy);
+  opacity: 0.45;
+  transition: height 0.2s ease;
+}
+
+.song-art.is-playing .soundwave span {
+  opacity: 0.9;
+  animation: waveBounce 0.9s ease-in-out infinite alternate;
+}
+
+.song-art.is-playing .soundwave span:nth-child(2n) { animation-delay: 0.15s; }
+.song-art.is-playing .soundwave span:nth-child(3n) { animation-delay: 0.3s; }
+.song-art.is-playing .soundwave span:nth-child(4n) { animation-delay: 0.45s; }
+.song-art.is-playing .soundwave span:nth-child(5n) { animation-delay: 0.6s; }
+
+.liner-note {
+  width: min(310px, 85%);
+  padding: 9px 14px;
+  border: 1px solid #d4bba0;
+  background: rgba(255, 249, 237, 0.95);
+  box-shadow: 0 6px 16px rgba(67, 45, 29, 0.08);
+  transform: rotate(1.5deg);
+}
+
+.liner-note small {
+  color: var(--rose);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.liner-note p {
+  margin: 3px 0 0;
+  color: var(--brown);
+  font: 16px / 1.35 "Caveat", cursive;
+}
+
 .cassette-flower {
   position: absolute;
   color: var(--rose);
-  font-size: 38px;
+  font-size: 36px;
   animation: flowerFloat 5s ease-in-out infinite;
 }
 
 .flower-one {
-  top: 16px;
-  right: 6%;
+  top: 10px;
+  right: 5%;
 }
 
 .flower-two {
-  bottom: 18px;
-  left: 6%;
+  bottom: 42px;
+  left: 4%;
   animation-delay: 1.5s;
 }
 
@@ -1467,7 +1997,7 @@ h1 em {
   margin-top: 16px;
   padding: 15px;
   border: 1px solid #c9b28d;
-  background: rgba(255, 249, 237, 0.94);
+  background: rgba(255, 249, 237, 0.95);
   box-shadow: 0 10px 25px rgba(67, 45, 29, 0.1);
 }
 
@@ -1503,40 +2033,57 @@ h1 em {
   grid-column: 1 / 3;
 }
 
-.music-note {
+.lyric-quote-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin-top: 12px;
-  color: var(--muted);
-  font: 19px "Caveat", cursive;
+  padding: 9px 13px;
+  border-left: 2.5px solid var(--burgundy);
+  background: rgba(255, 249, 237, 0.85);
 }
 
-/* OUR TIME */
+.lyric-mark {
+  color: var(--burgundy);
+  font-size: 18px;
+}
+
+.lyric-quote-card p {
+  margin: 0;
+  color: var(--brown);
+  font: italic 17px "Caveat", cursive;
+}
+
+/* =========================================================
+   OUR TIME — TANGGAL SPESIAL + TIUP LILIN + BUKET BUNGA
+========================================================= */
 .time-cards-grid {
   display: grid;
   width: min(880px, 100%);
   grid-template-columns: 1fr 1fr;
-  gap: 24px;
+  gap: 20px;
 }
 
 .time-card {
   position: relative;
-  padding: 24px 22px;
+  padding: 20px 20px;
   border: 1px solid #cfb898;
   outline: 1px dashed rgba(128, 59, 72, 0.25);
   outline-offset: -8px;
-  background: rgba(255, 249, 237, 0.94);
+  background: rgba(255, 249, 237, 0.95);
   box-shadow: 0 14px 32px rgba(67, 45, 29, 0.12);
 }
 
 .time-wax {
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
-  margin: 0 auto 10px;
+  width: 34px;
+  height: 34px;
+  margin: 0 auto 8px;
   border-radius: 50%;
   color: #fff9ed;
   background: var(--burgundy);
-  font-size: 16px;
+  font-size: 15px;
 }
 
 .time-kicker {
@@ -1547,49 +2094,119 @@ h1 em {
 }
 
 .time-card h3 {
-  margin: 6px 0 4px;
+  margin: 5px 0 3px;
   color: var(--wine);
-  font: 600 clamp(22px, 2.6vw, 28px) "Playfair Display", serif;
+  font: 600 clamp(21px, 2.5vw, 27px) "Playfair Display", serif;
 }
 
 .time-sub {
-  margin: 0 0 14px;
+  margin: 0 0 12px;
   color: var(--muted);
   font-size: 12px;
 }
 
 .time-counter-box {
-  padding: 11px 12px;
+  padding: 10px 12px;
   border: 1px solid #decbb0;
   background: #f8eedc;
   color: var(--burgundy);
-  font: 600 clamp(14px, 1.7vw, 17px) "Playfair Display", serif;
+  font: 600 clamp(13.5px, 1.6vw, 16.5px) "Playfair Display", serif;
 }
 
 .time-extra {
-  margin: 10px 0 0;
+  margin: 8px 0 0;
   color: var(--brown);
-  font: 17px "Caveat", cursive;
+  font: 16px "Caveat", cursive;
 }
 
-.time-closing {
+.time-interactive-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
   margin-top: 16px;
 }
 
+.cake-wish-btn,
+.bouquet-gift-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 16px;
+  border: 1px solid #cfa98a;
+  border-radius: 30px;
+  background: rgba(255, 249, 237, 0.95);
+  box-shadow: 0 7px 18px rgba(67, 45, 29, 0.12);
+  color: var(--burgundy);
+  font: 17px "Caveat", cursive;
+  transition: transform 0.25s ease;
+}
+
+.cake-wish-btn:hover,
+.bouquet-gift-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+}
+
+.cake-graphic {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.candle-flame {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  animation: flameFlicker 0.65s ease-in-out infinite alternate;
+}
+
+.candle-smoke {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  animation: smokeRise 1.1s ease-out forwards;
+}
+
+.bouquet-gift-btn.is-bloomed .bouquet-emoji {
+  transform: scale(1.35) rotate(-8deg);
+  display: inline-block;
+  transition: transform 0.4s ease;
+}
+
 .timeline-ending {
-  margin: 0;
+  margin: 12px 0 0;
   color: var(--burgundy);
   font: italic 20px "Caveat", cursive;
 }
 
-/* EFEK LATAR & FOOTER */
+/* =========================================================
+   EFEK LATAR: CAHAYA EMAS, HATI, KELOPAK & JEJAK SENTUHAN
+========================================================= */
+#dust-layer,
 #floating-hearts,
-#petal-layer {
+#petal-layer,
+#trail-layer {
   position: fixed;
   z-index: 4;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
+}
+
+#trail-layer {
+  z-index: 165;
+}
+
+.dust-mote {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 232, 163, 0.95), rgba(185, 154, 103, 0.1));
+  box-shadow: 0 0 8px rgba(255, 224, 150, 0.7);
+  animation: dustDrift linear forwards;
 }
 
 .heart-float {
@@ -1606,19 +2223,54 @@ h1 em {
   animation: petalFall linear forwards;
 }
 
+.trail-spark {
+  position: fixed;
+  pointer-events: none;
+  color: var(--rose);
+  animation: trailFade 0.85s ease-out forwards;
+}
+
 footer {
   position: fixed;
   bottom: 4px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 6;
-  color: rgba(162, 139, 118, 0.78);
+  color: rgba(112, 83, 64, 0.78);
   font: 12px "Caveat", cursive;
   pointer-events: none;
   white-space: nowrap;
 }
 
-/* KEYFRAMES */
+/* =========================================================
+   KEYFRAMES
+========================================================= */
+@keyframes bgSlideLeft {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes bgSlideRight {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes shutterFlash {
+  0% { opacity: 0.92; }
+  100% { opacity: 0; }
+}
+
+@keyframes dustDrift {
+  0% { transform: translate(0, 0) scale(0.6); opacity: 0; }
+  25% { opacity: 0.85; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(1.1); opacity: 0; }
+}
+
+@keyframes trailFade {
+  0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.7) rotate(0deg); }
+  100% { opacity: 0; transform: translate(-50%, calc(-50% - 26px)) scale(1.25) rotate(45deg); }
+}
+
 @keyframes rise {
   0% { transform: translate(0, 0) scale(0.7); opacity: 0; }
   15% { opacity: 0.75; }
@@ -1631,17 +2283,22 @@ footer {
   100% { transform: translate(65px, 110vh) rotate(360deg); opacity: 0; }
 }
 
-@keyframes pageEnter {
-  from { opacity: 0; transform: translateY(14px) scale(0.985); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+@keyframes bookPageEnter {
+  from { opacity: 0; transform: rotateY(-10deg) translateX(24px) scale(0.97); }
+  to { opacity: 1; transform: rotateY(0deg) translateX(0) scale(1); }
 }
 
-@keyframes pageLeave {
-  to { opacity: 0; transform: scale(0.985); }
+@keyframes bookPageLeave {
+  to { opacity: 0; transform: rotateY(8deg) translateX(-18px) scale(0.98); }
 }
 
 @keyframes revealIn {
   to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes inkSpread {
+  from { opacity: 0; filter: blur(2.5px); letter-spacing: 0.04em; }
+  to { opacity: 1; filter: blur(0); letter-spacing: normal; }
 }
 
 @keyframes photoSway {
@@ -1668,19 +2325,36 @@ footer {
   50% { transform: rotate(2deg) translateY(-8px); }
 }
 
+@keyframes waveBounce {
+  from { height: 4px; }
+  to { height: 17px; }
+}
+
+@keyframes flameFlicker {
+  from { transform: translateX(-50%) scale(0.92) rotate(-5deg); }
+  to { transform: translateX(-50%) scale(1.1) rotate(5deg); }
+}
+
+@keyframes smokeRise {
+  0% { opacity: 0.9; transform: translateX(-50%) translateY(0) scale(0.8); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-18px) scale(1.4); }
+}
+
 @keyframes gentleTextGlow {
   0%, 100% { text-shadow: 0 2px 10px rgba(128, 59, 72, 0.06); }
   50% { text-shadow: 0 4px 18px rgba(182, 110, 112, 0.22); }
 }
 
-/* RESPONSIVE TABLET */
+/* =========================================================
+   RESPONSIVE TABLET & MOBILE
+========================================================= */
 @media (max-width: 860px) {
   .home-layout {
     gap: 24px;
   }
 
   .moments-scrapbook {
-    gap: 16px;
+    gap: 14px;
   }
 
   .tag-left {
@@ -1692,20 +2366,37 @@ footer {
   }
 }
 
-/* RESPONSIVE HP / MOBILE */
 @media (max-width: 650px) {
-  .global-player {
+  .vintage-bg-photo {
+    padding: 4px 4px 10px;
+  }
+
+  .vintage-bg-photo img {
+    height: clamp(64px, 10.5vh, 92px);
+  }
+
+  .top-right-dock {
     top: 8px;
     right: 10px;
-    width: min(220px, calc(100vw - 20px));
-    padding: 5px 9px;
-    gap: 8px;
+    gap: 6px;
+  }
+
+  .candle-toggle {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+
+  .global-player {
+    width: min(200px, calc(100vw - 56px));
+    padding: 5px 8px;
+    gap: 7px;
   }
 
   .global-play {
-    width: 26px;
-    height: 26px;
-    font-size: 10px;
+    width: 24px;
+    height: 24px;
+    font-size: 9px;
   }
 
   .global-track-line strong {
@@ -1718,12 +2409,12 @@ footer {
   }
 
   .page {
-    padding: 54px 4.5% 14px;
+    padding: 50px 4% 12px;
   }
 
   .page-bottom {
-    margin-top: 8px;
-    gap: 8px;
+    margin-top: 6px;
+    gap: 6px;
   }
 
   .page-spacer {
@@ -1731,19 +2422,20 @@ footer {
   }
 
   .page-button {
-    min-width: 108px;
-    padding: 9px 12px;
-    font-size: 15px;
+    min-width: 100px;
+    padding: 8px 11px;
+    font-size: 14.5px;
   }
 
-  .page-number {
-    font-size: 13px;
+  .page-bookmark {
+    padding: 3px 9px;
+    font-size: 12.5px;
   }
 
   .home-layout {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
   }
 
   .hero-content {
@@ -1751,60 +2443,60 @@ footer {
   }
 
   .hero-content h1 {
-    font-size: clamp(28px, 8vw, 38px);
+    font-size: clamp(27px, 7.8vw, 37px);
   }
 
   .hero-copy {
-    margin: 8px auto;
-    font-size: 12px;
+    margin: 7px auto;
+    font-size: 11.5px;
   }
 
   .home-hint {
     margin: 4px 0;
-    font-size: 16px;
+    font-size: 15px;
   }
 
   .hero-photo {
-    max-width: 165px;
-    padding: 7px 7px 22px;
+    max-width: 156px;
+    padding: 7px 7px 21px;
   }
 
   .hero-photo .photo-frame-inner {
-    max-height: 25vh;
+    max-height: 23vh;
   }
 
   .hero-photo figcaption {
-    font-size: 14px;
+    font-size: 13.5px;
   }
 
   .tag-left {
     top: 18%;
-    left: -46px;
-    font-size: 13px;
-    padding: 4px 8px;
+    left: -42px;
+    font-size: 12px;
+    padding: 4px 7px;
   }
 
   .tag-right {
-    right: -46px;
+    right: -42px;
     bottom: 14%;
-    font-size: 13px;
-    padding: 4px 8px;
+    font-size: 12px;
+    padding: 4px 7px;
   }
 
   .page-heading {
-    margin-bottom: 8px;
+    margin-bottom: 6px;
   }
 
   .page-heading h2 {
-    font-size: 26px;
+    font-size: 25px;
   }
 
   .page-heading > p:last-child {
-    font-size: 10.5px;
+    font-size: 10px;
   }
 
   .memories-gallery {
-    gap: 10px 12px;
+    gap: 9px 10px;
   }
 
   .scrap-frame,
@@ -1812,7 +2504,7 @@ footer {
   .scrap-frame.is-landscape,
   .scrap-frame.is-square {
     max-width: 44vw;
-    padding: 6px 6px 19px;
+    padding: 5px 5px 18px;
   }
 
   .scrap-frame.is-landscape {
@@ -1820,72 +2512,109 @@ footer {
   }
 
   .photo-frame-inner {
-    max-height: clamp(78px, 16.5vh, 132px);
+    max-height: clamp(74px, 16vh, 128px);
   }
 
   .scrap-frame.is-landscape .photo-frame-inner {
-    max-height: clamp(70px, 14vh, 115px);
+    max-height: clamp(66px, 13.5vh, 110px);
   }
 
   .scrap-frame figcaption {
-    font-size: 13px;
+    font-size: 12.5px;
     padding-top: 4px;
   }
 
   .moments-scrapbook {
     grid-template-columns: 1fr;
-    gap: 10px;
+    gap: 8px;
+  }
+
+  .moments-left-col {
+    gap: 7px;
   }
 
   .timeline {
-    padding-left: 18px;
+    padding-left: 16px;
   }
 
   .timeline-item {
-    margin-bottom: 8px;
-    padding: 8px 11px;
+    margin-bottom: 6px;
+    padding: 6px 10px;
   }
 
   .timeline-dot {
-    left: -29px;
-    width: 18px;
-    height: 18px;
-    font-size: 9px;
+    left: -27px;
+    width: 17px;
+    height: 17px;
+    font-size: 8.5px;
   }
 
   .timeline-item h3 {
-    font-size: 15px;
+    font-size: 14px;
   }
 
   .timeline-item p {
-    font-size: 10.5px;
+    font-size: 10px;
+  }
+
+  .jar-widget {
+    padding: 6px 9px;
+    gap: 7px;
+  }
+
+  .jar-btn {
+    padding: 5px 8px;
+    font-size: 13px;
+  }
+
+  .jar-note-display {
+    font-size: 12.5px;
   }
 
   .moments-board {
-    padding: 12px 14px;
+    padding: 10px 11px;
   }
 
   .moments-bouquet-card h3 {
-    font-size: 17px;
-    margin-bottom: 6px;
+    font-size: 15.5px;
   }
 
   .affirmation-list {
-    gap: 5px;
-    margin-bottom: 6px;
+    gap: 4px;
+    margin-bottom: 8px;
   }
 
   .affirmation-list li {
-    font-size: 10.5px;
-    padding: 4px 8px;
+    font-size: 10px;
+    padding: 4px 7px;
   }
 
-  .moments-note {
-    font-size: 16px;
+  .coupons-grid {
+    gap: 5px;
+  }
+
+  .coupon-card {
+    padding: 5px 4px;
+  }
+
+  .coupon-card strong {
+    font-size: 10.5px;
+  }
+
+  .coupon-card span {
+    font-size: 8.5px;
+  }
+
+  .coupon-status {
+    font-size: 11px;
   }
 
   .letter-card {
-    padding: 16px 15px;
+    padding: 15px 14px;
+  }
+
+  .letter-airmail {
+    display: none;
   }
 
   .letter-title {
@@ -1895,7 +2624,7 @@ footer {
 
   .letter-sheet p {
     font-size: 13.5px;
-    line-height: 1.56;
+    line-height: 1.54;
     margin-bottom: 9px;
   }
 
@@ -1906,56 +2635,90 @@ footer {
   .song-layout {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 10px;
     text-align: center;
   }
 
   .song-art {
-    width: min(195px, 52vw);
+    width: min(185px, 50vw);
+    padding: 12px 12px 9px;
   }
 
   .vinyl-peek {
-    width: 58px;
-    height: 58px;
-    top: -14px;
-    right: -14px;
+    width: 54px;
+    height: 54px;
+    top: -12px;
+    right: -12px;
   }
 
   .cassette {
-    padding: 10px;
+    padding: 9px;
   }
 
   .cassette-window {
-    height: 40px;
-    margin: 7px 0;
+    height: 36px;
+    margin: 6px 0;
   }
 
   .reel {
-    width: 22px;
-    height: 22px;
+    width: 20px;
+    height: 20px;
+  }
+
+  .liner-note {
+    padding: 6px 10px;
+  }
+
+  .liner-note p {
+    font-size: 13.5px;
   }
 
   .song-player-card {
-    padding: 11px;
-    margin-top: 10px;
+    padding: 10px;
+    margin-top: 8px;
+  }
+
+  .lyric-quote-card {
+    padding: 6px 10px;
+    margin-top: 8px;
+  }
+
+  .lyric-quote-card p {
+    font-size: 14px;
   }
 
   .time-cards-grid {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 10px;
   }
 
   .time-card {
-    padding: 14px 14px;
+    padding: 12px 13px;
   }
 
   .time-card h3 {
-    font-size: 20px;
+    font-size: 19px;
   }
 
   .time-counter-box {
-    font-size: 13px;
-    padding: 8px;
+    font-size: 12.5px;
+    padding: 7px;
+  }
+
+  .time-interactive-row {
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .cake-wish-btn,
+  .bouquet-gift-btn {
+    padding: 7px 12px;
+    font-size: 14px;
+  }
+
+  .timeline-ending {
+    font-size: 16px;
+    margin-top: 8px;
   }
 
   footer {
