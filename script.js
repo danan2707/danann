@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
   /* =========================================================
-     1. PASSWORD GATE + INTIP SANDI + PETUNJUK BERTAHAP
+     1. PASSWORD GATE (ANTI RELOAD + INTIP SANDI + PETUNJUK)
   ========================================================= */
   const gate = document.getElementById("gate");
   const gateCard = document.getElementById("gate-card");
@@ -8,24 +8,27 @@ document.addEventListener("DOMContentLoaded", () => {
   const site = document.getElementById("site");
   const passwordForm = document.getElementById("password-form");
   const passwordInput = document.getElementById("password-input");
+  const passwordSubmitBtn = document.getElementById("password-submit-btn");
   const passwordError = document.getElementById("password-error");
   const toggleEyeBtn = document.getElementById("toggle-eye-btn");
   const shutterFlash = document.getElementById("shutter-flash");
 
   let wrongAttempts = 0;
 
-  toggleEyeBtn.addEventListener("click", () => {
-    const isHidden = passwordInput.type === "password";
-    passwordInput.type = isHidden ? "text" : "password";
-    toggleEyeBtn.style.opacity = isHidden ? "1" : "0.7";
-  });
+  if (toggleEyeBtn && passwordInput) {
+    toggleEyeBtn.addEventListener("click", () => {
+      const isHidden = passwordInput.type === "password";
+      passwordInput.type = isHidden ? "text" : "password";
+      toggleEyeBtn.style.opacity = isHidden ? "1" : "0.7";
+    });
+  }
 
-  passwordForm.addEventListener("submit", (event) => {
-    event.preventDefault();
+  function handleUnlockAttempt() {
+    if (!passwordInput || !gate || !site) return;
     if (passwordInput.value.trim() === "112826") {
-      passwordError.textContent = "";
-      gateWaxSeal.classList.add("cracked");
-      gateCard.classList.add("unlocking");
+      if (passwordError) passwordError.textContent = "";
+      if (gateWaxSeal) gateWaxSeal.classList.add("cracked");
+      if (gateCard) gateCard.classList.add("unlocking");
 
       setTimeout(() => {
         gate.classList.add("gate-exit");
@@ -38,8 +41,8 @@ document.addEventListener("DOMContentLoaded", () => {
           setTimeout(() => heroPolaroid.classList.remove("is-developing"), 180);
         }
 
-        runFlowerPageTransition(() => {}, () => {});
-        startWebsiteEffects();
+        try { runFlowerPageTransition(() => {}, () => {}); } catch (_) {}
+        try { startWebsiteEffects(); } catch (_) {}
 
         setTimeout(() => {
           gate.style.display = "none";
@@ -47,17 +50,37 @@ document.addEventListener("DOMContentLoaded", () => {
       }, 360);
     } else {
       wrongAttempts += 1;
-      if (wrongAttempts === 1) {
-        passwordError.textContent = "Hmm masih salah nih, coba ingat tanggal spesial di bulan November ♡";
-      } else if (wrongAttempts === 2) {
-        passwordError.textContent = "Petunjuk: 6 angka format Bulan-Tanggal-Tahun (BBTTYY) hari jadian kita ♡";
-      } else {
-        passwordError.textContent = "Sedikit lagi! Tanggal 28 November 2026 dalam 6 digit angka ya ayang ♡";
+      if (passwordError) {
+        if (wrongAttempts === 1) {
+          passwordError.textContent = "Hmm masih salah nih, coba ingat tanggal spesial di bulan November ♡";
+        } else if (wrongAttempts === 2) {
+          passwordError.textContent = "Petunjuk: 6 angka format Bulan-Tanggal-Tahun (BBTTYY) hari jadian kita ♡";
+        } else {
+          passwordError.textContent = "Sedikit lagi! Tanggal 28 November 2026 dalam 6 digit angka ya ayang ♡";
+        }
       }
       passwordInput.value = "";
       passwordInput.focus();
     }
-  });
+  }
+
+  if (passwordForm) {
+    passwordForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      handleUnlockAttempt();
+    });
+  }
+  if (passwordSubmitBtn) {
+    passwordSubmitBtn.addEventListener("click", handleUnlockAttempt);
+  }
+  if (passwordInput) {
+    passwordInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        handleUnlockAttempt();
+      }
+    });
+  }
 
   /* =========================================================
      2. DAFTAR 26 FOTO ASLI SESUAI URUTAN
@@ -133,7 +156,7 @@ document.addEventListener("DOMContentLoaded", () => {
       bgGallery.appendChild(row);
     });
   }
-  buildVintageBackground();
+  try { buildVintageBackground(); } catch (err) { console.warn(err); }
 
   /* =========================================================
      3. BANGUN MEMORIES 1..5 (SETELAH HOME)
@@ -227,39 +250,41 @@ document.addEventListener("DOMContentLoaded", () => {
     return figure;
   }
 
-  memoryChunks.forEach((chunk, chunkIdx) => {
-    const pageNum = chunkIdx + 1;
-    const section = document.createElement("section");
-    section.className = "page";
-    section.id = `page-memories-${pageNum}`;
-    section.dataset.page = `memories-${pageNum}`;
-    section.dataset.chapter = `Memories ${pageNum}`;
+  if (pageContainer && momentsPage) {
+    memoryChunks.forEach((chunk, chunkIdx) => {
+      const pageNum = chunkIdx + 1;
+      const section = document.createElement("section");
+      section.className = "page";
+      section.id = `page-memories-${pageNum}`;
+      section.dataset.page = `memories-${pageNum}`;
+      section.dataset.chapter = `Memories ${pageNum}`;
 
-    section.innerHTML = `
-      <div class="page-ornament ornament-tl" aria-hidden="true">${pageNum % 2 ? "✿" : "❀"}</div>
-      <div class="page-ornament ornament-br" aria-hidden="true">${pageNum % 2 ? "❀" : "✿"}</div>
-      <div class="page-body">
-        <div class="page-heading reveal">
-          <p class="eyebrow">OUR LITTLE ALBUM · BAGIAN ${pageNum}</p>
-          <h2>Memories <em>${pageNum}</em></h2>
-          <p>${chunk.subtitle}</p>
+      section.innerHTML = `
+        <div class="page-ornament ornament-tl" aria-hidden="true">${pageNum % 2 ? "✿" : "❀"}</div>
+        <div class="page-ornament ornament-br" aria-hidden="true">${pageNum % 2 ? "❀" : "✿"}</div>
+        <div class="page-body">
+          <div class="page-heading reveal">
+            <p class="eyebrow">OUR LITTLE ALBUM · BAGIAN ${pageNum}</p>
+            <h2>Memories <em>${pageNum}</em></h2>
+            <p>${chunk.subtitle}</p>
+          </div>
+          <div class="memories-gallery reveal"></div>
         </div>
-        <div class="memories-gallery reveal"></div>
-      </div>
-      <div class="page-bottom">
-        <button class="page-button previous" type="button">← Sebelumnya</button>
-        <span class="page-bookmark"><em class="bookmark-name">Memories ${pageNum}</em> · <span class="page-number"></span></span>
-        <button class="page-button next" type="button">Selanjutnya <span>→</span></button>
-      </div>
-    `;
+        <div class="page-bottom">
+          <button class="page-button previous" type="button">← Sebelumnya</button>
+          <span class="page-bookmark"><em class="bookmark-name">Memories ${pageNum}</em> · <span class="page-number"></span></span>
+          <button class="page-button next" type="button">Selanjutnya <span>→</span></button>
+        </div>
+      `;
 
-    const gallery = section.querySelector(".memories-gallery");
-    photos.slice(chunk.start, chunk.start + chunk.count).forEach((photo, localIdx) => {
-      gallery.appendChild(createScrapPhotoCard(photo, chunk.start + localIdx));
+      const gallery = section.querySelector(".memories-gallery");
+      photos.slice(chunk.start, chunk.start + chunk.count).forEach((photo, localIdx) => {
+        gallery.appendChild(createScrapPhotoCard(photo, chunk.start + localIdx));
+      });
+
+      pageContainer.insertBefore(section, momentsPage);
     });
-
-    pageContainer.insertBefore(section, momentsPage);
-  });
+  }
 
   const homeImg = document.querySelector("#page-home .hero-photo img");
   const homeFig = document.querySelector("#page-home .hero-photo");
@@ -297,7 +322,6 @@ document.addEventListener("DOMContentLoaded", () => {
     return sec;
   }
 
-  // --- HAL 10: GARDEN OF WISHES ---
   const gardenQuotes = [
     "1. Semangat terus sayanggg, jangan gampang nyerah yaa.",
     "2. Jangan terlalu dipaksain kalau memang lagi capek, istirahat dulu.",
@@ -320,14 +344,7 @@ document.addEventListener("DOMContentLoaded", () => {
     "19. Aku selalu bangga sama setiap usaha kecil yang dilakuin.",
     "20. Semangat terus yaa, semoga hari-hari ke depannya jauh lebih baik dari hari ini."
   ];
-  const pGarden = makePageShell("page-garden", "Garden of Wishes", "LITTLE GARDEN", "Garden of <em>Wishes</em>", "Sentuh tamannya untuk menumbuhkan bunga & membaca 20 pesan semangat untukmu 🌸");
-  pGarden.querySelector(".extra-stage").innerHTML = `
-    <div class="garden-box" id="garden-box"><div class="garden-ground"></div></div>
-    <div class="garden-message-banner" id="garden-msg-banner">Klik area taman di atas untuk menumbuhkan bunga pertama (0 / 20) ♡</div>
-  `;
-  pageContainer.insertBefore(pGarden, timePage);
 
-  // --- HAL 11: OPEN WHEN... (FIX: BEBAS UNDEFINED) ---
   const openWhenData = [
     {
       label: "Saat Kangen",
@@ -348,37 +365,7 @@ document.addEventListener("DOMContentLoaded", () => {
       body: "HAPPY ANNIVERSARY, DEMPUL!\n\nAnother little chapter of our story! WKWKWK. Thank you for all the laughs, silly moments, random conversations and memories we've made together. We may not always have perfect days, but that's what makes our story special. I hope we get to experience more adventures, make more memories and celebrate many more anniversaries together. Please keep being your silly self, because that's one of the things that makes you special. Here's to more laughter, more love and more us. Love you, Dempul!"
     }
   ];
-  const pOpenWhen = makePageShell("page-open-when", "Open When...", "SPECIAL ENVELOPES", "Open <em>When...</em>", "Pilih salah satu amplop di bawah sesuai keadaanmu saat ini ♡");
-  const owGrid = document.createElement("div");
-  owGrid.className = "envelopes-trio-grid";
-  openWhenData.forEach((item, idx) => {
-    const card = document.createElement("button");
-    card.type = "button";
-    card.className = "mini-env-card";
-    card.dataset.openWhenIdx = String(idx);
 
-    const seal = document.createElement("span");
-    seal.className = "mini-env-seal";
-    seal.textContent = "✉";
-
-    const bodyWrap = document.createElement("div");
-    bodyWrap.className = "mini-env-body";
-    const strong = document.createElement("strong");
-    strong.textContent = item.label || "";
-    const span = document.createElement("span");
-    span.textContent = item.sub || "";
-    bodyWrap.append(strong, span);
-
-    const em = document.createElement("em");
-    em.textContent = "Klik untuk buka ♡";
-
-    card.append(seal, bodyWrap, em);
-    owGrid.appendChild(card);
-  });
-  pOpenWhen.querySelector(".extra-stage").appendChild(owGrid);
-  pageContainer.insertBefore(pOpenWhen, timePage);
-
-  // --- HAL 12: TATA SURYA CINTA (Kue, Kado, Buket, Bunga, Love & Foto Asli Tanpa Crop) ---
   const skyMessages = [
     "1. The Stars Behind Our Little Story",
     "2. A Message Written in the Stars",
@@ -391,6 +378,7 @@ document.addEventListener("DOMContentLoaded", () => {
     "9. Written Between the Stars",
     "10. A Little Piece of My Heart in Every Star"
   ];
+
   const solarPlanets = [
     { type: "icon", icon: "🎂", x: 50, y: 20 },
     { type: "photo", src: "memory-1.webp", x: 35, y: 31 },
@@ -403,82 +391,14 @@ document.addEventListener("DOMContentLoaded", () => {
     { type: "icon", icon: "💖", x: 85, y: 27 },
     { type: "photo", src: "memory-16.jpg", x: 50, y: 85 }
   ];
-  const pSky = makePageShell("page-sky", "Our Little Universe", "SOLAR SYSTEM OF US", "Tata Surya <em>Cinta Kita</em>", "Klik planet kue, kado, buket, bunga, love, dan foto kita untuk ledakan bintang & hati ✨");
-  const skyBox = document.createElement("div");
-  skyBox.className = "solar-sky-card";
-  skyBox.innerHTML = `
-    <div class="solar-orbit" style="width:140px;height:140px;"></div>
-    <div class="solar-orbit" style="width:230px;height:230px;"></div>
-    <div class="solar-orbit" style="width:330px;height:330px;"></div>
-    <div class="solar-orbit" style="width:450px;height:450px;"></div>
-    <div class="solar-sun">EKY<br>♡<br>DEMPUL</div>
-  `;
-  solarPlanets.forEach((planet, i) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "solar-planet";
-    btn.style.left = `${planet.x}%`;
-    btn.style.top = `${planet.y}%`;
-    btn.dataset.starIdx = String(i);
-    if (planet.type === "photo") {
-      const frame = document.createElement("span");
-      frame.className = "planet-photo-badge";
-      const img = document.createElement("img");
-      img.src = planet.src;
-      img.alt = "Planet Kenangan";
-      frame.appendChild(img);
-      btn.appendChild(frame);
-    } else {
-      const badge = document.createElement("span");
-      badge.className = "planet-icon-badge";
-      badge.textContent = planet.icon;
-      btn.appendChild(badge);
-    }
-    skyBox.appendChild(btn);
-  });
-  const skyBanner = document.createElement("div");
-  skyBanner.className = "sky-msg-banner";
-  skyBanner.id = "sky-msg-banner";
-  skyBanner.textContent = "Sentuh planet mana saja di tata surya kecil kita ✨";
-  pSky.querySelector(".extra-stage").append(skyBox, skyBanner);
-  pageContainer.insertBefore(pSky, timePage);
 
-  // --- HAL 13: OUR LITTLE QUIZ ---
   const quizQuestions = [
     "1. Kalau ada 5 apel terus diambil 2, sisa berapa?",
     "2. Kalau ayam berkokok di atas genteng, telurnya jatuh ke mana?",
     "3. Kalau Dempul punya 10 ribu terus dikasih 5 ribu, jadi berapa?",
     "4. Kalau aku tanya, siapa orang paling lucu, paling cantik dan paling menggemaskan?"
   ];
-  const pQuiz = makePageShell("page-quiz", "Our Little Quiz", "MINI TEBAK-TEBAKAN", "Our Little <em>Quiz</em>", "Coba tebak jawaban dari 4 pertanyaan serius ini 😝");
-  pQuiz.querySelector(".extra-stage").innerHTML = `
-    <div class="quiz-card">
-      <small class="eyebrow" id="quiz-progress">PERTANYAAN 1 / 4</small>
-      <h3 class="quiz-q" id="quiz-q">${quizQuestions[0]}</h3>
-      <div class="quiz-answer-box" id="quiz-answer-box" hidden>BUTET DEMPULLL WLEEE!</div>
-      <div class="quiz-controls">
-        <button type="button" class="primary-button" id="quiz-reveal-btn" style="width:auto;">Lihat Jawaban 😝</button>
-        <button type="button" class="small-button" id="quiz-next-btn">Pertanyaan Berikutnya →</button>
-      </div>
-    </div>
-  `;
-  pageContainer.insertBefore(pQuiz, timePage);
 
-  // --- HAL 14: OUR PROMISES ---
-  const pPromise = makePageShell("page-promises", "Our Promises", "MY PROMISE TO NUNUNG", "Our <em>Promises</em>", "Janji kecil yang ingin terus kujaga selama kita berjalan bersama ♡");
-  pPromise.querySelector(".extra-stage").innerHTML = `
-    <div class="promises-card">
-      <p>I promise I won't leave Nunung just because things get difficult, because of disagreements or because we face problems. I'll keep trying to understand, appreciate and protect what we have. I know things won't always be perfect, but I want us to keep learning and growing together.</p>
-      <p>I'll accept your flaws and stay as long as there's honesty, loyalty and trust between us. But remember, I won't walk away unless you break your promises and destroy the trust we've built together. I want us to stay together not just because we love each other, but because we're both willing to protect what we have.</p>
-      <div class="promise-seal-row">
-        <span class="promise-seal-status" id="promise-seal-status">Tekan segel untuk mengunci janji kita ♡</span>
-        <button type="button" class="primary-button" id="promise-seal-btn" style="width:auto;">Segel Janji Kita ♡</button>
-      </div>
-    </div>
-  `;
-  pageContainer.insertBefore(pPromise, timePage);
-
-  // --- HAL 15: REASONS I ADORE YOU ---
   const reasonsItems = [
     "1. Because your smile can make my whole day better.",
     "2. Because your presence makes everything feel a little more beautiful.",
@@ -502,65 +422,7 @@ document.addEventListener("DOMContentLoaded", () => {
     "20. Because you're Nunung, and nobody else could ever be you.",
     "21. masihhhhh banyak lagi capek ngetikk soalny ehehhe"
   ];
-  const pReasons = makePageShell("page-reasons", "Reasons I Adore You", "21 REASONS WHY", "Why I <em>Adore You</em>", "Baca perlahan satu per satu ya ayang ♡");
-  pReasons.querySelector(".extra-stage").innerHTML = `
-    <div class="reasons-notebook">
-      <p class="reasons-intro">“butetttt pakbalki sebenarnya anjyy apa lagi pas plin plankii tpiii itu juga yang buat sayangki sama kita karena...”</p>
-      <div class="reasons-tabs">
-        <button type="button" class="reason-tab is-active" data-rtab="0">Poin 1–7</button>
-        <button type="button" class="reason-tab" data-rtab="1">Poin 8–14</button>
-        <button type="button" class="reason-tab" data-rtab="2">Poin 15–21</button>
-      </div>
-      <ul class="reasons-list" id="reasons-list"></ul>
-    </div>
-  `;
-  pageContainer.insertBefore(pReasons, timePage);
 
-  // --- HAL 16: KELILING DUNIA (PESAWAT TERBANG MEMBAWA FOTO BERDUA) ---
-  const pWorld = makePageShell("page-world", "Keliling Dunia", "OUR DREAM TRIP", "Keliling Dunia <em>Dengan Butet Dempul</em>", "Klik tombol di bawah atau petanya untuk menerbangkan foto kita keliling dunia ✈♡");
-  pWorld.querySelector(".extra-stage").innerHTML = `
-    <div class="world-map-card">
-      <div class="world-map-svg-wrap" id="world-map-wrap">
-        <svg class="world-map-svg" viewBox="0 0 800 360" preserveAspectRatio="xMidYMid meet">
-          <g stroke="rgba(185,154,103,0.45)" stroke-width="1">
-            <line x1="0" y1="90" x2="800" y2="90"/><line x1="0" y1="180" x2="800" y2="180"/><line x1="0" y1="270" x2="800" y2="270"/>
-            <line x1="200" y1="0" x2="200" y2="360"/><line x1="400" y1="0" x2="400" y2="360"/><line x1="600" y1="0" x2="600" y2="360"/>
-          </g>
-          <g fill="#d9be9c" stroke="#9e7f5a" stroke-width="1.5">
-            <path d="M75,65 Q140,45 200,85 Q215,130 165,160 Q115,155 85,120 Z"/>
-            <path d="M175,180 Q225,175 245,235 Q230,305 185,320 Q160,260 175,180 Z"/>
-            <path d="M350,60 Q435,45 480,95 Q440,125 370,115 Z"/>
-            <path d="M365,140 Q450,135 475,215 Q440,290 390,275 Q355,210 365,140 Z"/>
-            <path d="M475,65 Q640,40 715,115 Q685,185 565,180 Q495,145 475,65 Z"/>
-            <path d="M585,205 Q640,210 660,235 Q615,245 585,205 Z"/>
-            <path d="M625,255 Q700,245 715,295 Q665,320 620,295 Z"/>
-          </g>
-          <!-- Kompas Vintage -->
-          <g transform="translate(70,295)" opacity="0.72" stroke="#803b48" fill="none">
-            <circle cx="0" cy="0" r="22" stroke-dasharray="3,3"/>
-            <path d="M0,-26 L4,-4 L26,0 L4,4 L0,26 L-4,4 L-26,0 L-4,-4 Z" fill="rgba(182,110,112,0.28)"/>
-          </g>
-          <!-- Rute & Pin Kota -->
-          <path d="M150,110 Q280,55 415,85 T630,135 T670,265" fill="none" stroke="#803b48" stroke-width="2.2" stroke-dasharray="6,6"/>
-          <circle cx="150" cy="110" r="6" fill="#803b48"/><circle cx="415" cy="85" r="6" fill="#803b48"/>
-          <circle cx="630" cy="135" r="6" fill="#803b48"/><circle cx="670" cy="265" r="6" fill="#803b48"/>
-        </svg>
-        <div class="plane-photo-rig" id="plane-photo-rig">
-          <div class="plane-trailing-polaroid">
-            <img src="memory-1.webp" id="plane-photo-img" alt="Terbang bareng">
-          </div>
-          <span class="plane-flyer">✈️</span>
-        </div>
-      </div>
-      <div class="map-caption-row">
-        <strong id="world-status-text">Keliling Dunia Dengan Butet Dempul ♡</strong>
-        <button type="button" class="primary-button" id="fly-world-btn" style="width:auto;">Terbang ke Daerah Lain ✈♡</button>
-      </div>
-    </div>
-  `;
-  pageContainer.insertBefore(pWorld, timePage);
-
-  // --- HAL 17: 3 SURAT PERTAMA KALI ---
   const firstLettersData = [
     {
       label: "Surat ke-1",
@@ -581,35 +443,7 @@ document.addEventListener("DOMContentLoaded", () => {
       body: "jujur nungg awal awal ndk pedulik dgn hal hal yang mu lakukan pas awal pacaranki tapi dengn berjalannya waktu eeaaakk waktuji ndk relak hal yang kupunya di punya orang lain sayanggg maaff ya klo merepotkank jujur bisa lost fealing untuk itu takutk juga ovtk juga kadang numpuk jdi meledak kek bom nuklir trusss ndk mauk pisah sama kau butettttttttttttttttttttttttttttttttttt pakbal anjr iya iya oke oke fine fine itu yang nu mau pantekk pret ngokkk."
     }
   ];
-  const pFirsts = makePageShell("page-firsts", "3 Surat Pertama Kali", "OUR FIRST CHAPTERS", "3 Surat <em>Pertama Kali</em>", "Buka satu per satu untuk membaca cerita jujur dari Eky ♡");
-  const firstGrid = document.createElement("div");
-  firstGrid.className = "envelopes-trio-grid";
-  firstLettersData.forEach((item, idx) => {
-    const card = document.createElement("button");
-    card.type = "button";
-    card.className = "mini-env-card";
-    card.dataset.firstIdx = String(idx);
 
-    const seal = document.createElement("span");
-    seal.className = "mini-env-seal";
-    seal.textContent = "♡";
-    const bodyWrap = document.createElement("div");
-    bodyWrap.className = "mini-env-body";
-    const strong = document.createElement("strong");
-    strong.textContent = item.label || "";
-    const span = document.createElement("span");
-    span.textContent = item.sub || "";
-    bodyWrap.append(strong, span);
-    const em = document.createElement("em");
-    em.textContent = "Buka surat & kejutan ✿";
-
-    card.append(seal, bodyWrap, em);
-    firstGrid.appendChild(card);
-  });
-  pFirsts.querySelector(".extra-stage").appendChild(firstGrid);
-  pageContainer.insertBefore(pFirsts, timePage);
-
-  // --- HAL 18: 20 SURAT BERLAPIS-LAPIS + PANAH MENUJU HATI + LATAR FOTO ---
   const nestedMessages = [
     "I love uuu sayang",
     "I love uuu so much sayang",
@@ -632,37 +466,229 @@ document.addEventListener("DOMContentLoaded", () => {
     "I love uuu and only wish u happiness",
     "I LOVE UUUUU SAYANGGGG"
   ];
-  const pNested = makePageShell("page-nested", "20 Surat Berlapis", "SURAT RAHASIA 20 LAPIS", "20 Surat <em>Berlapis-Lapis</em>", "Klik amplopnya 20 kali untuk membuka semua pesan cintaku + panah hati 💘");
-  pNested.querySelector(".extra-stage").innerHTML = `
-    <div class="nested-letters-stage">
-      <div class="nested-envelope-box" id="nested-envelope-box" role="button" tabindex="0">
-        <div class="nested-bg-photo-wrap">
-          <img src="memory-1.webp" id="nested-bg-img" alt="Kenangan kita">
-        </div>
-        <div class="nested-bg-soft-layer"></div>
-        <div class="nested-foreground">
-          <span class="nested-layer-badge" id="nested-layer-badge">Lapisan 0 / 20</span>
-          <div class="arrow-heart-track">
-            <span class="shooting-arrow" id="shooting-arrow">➳</span>
-            <span class="target-heart" id="target-heart">♥</span>
-          </div>
-          <p class="nested-msg" id="nested-msg">Klik untuk membuka surat ke-1 ♡</p>
-          <small id="nested-hint" style="color:var(--brown);">Sentuh amplop ini 20x ya sayang ♡</small>
+
+  if (pageContainer && timePage) {
+    // Hal 10
+    const pGarden = makePageShell("page-garden", "Garden of Wishes", "LITTLE GARDEN", "Garden of <em>Wishes</em>", "Sentuh tamannya untuk menumbuhkan bunga & membaca 20 pesan semangat untukmu 🌸");
+    pGarden.querySelector(".extra-stage").innerHTML = `
+      <div class="garden-box" id="garden-box"><div class="garden-ground"></div></div>
+      <div class="garden-message-banner" id="garden-msg-banner">Klik area taman di atas untuk menumbuhkan bunga pertama (0 / 20) ♡</div>
+    `;
+    pageContainer.insertBefore(pGarden, timePage);
+
+    // Hal 11
+    const pOpenWhen = makePageShell("page-open-when", "Open When...", "SPECIAL ENVELOPES", "Open <em>When...</em>", "Pilih salah satu amplop di bawah sesuai keadaanmu saat ini ♡");
+    const owGrid = document.createElement("div");
+    owGrid.className = "envelopes-trio-grid";
+    openWhenData.forEach((item, idx) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "mini-env-card";
+      card.dataset.openWhenIdx = String(idx);
+      const seal = document.createElement("span");
+      seal.className = "mini-env-seal";
+      seal.textContent = "✉";
+      const bodyWrap = document.createElement("div");
+      bodyWrap.className = "mini-env-body";
+      const strong = document.createElement("strong");
+      strong.textContent = item.label || "";
+      const span = document.createElement("span");
+      span.textContent = item.sub || "";
+      bodyWrap.append(strong, span);
+      const em = document.createElement("em");
+      em.textContent = "Klik untuk buka ♡";
+      card.append(seal, bodyWrap, em);
+      owGrid.appendChild(card);
+    });
+    pOpenWhen.querySelector(".extra-stage").appendChild(owGrid);
+    pageContainer.insertBefore(pOpenWhen, timePage);
+
+    // Hal 12: Tata Surya Cinta
+    const pSky = makePageShell("page-sky", "Our Little Universe", "SOLAR SYSTEM OF US", "Tata Surya <em>Cinta Kita</em>", "Klik planet kue, kado, buket, bunga, love, dan foto kita untuk ledakan bintang & hati ✨");
+    const skyBox = document.createElement("div");
+    skyBox.className = "solar-sky-card";
+    skyBox.innerHTML = `
+      <div class="solar-orbit" style="width:140px;height:140px;"></div>
+      <div class="solar-orbit" style="width:230px;height:230px;"></div>
+      <div class="solar-orbit" style="width:330px;height:330px;"></div>
+      <div class="solar-orbit" style="width:450px;height:450px;"></div>
+      <div class="solar-sun">EKY<br>♡<br>DEMPUL</div>
+    `;
+    solarPlanets.forEach((planet, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "solar-planet";
+      btn.style.left = `${planet.x}%`;
+      btn.style.top = `${planet.y}%`;
+      btn.dataset.starIdx = String(i);
+      if (planet.type === "photo") {
+        const frame = document.createElement("span");
+        frame.className = "planet-photo-badge";
+        const img = document.createElement("img");
+        img.src = planet.src;
+        img.alt = "Planet Kenangan";
+        frame.appendChild(img);
+        btn.appendChild(frame);
+      } else {
+        const badge = document.createElement("span");
+        badge.className = "planet-icon-badge";
+        badge.textContent = planet.icon;
+        btn.appendChild(badge);
+      }
+      skyBox.appendChild(btn);
+    });
+    const skyBanner = document.createElement("div");
+    skyBanner.className = "sky-msg-banner";
+    skyBanner.id = "sky-msg-banner";
+    skyBanner.textContent = "Sentuh planet mana saja di tata surya kecil kita ✨";
+    pSky.querySelector(".extra-stage").append(skyBox, skyBanner);
+    pageContainer.insertBefore(pSky, timePage);
+
+    // Hal 13: Quiz
+    const pQuiz = makePageShell("page-quiz", "Our Little Quiz", "MINI TEBAK-TEBAKAN", "Our Little <em>Quiz</em>", "Coba tebak jawaban dari 4 pertanyaan serius ini 😝");
+    pQuiz.querySelector(".extra-stage").innerHTML = `
+      <div class="quiz-card">
+        <small class="eyebrow" id="quiz-progress">PERTANYAAN 1 / 4</small>
+        <h3 class="quiz-q" id="quiz-q">${quizQuestions[0]}</h3>
+        <div class="quiz-answer-box" id="quiz-answer-box" hidden>BUTET DEMPULLL WLEEE!</div>
+        <div class="quiz-controls">
+          <button type="button" class="primary-button" id="quiz-reveal-btn" style="width:auto;">Lihat Jawaban 😝</button>
+          <button type="button" class="small-button" id="quiz-next-btn">Pertanyaan Berikutnya →</button>
         </div>
       </div>
-      <button type="button" class="small-button" id="nested-reset-btn" hidden>↺ Ulang dari Klik ke-1</button>
-    </div>
-  `;
-  pageContainer.insertBefore(pNested, timePage);
+    `;
+    pageContainer.insertBefore(pQuiz, timePage);
+
+    // Hal 14: Promises
+    const pPromise = makePageShell("page-promises", "Our Promises", "MY PROMISE TO NUNUNG", "Our <em>Promises</em>", "Janji kecil yang ingin terus kujaga selama kita berjalan bersama ♡");
+    pPromise.querySelector(".extra-stage").innerHTML = `
+      <div class="promises-card">
+        <p>I promise I won't leave Nunung just because things get difficult, because of disagreements or because we face problems. I'll keep trying to understand, appreciate and protect what we have. I know things won't always be perfect, but I want us to keep learning and growing together.</p>
+        <p>I'll accept your flaws and stay as long as there's honesty, loyalty and trust between us. But remember, I won't walk away unless you break your promises and destroy the trust we've built together. I want us to stay together not just because we love each other, but because we're both willing to protect what we have.</p>
+        <div class="promise-seal-row">
+          <span class="promise-seal-status" id="promise-seal-status">Tekan segel untuk mengunci janji kita ♡</span>
+          <button type="button" class="primary-button" id="promise-seal-btn" style="width:auto;">Segel Janji Kita ♡</button>
+        </div>
+      </div>
+    `;
+    pageContainer.insertBefore(pPromise, timePage);
+
+    // Hal 15: Reasons
+    const pReasons = makePageShell("page-reasons", "Reasons I Adore You", "21 REASONS WHY", "Why I <em>Adore You</em>", "Baca perlahan satu per satu ya ayang ♡");
+    pReasons.querySelector(".extra-stage").innerHTML = `
+      <div class="reasons-notebook">
+        <p class="reasons-intro">“butetttt pakbalki sebenarnya anjyy apa lagi pas plin plankii tpiii itu juga yang buat sayangki sama kita karena...”</p>
+        <div class="reasons-tabs">
+          <button type="button" class="reason-tab is-active" data-rtab="0">Poin 1–7</button>
+          <button type="button" class="reason-tab" data-rtab="1">Poin 8–14</button>
+          <button type="button" class="reason-tab" data-rtab="2">Poin 15–21</button>
+        </div>
+        <ul class="reasons-list" id="reasons-list"></ul>
+      </div>
+    `;
+    pageContainer.insertBefore(pReasons, timePage);
+
+    // Hal 16: Keliling Dunia
+    const pWorld = makePageShell("page-world", "Keliling Dunia", "OUR DREAM TRIP", "Keliling Dunia <em>Dengan Butet Dempul</em>", "Klik tombol di bawah atau petanya untuk menerbangkan foto kita keliling dunia ✈♡");
+    pWorld.querySelector(".extra-stage").innerHTML = `
+      <div class="world-map-card">
+        <div class="world-map-svg-wrap" id="world-map-wrap">
+          <svg class="world-map-svg" viewBox="0 0 800 360" preserveAspectRatio="xMidYMid meet">
+            <g stroke="rgba(185,154,103,0.45)" stroke-width="1">
+              <line x1="0" y1="90" x2="800" y2="90"/><line x1="0" y1="180" x2="800" y2="180"/><line x1="0" y1="270" x2="800" y2="270"/>
+              <line x1="200" y1="0" x2="200" y2="360"/><line x1="400" y1="0" x2="400" y2="360"/><line x1="600" y1="0" x2="600" y2="360"/>
+            </g>
+            <g fill="#d9be9c" stroke="#9e7f5a" stroke-width="1.5">
+              <path d="M75,65 Q140,45 200,85 Q215,130 165,160 Q115,155 85,120 Z"/>
+              <path d="M175,180 Q225,175 245,235 Q230,305 185,320 Q160,260 175,180 Z"/>
+              <path d="M350,60 Q435,45 480,95 Q440,125 370,115 Z"/>
+              <path d="M365,140 Q450,135 475,215 Q440,290 390,275 Q355,210 365,140 Z"/>
+              <path d="M475,65 Q640,40 715,115 Q685,185 565,180 Q495,145 475,65 Z"/>
+              <path d="M585,205 Q640,210 660,235 Q615,245 585,205 Z"/>
+              <path d="M625,255 Q700,245 715,295 Q665,320 620,295 Z"/>
+            </g>
+            <g transform="translate(70,295)" opacity="0.72" stroke="#803b48" fill="none">
+              <circle cx="0" cy="0" r="22" stroke-dasharray="3,3"/>
+              <path d="M0,-26 L4,-4 L26,0 L4,4 L0,26 L-4,4 L-26,0 L-4,-4 Z" fill="rgba(182,110,112,0.28)"/>
+            </g>
+            <path d="M150,110 Q280,55 415,85 T630,135 T670,265" fill="none" stroke="#803b48" stroke-width="2.2" stroke-dasharray="6,6"/>
+            <circle cx="150" cy="110" r="6" fill="#803b48"/><circle cx="415" cy="85" r="6" fill="#803b48"/>
+            <circle cx="630" cy="135" r="6" fill="#803b48"/><circle cx="670" cy="265" r="6" fill="#803b48"/>
+          </svg>
+          <div class="plane-photo-rig" id="plane-photo-rig">
+            <div class="plane-trailing-polaroid">
+              <img src="memory-1.webp" id="plane-photo-img" alt="Terbang bareng">
+            </div>
+            <span class="plane-flyer">✈️</span>
+          </div>
+        </div>
+        <div class="map-caption-row">
+          <strong id="world-status-text">Keliling Dunia Dengan Butet Dempul ♡</strong>
+          <button type="button" class="primary-button" id="fly-world-btn" style="width:auto;">Terbang ke Daerah Lain ✈♡</button>
+        </div>
+      </div>
+    `;
+    pageContainer.insertBefore(pWorld, timePage);
+
+    // Hal 17: 3 Surat Pertama Kali
+    const pFirsts = makePageShell("page-firsts", "3 Surat Pertama Kali", "OUR FIRST CHAPTERS", "3 Surat <em>Pertama Kali</em>", "Buka satu per satu untuk membaca cerita jujur dari Eky ♡");
+    const firstGrid = document.createElement("div");
+    firstGrid.className = "envelopes-trio-grid";
+    firstLettersData.forEach((item, idx) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "mini-env-card";
+      card.dataset.firstIdx = String(idx);
+      const seal = document.createElement("span");
+      seal.className = "mini-env-seal";
+      seal.textContent = "♡";
+      const bodyWrap = document.createElement("div");
+      bodyWrap.className = "mini-env-body";
+      const strong = document.createElement("strong");
+      strong.textContent = item.label || "";
+      const span = document.createElement("span");
+      span.textContent = item.sub || "";
+      bodyWrap.append(strong, span);
+      const em = document.createElement("em");
+      em.textContent = "Buka surat & kejutan ✿";
+      card.append(seal, bodyWrap, em);
+      firstGrid.appendChild(card);
+    });
+    pFirsts.querySelector(".extra-stage").appendChild(firstGrid);
+    pageContainer.insertBefore(pFirsts, timePage);
+
+    // Hal 18: 20 Surat Berlapis-lapis
+    const pNested = makePageShell("page-nested", "20 Surat Berlapis", "SURAT RAHASIA 20 LAPIS", "20 Surat <em>Berlapis-Lapis</em>", "Klik amplopnya 20 kali untuk membuka semua pesan cintaku + panah hati 💘");
+    pNested.querySelector(".extra-stage").innerHTML = `
+      <div class="nested-letters-stage">
+        <div class="nested-envelope-box" id="nested-envelope-box" role="button" tabindex="0">
+          <div class="nested-bg-photo-wrap">
+            <img src="memory-1.webp" id="nested-bg-img" alt="Kenangan kita">
+          </div>
+          <div class="nested-bg-soft-layer"></div>
+          <div class="nested-foreground">
+            <span class="nested-layer-badge" id="nested-layer-badge">Lapisan 0 / 20</span>
+            <div class="arrow-heart-track">
+              <span class="shooting-arrow" id="shooting-arrow">➳</span>
+              <span class="target-heart" id="target-heart">♥</span>
+            </div>
+            <p class="nested-msg" id="nested-msg">Klik untuk membuka surat ke-1 ♡</p>
+            <small id="nested-hint" style="color:var(--brown);">Sentuh amplop ini 20x ya sayang ♡</small>
+          </div>
+        </div>
+        <button type="button" class="small-button" id="nested-reset-btn" hidden>↺ Ulang dari Klik ke-1</button>
+      </div>
+    `;
+    pageContainer.insertBefore(pNested, timePage);
+  }
 
   /* =========================================================
      5. LOGIKA INTERAKSI HALAMAN TAMBAHAN (HAL 10–18)
   ========================================================= */
-  // Hal 10: Garden
   let gardenIdx = 0;
   const gardenBox = document.getElementById("garden-box");
   const gardenMsgBanner = document.getElementById("garden-msg-banner");
-  if (gardenBox) {
+  if (gardenBox && gardenMsgBanner) {
     gardenBox.addEventListener("click", (e) => {
       const rect = gardenBox.getBoundingClientRect();
       const x = Math.min(Math.max(((e.clientX - rect.left) / rect.width) * 100, 8), 92);
@@ -695,7 +721,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Hal 12: Tata Surya Cinta
   const skyBannerEl = document.getElementById("sky-msg-banner");
   document.querySelectorAll(".solar-planet").forEach((planet) => {
     planet.addEventListener("click", (e) => {
@@ -706,14 +731,13 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Hal 13: Quiz
   let quizIdx = 0;
   const quizProg = document.getElementById("quiz-progress");
   const quizQ = document.getElementById("quiz-q");
   const quizAns = document.getElementById("quiz-answer-box");
   const quizRevBtn = document.getElementById("quiz-reveal-btn");
   const quizNextBtn = document.getElementById("quiz-next-btn");
-  if (quizRevBtn && quizNextBtn) {
+  if (quizRevBtn && quizNextBtn && quizProg && quizQ && quizAns) {
     quizRevBtn.addEventListener("click", (e) => {
       quizAns.hidden = false;
       spawnFlyingParticles(e.clientX, e.clientY, "loveBurst", 30);
@@ -726,10 +750,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Hal 14: Promises Seal
   const sealBtn = document.getElementById("promise-seal-btn");
   const sealStatus = document.getElementById("promise-seal-status");
-  if (sealBtn) {
+  if (sealBtn && sealStatus) {
     sealBtn.addEventListener("click", (e) => {
       sealStatus.textContent = "✓ Janji sudah disegel resmi dengan cinta ♡";
       sealBtn.textContent = "Tersegel ♡";
@@ -738,7 +761,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Hal 15: Reasons Tabs
   const reasonsListEl = document.getElementById("reasons-list");
   function renderReasonsTab(tabIdx) {
     if (!reasonsListEl) return;
@@ -759,7 +781,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Hal 16: Keliling Dunia — Foto Kita Terbang Naik Pesawat
   const flyWorldBtn = document.getElementById("fly-world-btn");
   const planeRig = document.getElementById("plane-photo-rig");
   const planePhotoImg = document.getElementById("plane-photo-img");
@@ -779,7 +800,7 @@ document.addEventListener("DOMContentLoaded", () => {
       planeRig.style.left = s.left;
       planeRig.style.top = s.top;
       if (planePhotoImg) planePhotoImg.src = s.photo;
-      worldStatus.textContent = s.label;
+      if (worldStatus) worldStatus.textContent = s.label;
       stopIdx += 1;
       spawnFlyingParticles(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, "loveBurst", 28);
     };
@@ -787,7 +808,6 @@ document.addEventListener("DOMContentLoaded", () => {
     worldWrap.addEventListener("click", triggerFly);
   }
 
-  // Hal 18: 20 Surat Berlapis + Latar Foto + Panah Menuju Hati
   const nestedBox = document.getElementById("nested-envelope-box");
   const nestedBadge = document.getElementById("nested-layer-badge");
   const nestedMsg = document.getElementById("nested-msg");
@@ -798,31 +818,24 @@ document.addEventListener("DOMContentLoaded", () => {
   const targetHeart = document.getElementById("target-heart");
 
   let nestedClickCount = 0;
-  if (nestedBox) {
+  if (nestedBox && nestedBadge && nestedMsg && nestedHint && nestedResetBtn) {
     const advanceNested = (e) => {
       if (nestedClickCount >= nestedMessages.length) return;
-
       const msg = nestedMessages[nestedClickCount];
       nestedClickCount += 1;
-
       nestedBadge.textContent = `Lapisan ${nestedClickCount} / 20`;
       nestedMsg.textContent = `“${msg}”`;
 
-      // Ganti foto latar belakang tanpa crop di setiap klik
       if (nestedBgImg) {
-        const bgPhoto = photos[(nestedClickCount - 1) % photos.length];
-        nestedBgImg.src = bgPhoto.src;
+        nestedBgImg.src = photos[(nestedClickCount - 1) % photos.length].src;
       }
 
-      // Animasi panah melesat menuju hati
       if (shootingArrow && targetHeart) {
         shootingArrow.classList.remove("is-flying");
         targetHeart.classList.remove("is-hit");
         void shootingArrow.offsetWidth;
         shootingArrow.classList.add("is-flying");
-        setTimeout(() => {
-          targetHeart.classList.add("is-hit");
-        }, 480);
+        setTimeout(() => targetHeart.classList.add("is-hit"), 480);
       }
 
       spawnFlyingParticles(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, "loveBurst", 24);
@@ -897,6 +910,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function spawn3DFlowersAroundPhoto() {
+    if (!backFlowersLayer || !frontFlowersLayer) return;
     backFlowersLayer.innerHTML = "";
     frontFlowersLayer.innerHTML = "";
 
@@ -941,7 +955,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function open3DPhoto(sourceFigure) {
-    if (isPhotoAnimating) return;
+    if (isPhotoAnimating || !stage3D || !cardSlot3D) return;
     isPhotoAnimating = true;
 
     const sourceImg = sourceFigure.querySelector("img");
@@ -985,7 +999,7 @@ document.addEventListener("DOMContentLoaded", () => {
     cardSlot3D.innerHTML = "";
     cardSlot3D.appendChild(flipWrap);
 
-    photoFlipBtn.textContent = "✎ Balik lihat catatan";
+    if (photoFlipBtn) photoFlipBtn.textContent = "✎ Balik lihat catatan";
     sourceFigure.style.visibility = "hidden";
     stage3D.hidden = false;
 
@@ -1021,8 +1035,8 @@ document.addEventListener("DOMContentLoaded", () => {
       retAnim.onfinish = () => {
         sourceFigure.style.visibility = "";
         cardSlot3D.innerHTML = "";
-        backFlowersLayer.innerHTML = "";
-        frontFlowersLayer.innerHTML = "";
+        if (backFlowersLayer) backFlowersLayer.innerHTML = "";
+        if (frontFlowersLayer) frontFlowersLayer.innerHTML = "";
         stage3D.hidden = true;
         isPhotoAnimating = false;
         current3DCloseFn = null;
@@ -1034,14 +1048,14 @@ document.addEventListener("DOMContentLoaded", () => {
       e.stopPropagation();
       clearTimeout(active3DTimeout);
       const flipped = flipWrap.classList.toggle("is-flipped");
-      photoFlipBtn.textContent = flipped ? "↺ Lihat foto depan" : "✎ Balik lihat catatan";
+      if (photoFlipBtn) photoFlipBtn.textContent = flipped ? "↺ Lihat foto depan" : "✎ Balik lihat catatan";
     };
 
-    photoFlipBtn.onclick = toggleFlip;
+    if (photoFlipBtn) photoFlipBtn.onclick = toggleFlip;
     clone.onclick = toggleFlip;
     backNote.onclick = toggleFlip;
-    photoCloseBtn.onclick = (e) => { e.stopPropagation(); closeFn(); };
-    backdrop3D.onclick = closeFn;
+    if (photoCloseBtn) photoCloseBtn.onclick = (e) => { e.stopPropagation(); closeFn(); };
+    if (backdrop3D) backdrop3D.onclick = closeFn;
 
     active3DTimeout = setTimeout(() => { if (current3DCloseFn) current3DCloseFn(); }, 3200);
   }
@@ -1057,7 +1071,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const touchFlowerLayer = document.getElementById("touch-flower-layer");
 
   function spawnFlyingParticles(x, y, mode = "flowers", amount = 14) {
-    if (!touchFlowerLayer || site.classList.contains("site-hidden")) return;
+    if (!touchFlowerLayer || !site || site.classList.contains("site-hidden")) return;
 
     const flowerPool = ["✿", "❀", "🌸", "🌺", "✧"];
     const loveExplosionPool = ["🌸", "🌺", "✿", "❀", "💘", "💘", "♡", "♥", "❤", "💖", "💘"];
@@ -1105,7 +1119,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   document.addEventListener("pointerdown", (e) => {
-    if (!site.classList.contains("site-hidden")) {
+    if (site && !site.classList.contains("site-hidden")) {
       spawnFlyingParticles(e.clientX, e.clientY, "flowers", 12);
     }
   });
@@ -1114,9 +1128,10 @@ document.addEventListener("DOMContentLoaded", () => {
      8. TRANSISI PERPINDAHAN HALAMAN: RIBUAN BUNGA (CANVAS 60FPS)
   ========================================================= */
   const transitionCanvas = document.getElementById("flower-transition-canvas");
-  const ctx = transitionCanvas.getContext("2d");
+  const ctx = transitionCanvas ? transitionCanvas.getContext("2d") : null;
 
   function resizeTransitionCanvas() {
+    if (!transitionCanvas || !ctx) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     transitionCanvas.width = window.innerWidth * dpr;
     transitionCanvas.height = window.innerHeight * dpr;
@@ -1126,6 +1141,7 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("resize", resizeTransitionCanvas);
 
   function drawPaintedFlower(x, y, size, rotation, alpha, palette) {
+    if (!ctx) return;
     ctx.save();
     ctx.globalAlpha = alpha;
     ctx.translate(x, y);
@@ -1147,6 +1163,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function runFlowerPageTransition(onMidpoint, onComplete) {
+    if (!ctx) { onMidpoint(); onComplete(); return; }
     const w = window.innerWidth;
     const h = window.innerHeight;
     const total = w < 650 ? 195 : 290;
@@ -1240,10 +1257,18 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalBackdrop = document.getElementById("modal-backdrop");
   const modalCloseX = document.getElementById("modal-close-x");
 
-  function openModal(htmlContent) { modalBody.innerHTML = htmlContent; modal.hidden = false; }
-  function closeModal() { modal.hidden = true; modalBody.innerHTML = ""; }
-  modalBackdrop.addEventListener("click", closeModal);
-  modalCloseX.addEventListener("click", closeModal);
+  function openModal(htmlContent) {
+    if (!modal || !modalBody) return;
+    modalBody.innerHTML = htmlContent;
+    modal.hidden = false;
+  }
+  function closeModal() {
+    if (!modal || !modalBody) return;
+    modal.hidden = true;
+    modalBody.innerHTML = "";
+  }
+  if (modalBackdrop) modalBackdrop.addEventListener("click", closeModal);
+  if (modalCloseX) modalCloseX.addEventListener("click", closeModal);
 
   const jarBtn = document.getElementById("jar-btn");
   const jarDisplay = document.getElementById("jar-note-display");
@@ -1297,7 +1322,8 @@ document.addEventListener("DOMContentLoaded", () => {
         <h3 class="modal-title">${item.title}</h3>
         <div class="modal-letter-scroll" id="ow-letter-scroll"></div>
       `);
-      document.getElementById("ow-letter-scroll").textContent = item.body;
+      const el = document.getElementById("ow-letter-scroll");
+      if (el) el.textContent = item.body;
       spawnFlyingParticles(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, "loveBurst", 36);
     });
   });
@@ -1311,7 +1337,8 @@ document.addEventListener("DOMContentLoaded", () => {
         <h3 class="modal-title">${item.title}</h3>
         <div class="modal-letter-scroll" id="first-letter-scroll"></div>
       `);
-      document.getElementById("first-letter-scroll").textContent = item.body;
+      const el = document.getElementById("first-letter-scroll");
+      if (el) el.textContent = item.body;
       runFlowerPageTransition(() => {}, () => {});
       spawnFlyingParticles(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, "loveBurst", 42);
     });
@@ -1379,8 +1406,8 @@ document.addEventListener("DOMContentLoaded", () => {
           wishStatus.textContent = "Apinya menyala lagi! Make another wish ♡";
         }
       };
-      blowBtn.addEventListener("click", toggleFlame);
-      cakeSvgEl.addEventListener("click", toggleFlame);
+      if (blowBtn) blowBtn.addEventListener("click", toggleFlame);
+      if (cakeSvgEl) cakeSvgEl.addEventListener("click", toggleFlame);
     });
   }
 
@@ -1446,6 +1473,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const closeLetterBtn = document.getElementById("letter-close-btn");
 
   function setLetterSheet(sheetNumber) {
+    if (!sheet1 || !sheet2 || !prevSheetBtn || !nextSheetBtn || !sheetIndicator) return;
     const isFirst = sheetNumber === 1;
     sheet1.hidden = !isFirst;
     sheet2.hidden = isFirst;
@@ -1455,30 +1483,33 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function openLetter() {
+    if (!envelope) return;
     envelope.classList.add("opened");
     setTimeout(() => {
-      envelopeWrapper.hidden = true;
-      letterHeaderCompact.hidden = true;
-      letterContent.hidden = false;
+      if (envelopeWrapper) envelopeWrapper.hidden = true;
+      if (letterHeaderCompact) letterHeaderCompact.hidden = true;
+      if (letterContent) letterContent.hidden = false;
       setLetterSheet(1);
     }, 520);
   }
 
   function closeLetter() {
-    letterContent.hidden = true;
-    envelopeWrapper.hidden = false;
-    letterHeaderCompact.hidden = false;
-    envelope.classList.remove("opened");
+    if (letterContent) letterContent.hidden = true;
+    if (envelopeWrapper) envelopeWrapper.hidden = false;
+    if (letterHeaderCompact) letterHeaderCompact.hidden = false;
+    if (envelope) envelope.classList.remove("opened");
   }
 
-  envelopeButton.addEventListener("click", openLetter);
-  envelope.addEventListener("click", openLetter);
-  envelope.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLetter(); }
-  });
-  prevSheetBtn.addEventListener("click", () => setLetterSheet(1));
-  nextSheetBtn.addEventListener("click", () => setLetterSheet(2));
-  closeLetterBtn.addEventListener("click", closeLetter);
+  if (envelopeButton) envelopeButton.addEventListener("click", openLetter);
+  if (envelope) {
+    envelope.addEventListener("click", openLetter);
+    envelope.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLetter(); }
+    });
+  }
+  if (prevSheetBtn) prevSheetBtn.addEventListener("click", () => setLetterSheet(1));
+  if (nextSheetBtn) nextSheetBtn.addEventListener("click", () => setLetterSheet(2));
+  if (closeLetterBtn) closeLetterBtn.addEventListener("click", closeLetter);
 
   /* =========================================================
      12. PEMUTAR MUSIK + CANDLELIGHT MODE + LIRIK
@@ -1509,7 +1540,7 @@ document.addEventListener("DOMContentLoaded", () => {
   ];
   let lyricIdx = 0;
   setInterval(() => {
-    if (!audio.paused && lyricRotator) {
+    if (audio && !audio.paused && lyricRotator) {
       lyricIdx = (lyricIdx + 1) % lyricsList.length;
       lyricRotator.textContent = lyricsList[lyricIdx];
     }
@@ -1523,14 +1554,16 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function updateMusicUI() {
+    if (!audio) return;
     const isPlaying = !audio.paused;
     const icon = isPlaying ? "Ⅱ" : "▶";
-    globalPlay.textContent = icon;
-    audioPlay.textContent = icon;
+    if (globalPlay) globalPlay.textContent = icon;
+    if (audioPlay) audioPlay.textContent = icon;
     if (songArtCard) songArtCard.classList.toggle("is-playing", isPlaying);
   }
 
   async function toggleMusic() {
+    if (!audio) return;
     if (audio.paused) {
       try { await audio.play(); } catch (err) { console.warn("Audio belum bisa diputar:", err); }
     } else {
@@ -1540,33 +1573,35 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function seekAudio(event, barElement) {
-    if (!audio.duration) return;
+    if (!audio || !audio.duration || !barElement) return;
     const rect = barElement.getBoundingClientRect();
     const ratio = Math.min(Math.max((event.clientX - rect.left) / rect.width, 0), 1);
     audio.currentTime = ratio * audio.duration;
   }
 
-  globalPlay.addEventListener("click", toggleMusic);
-  audioPlay.addEventListener("click", toggleMusic);
-  globalSeek.addEventListener("click", (e) => seekAudio(e, globalSeek));
-  audioSeek.addEventListener("click", (e) => seekAudio(e, audioSeek));
+  if (globalPlay) globalPlay.addEventListener("click", toggleMusic);
+  if (audioPlay) audioPlay.addEventListener("click", toggleMusic);
+  if (globalSeek) globalSeek.addEventListener("click", (e) => seekAudio(e, globalSeek));
+  if (audioSeek) audioSeek.addEventListener("click", (e) => seekAudio(e, audioSeek));
 
-  audio.addEventListener("play", updateMusicUI);
-  audio.addEventListener("pause", updateMusicUI);
-  audio.addEventListener("loadedmetadata", () => {
-    const dur = formatTime(audio.duration);
-    durationEl.textContent = dur;
-    audioDurationEl.textContent = dur;
-  });
+  if (audio) {
+    audio.addEventListener("play", updateMusicUI);
+    audio.addEventListener("pause", updateMusicUI);
+    audio.addEventListener("loadedmetadata", () => {
+      const dur = formatTime(audio.duration);
+      if (durationEl) durationEl.textContent = dur;
+      if (audioDurationEl) audioDurationEl.textContent = dur;
+    });
 
-  audio.addEventListener("timeupdate", () => {
-    const pct = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
-    globalProgress.style.width = `${pct}%`;
-    audioProgress.style.width = `${pct}%`;
-    const cur = formatTime(audio.currentTime);
-    currentTimeEl.textContent = cur;
-    audioCurrentEl.textContent = cur;
-  });
+    audio.addEventListener("timeupdate", () => {
+      const pct = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
+      if (globalProgress) globalProgress.style.width = `${pct}%`;
+      if (audioProgress) audioProgress.style.width = `${pct}%`;
+      const cur = formatTime(audio.currentTime);
+      if (currentTimeEl) currentTimeEl.textContent = cur;
+      if (audioCurrentEl) audioCurrentEl.textContent = cur;
+    });
+  }
 
   /* =========================================================
      13. OUR TIME — HITUNG TANGGAL SPESIAL
@@ -1577,6 +1612,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const annivCountdownEl = document.getElementById("anniv-countdown");
 
   function updateOurTime() {
+    if (!bdayAgeEl || !bdayCountdownEl || !annivElapsedEl || !annivCountdownEl) return;
     const now = new Date();
     const birthDate = new Date(2006, 8, 17, 0, 0, 0);
     let years = now.getFullYear() - birthDate.getFullYear();
@@ -1639,6 +1675,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function createFloatingHeart() {
     const container = document.getElementById("floating-hearts");
+    if (!container) return;
     const heart = document.createElement("span");
     heart.className = "heart-float";
     heart.textContent = ["♡", "♥", "✿", "✧"][Math.floor(Math.random() * 4)];
@@ -1652,6 +1689,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function createPetal() {
     const container = document.getElementById("petal-layer");
+    if (!container) return;
     const petal = document.createElement("span");
     petal.className = "petal";
     petal.textContent = ["✿", "❀", "✧"][Math.floor(Math.random() * 3)];
