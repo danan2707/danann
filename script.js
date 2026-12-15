@@ -1,62 +1,141 @@
 document.addEventListener("DOMContentLoaded", () => {
   /* =========================================================
-     1. PASSWORD GATE
+     1. PASSWORD GATE + INTIP SANDI + PETUNJUK BERTAHAP
   ========================================================= */
   const gate = document.getElementById("gate");
+  const gateCard = document.getElementById("gate-card");
+  const gateWaxSeal = document.getElementById("gate-wax-seal");
   const site = document.getElementById("site");
   const passwordForm = document.getElementById("password-form");
   const passwordInput = document.getElementById("password-input");
   const passwordError = document.getElementById("password-error");
+  const toggleEyeBtn = document.getElementById("toggle-eye-btn");
+  const shutterFlash = document.getElementById("shutter-flash");
+
+  let wrongAttempts = 0;
+
+  toggleEyeBtn.addEventListener("click", () => {
+    const isHidden = passwordInput.type === "password";
+    passwordInput.type = isHidden ? "text" : "password";
+    toggleEyeBtn.style.opacity = isHidden ? "1" : "0.7";
+  });
 
   passwordForm.addEventListener("submit", (event) => {
     event.preventDefault();
     if (passwordInput.value.trim() === "112826") {
-      gate.classList.add("gate-exit");
+      passwordError.textContent = "";
+      gateWaxSeal.classList.add("cracked");
+      gateCard.classList.add("unlocking");
+
       setTimeout(() => {
-        gate.style.display = "none";
+        gate.classList.add("gate-exit");
         site.classList.remove("site-hidden");
+        if (shutterFlash) shutterFlash.classList.add("fire");
+
+        // Efek cetak foto polaroid pada halaman Home
+        const heroPolaroid = document.querySelector(".developing-photo");
+        if (heroPolaroid) {
+          heroPolaroid.classList.add("is-developing");
+          setTimeout(() => heroPolaroid.classList.remove("is-developing"), 180);
+        }
+
+        // Sapuan bunga pertama menyambut masuk ke Home
+        runFlowerPageTransition(() => {}, () => {});
         startWebsiteEffects();
-      }, 480);
+
+        setTimeout(() => {
+          gate.style.display = "none";
+        }, 550);
+      }, 360);
     } else {
-      passwordError.textContent = "Hmm, coba ingat-ingat lagi tanggal spesial kita ya ♡";
+      wrongAttempts += 1;
+      if (wrongAttempts === 1) {
+        passwordError.textContent = "Hmm masih salah nih, coba ingat tanggal spesial di bulan November ♡";
+      } else if (wrongAttempts === 2) {
+        passwordError.textContent = "Petunjuk: 6 angka format Bulan-Tanggal-Tahun (BBTTYY) hari jadian kita ♡";
+      } else {
+        passwordError.textContent = "Sedikit lagi! Tanggal 28 November 2026 dalam 6 digit angka ya ayang ♡";
+      }
       passwordInput.value = "";
       passwordInput.focus();
     }
   });
 
   /* =========================================================
-     2. DAFTAR 26 FOTO ASLI SESUAI URUTAN
+     2. DAFTAR 26 FOTO ASLI SESUAI URUTAN + CATATAN DI BALIK FOTO
   ========================================================= */
   const photos = [
-    { src: "memory-1.webp", caption: "golden hour ♡" },
-    { src: "memory-2.webp", caption: "little adventure" },
-    { src: "memory-3.webp", caption: "one lovely day" },
-    { src: "memory-4.webp", caption: "sweet memories" },
-    { src: "memory-5.webp", caption: "tiny moments" },
-    { src: "memory-6.webp", caption: "always a favorite" },
-    { src: "memory-7.jpg", caption: "a day to remember" },
-    { src: "memory-8.jpg", caption: "little happiness" },
-    { src: "memory-9.jpg", caption: "my favorite view" },
-    { src: "memory-10.jpg", caption: "one more memory" },
-    { src: "memory-11.jpg", caption: "just us" },
-    { src: "memory-12.jpg", caption: "beautiful day" },
-    { src: "memory-13.jpg", caption: "a lovely moment" },
-    { src: "memory-14.jpg", caption: "precious memories" },
-    { src: "memory-15.jpg", caption: "you and me" },
-    { src: "memory-16.jpg", caption: "happiness looks like this" },
-    { src: "memory-17.jpg", caption: "little story" },
-    { src: "memory-18.jpg", caption: "another favorite" },
-    { src: "memory-19.jpg", caption: "the little things" },
-    { src: "memory-20.jpg", caption: "a sweet memory" },
-    { src: "memory-21.jpg", caption: "moments like these" },
-    { src: "memory-22.jpg", caption: "my happy place" },
-    { src: "memory-23.jpg", caption: "a piece of us" },
-    { src: "memory-24.jpg", caption: "forever remembered" },
-    { src: "memory-25.jpg", caption: "one for the album" },
-    { src: "memory-26.jpg", caption: "and many more ♡" }
+    { src: "memory-1.webp", caption: "golden hour ♡", note: "Momen pertama yang selalu bikin senyum tiap kali dilihat lagi." },
+    { src: "memory-2.webp", caption: "little adventure", note: "Jalan kecil kita yang rasanya ingin diulang terus." },
+    { src: "memory-3.webp", caption: "one lovely day", note: "Hari sederhana yang ternyata sangat berharga." },
+    { src: "memory-4.webp", caption: "sweet memories", note: "Di foto ini, rasanya semua capek langsung hilang." },
+    { src: "memory-5.webp", caption: "tiny moments", note: "Hal-hal kecil bareng kamu selalu jadi favoritku." },
+    { src: "memory-6.webp", caption: "always a favorite", note: "Salah satu foto yang tidak pernah bosan kusimpan." },
+    { src: "memory-7.jpg", caption: "a day to remember", note: "Terima kasih sudah jadi alasan hari itu terasa hangat." },
+    { src: "memory-8.jpg", caption: "little happiness", note: "Bahagia itu sesederhana melihat kamu tertawa." },
+    { src: "memory-9.jpg", caption: "my favorite view", note: "Pemandangan terbaikku tetap saja kamu." },
+    { src: "memory-10.jpg", caption: "one more memory", note: "Satu lembar lagi kenangan baik untuk kita." },
+    { src: "memory-11.jpg", caption: "just us", note: "Cukup kita berdua, itu sudah lebih dari cukup." },
+    { src: "memory-12.jpg", caption: "beautiful day", note: "Hari itu cuacanya biasa, tapi bersamamu jadi luar biasa." },
+    { src: "memory-13.jpg", caption: "a lovely moment", note: "Momen singkat yang pengin kusimpan selamanya." },
+    { src: "memory-14.jpg", caption: "precious memories", note: "Setiap detik di foto ini punya cerita manisnya sendiri." },
+    { src: "memory-15.jpg", caption: "you and me", note: "Kamu dan aku, semoga terus seperti ini." },
+    { src: "memory-16.jpg", caption: "happiness looks like this", note: "Kalau ditanya bentuk bahagia, ya seperti foto ini." },
+    { src: "memory-17.jpg", caption: "little story", note: "Bab kecil dari cerita panjang kita." },
+    { src: "memory-18.jpg", caption: "another favorite", note: "Tidak pernah gagal bikin hati hangat." },
+    { src: "memory-19.jpg", caption: "the little things", note: "Hal kecil yang selalu kusyukuri darimu." },
+    { src: "memory-20.jpg", caption: "a sweet memory", note: "Kenangan manis yang layak masuk album utama." },
+    { src: "memory-21.jpg", caption: "moments like these", note: "Semoga makin banyak hari libur seperti ini ya." },
+    { src: "memory-22.jpg", caption: "my happy place", note: "Di mana pun tempatnya, kalau sama kamu rasanya pulang." },
+    { src: "memory-23.jpg", caption: "a piece of us", note: "Sepotong cerita tentang kita berdua." },
+    { src: "memory-24.jpg", caption: "forever remembered", note: "Akan selalu diingat sampai nanti." },
+    { src: "memory-25.jpg", caption: "one for the album", note: "Hampir di ujung album, tapi ceritanya masih panjang." },
+    { src: "memory-26.jpg", caption: "and many more ♡", note: "Sampai ketemu di ribuan foto berikutnya, Dempul ♡" }
   ];
 
-  // Pembagian 26 foto menjadi 5 halaman Memories (6 + 6 + 5 + 5 + 4 = 26)
+  /* =========================================================
+     2B. LATAR BELAKANG ROL FILM 35MM VINTAGE BERJALAN
+  ========================================================= */
+  function buildVintageBackground() {
+    const bgGallery = document.getElementById("vintage-bg-gallery");
+    if (!bgGallery) return;
+
+    const rows = [
+      { items: photos.slice(0, 9), dir: "dir-left" },
+      { items: photos.slice(9, 18), dir: "dir-right" },
+      { items: photos.slice(18, 26), dir: "dir-left-slow" }
+    ];
+
+    bgGallery.innerHTML = "";
+    rows.forEach((rowConfig) => {
+      const row = document.createElement("div");
+      row.className = "vintage-bg-row";
+
+      const track = document.createElement("div");
+      track.className = `vintage-bg-track ${rowConfig.dir}`;
+
+      const loopItems = [...rowConfig.items, ...rowConfig.items];
+      loopItems.forEach((photo) => {
+        const frame = document.createElement("div");
+        frame.className = "vintage-bg-photo";
+
+        const img = document.createElement("img");
+        img.src = photo.src;
+        img.alt = "";
+        img.decoding = "async";
+        img.addEventListener("error", () => frame.remove(), { once: true });
+
+        frame.appendChild(img);
+        track.appendChild(frame);
+      });
+
+      row.appendChild(track);
+      bgGallery.appendChild(row);
+    });
+  }
+  buildVintageBackground();
+
+  // Pembagian 26 foto ke 5 halaman Memories (6 + 6 + 5 + 5 + 4 = 26)
   const memoryChunks = [
     { start: 0, count: 6, subtitle: "Babak awal kenangan kita yang selalu hangat diingat." },
     { start: 6, count: 6, subtitle: "Potongan hari-hari kecil yang selalu bikin senyum." },
@@ -105,7 +184,6 @@ document.addEventListener("DOMContentLoaded", () => {
     figure.style.setProperty("--tilt", `${tilt}deg`);
     figure.dataset.photoIndex = String(index);
 
-    // Ornamen bervariasi per bingkai
     if (variant === "frame-polaroid" || variant === "frame-ribbon") {
       const tape = document.createElement("span");
       tape.className = "frame-tape";
@@ -171,6 +249,7 @@ document.addEventListener("DOMContentLoaded", () => {
     section.className = "page";
     section.id = `page-memories-${pageNum}`;
     section.dataset.page = `memories-${pageNum}`;
+    section.dataset.chapter = `Memories ${pageNum}`;
 
     section.innerHTML = `
       <div class="page-ornament ornament-tl" aria-hidden="true">${pageNum % 2 ? "✿" : "❀"}</div>
@@ -185,7 +264,7 @@ document.addEventListener("DOMContentLoaded", () => {
       </div>
       <div class="page-bottom">
         <button class="page-button previous" type="button">← Sebelumnya</button>
-        <span class="page-number"></span>
+        <span class="page-bookmark"><em class="bookmark-name">Memories ${pageNum}</em> · <span class="page-number"></span></span>
         <button class="page-button next" type="button">Selanjutnya <span>→</span></button>
       </div>
     `;
@@ -199,7 +278,7 @@ document.addEventListener("DOMContentLoaded", () => {
     pageContainer.insertBefore(section, momentsPage);
   });
 
-  // Terapkan deteksi rasio juga untuk foto Home
+  // Deteksi rasio asli foto di Home
   const homeImg = document.querySelector("#page-home .hero-photo img");
   const homeFig = document.querySelector("#page-home .hero-photo");
   if (homeImg && homeFig) {
@@ -211,16 +290,19 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =========================================================
-     3. ANIMASI FOTO 3D + BUNGA DARI BELAKANG SAAT DIKLIK
+     3. ANIMASI FOTO 3D + BUNGA DARI BELAKANG + BALIK CATATAN POLAROID
   ========================================================= */
   const stage3D = document.getElementById("photo-3d-stage");
   const backdrop3D = document.getElementById("photo-3d-backdrop");
   const backFlowersLayer = document.getElementById("photo-3d-back-flowers");
   const frontFlowersLayer = document.getElementById("photo-3d-front-flowers");
   const cardSlot3D = document.getElementById("photo-3d-card-slot");
+  const photoFlipBtn = document.getElementById("photo-flip-btn");
+  const photoCloseBtn = document.getElementById("photo-close-btn");
 
   let active3DTimeout = null;
   let isPhotoAnimating = false;
+  let current3DCloseFn = null;
 
   function createSvgFlower(size, paletteIdx) {
     const palettes = [
@@ -237,7 +319,6 @@ document.addEventListener("DOMContentLoaded", () => {
     svg.setAttribute("height", String(size));
 
     for (let i = 0; i < 5; i++) {
-      const angle = i * 72;
       const petal = document.createElementNS(ns, "ellipse");
       petal.setAttribute("cx", "0");
       petal.setAttribute("cy", "-11");
@@ -245,7 +326,7 @@ document.addEventListener("DOMContentLoaded", () => {
       petal.setAttribute("ry", "10.5");
       petal.setAttribute("fill", i % 2 === 0 ? outer : inner);
       petal.setAttribute("opacity", "0.94");
-      petal.setAttribute("transform", `rotate(${angle})`);
+      petal.setAttribute("transform", `rotate(${i * 72})`);
       svg.appendChild(petal);
     }
     const center = document.createElementNS(ns, "circle");
@@ -264,7 +345,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const totalFlowers = 48;
     for (let i = 0; i < totalFlowers; i++) {
-      const isForegroundPass = i % 3 === 0; // Sebagian melintas ke ruang depan melewati sisi foto
+      const isForegroundPass = i % 3 === 0;
       const isFar = i % 4 === 1;
 
       const wrap = document.createElement("div");
@@ -278,7 +359,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       wrap.appendChild(createSvgFlower(baseSize, i));
 
-      // Arah menyebar melewati sisi kiri/kanan/atas/bawah foto
       const angle = (Math.PI * 2 * i) / totalFlowers + (Math.random() - 0.5) * 0.35;
       const startRadius = 10 + Math.random() * 45;
       const endRadius = isFar
@@ -335,47 +415,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  function close3DPhoto(clone, sourceFigure) {
-    if (!isPhotoAnimating) return;
-    clearTimeout(active3DTimeout);
-
-    const rect = sourceFigure.getBoundingClientRect();
-    const centerX = window.innerWidth / 2;
-    const centerY = window.innerHeight / 2;
-    const dx = rect.left + rect.width / 2 - centerX;
-    const dy = rect.top + rect.height / 2 - centerY;
-    const origTilt = sourceFigure.style.getPropertyValue("--tilt") || "-2deg";
-
-    stage3D.classList.remove("is-open");
-
-    const returnAnim = clone.animate(
-      [
-        {
-          transform: "translate3d(0px, 0px, 140px) scale(1.08) rotateY(-4deg) rotateX(2deg) rotateZ(-2deg)",
-          opacity: 1
-        },
-        {
-          transform: `translate3d(${dx}px, ${dy}px, 0px) scale(0.55) rotateY(0deg) rotateX(0deg) rotateZ(${origTilt})`,
-          opacity: 0
-        }
-      ],
-      {
-        duration: 520,
-        easing: "cubic-bezier(0.4, 0, 0.2, 1)",
-        fill: "forwards"
-      }
-    );
-
-    returnAnim.onfinish = () => {
-      sourceFigure.style.visibility = "";
-      cardSlot3D.innerHTML = "";
-      backFlowersLayer.innerHTML = "";
-      frontFlowersLayer.innerHTML = "";
-      stage3D.hidden = true;
-      isPhotoAnimating = false;
-    };
-  }
-
   function open3DPhoto(sourceFigure) {
     if (isPhotoAnimating) return;
     isPhotoAnimating = true;
@@ -387,6 +426,9 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
+    const photoIdx = Number(sourceFigure.dataset.photoIndex || 0);
+    const photoObj = photos[photoIdx] || photos[0];
+
     const rect = sourceFigure.getBoundingClientRect();
     const centerX = window.innerWidth / 2;
     const centerY = window.innerHeight / 2;
@@ -394,8 +436,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const dy = rect.top + rect.height / 2 - centerY;
     const origTilt = sourceFigure.style.getPropertyValue("--tilt") || "-2deg";
 
+    const flipWrap = document.createElement("div");
+    flipWrap.className = "photo-3d-flip-wrap";
+
     const clone = document.createElement("figure");
-    clone.className = "photo-3d-clone";
+    clone.className = "photo-3d-clone photo-3d-face";
 
     const inner = document.createElement("div");
     inner.className = "photo-frame-inner";
@@ -410,11 +455,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const cap = document.createElement("figcaption");
     cap.textContent = sourceCap ? sourceCap.textContent : "";
-
     clone.append(inner, cap);
-    cardSlot3D.innerHTML = "";
-    cardSlot3D.appendChild(clone);
 
+    const backNote = document.createElement("div");
+    backNote.className = "photo-3d-back-note photo-3d-face";
+    backNote.innerHTML = `
+      <small>CATATAN DI BALIK POLAROID #${String(photoIdx + 1).padStart(2, "0")}</small>
+      <p>“${photoObj.note}”</p>
+      <span>— with love, Eky ♡</span>
+    `;
+
+    flipWrap.append(clone, backNote);
+    cardSlot3D.innerHTML = "";
+    cardSlot3D.appendChild(flipWrap);
+
+    photoFlipBtn.textContent = "✎ Balik lihat catatan";
     sourceFigure.style.visibility = "hidden";
     stage3D.hidden = false;
 
@@ -422,14 +477,14 @@ document.addEventListener("DOMContentLoaded", () => {
       stage3D.classList.add("is-open");
       spawn3DFlowersAroundPhoto();
 
-      clone.animate(
+      cardSlot3D.animate(
         [
           {
             transform: `translate3d(${dx}px, ${dy}px, -40px) scale(0.55) rotateZ(${origTilt})`,
             opacity: 0.75
           },
           {
-            transform: "translate3d(0px, 0px, 140px) scale(1.08) rotateY(-4deg) rotateX(2deg) rotateZ(-2deg)",
+            transform: "translate3d(0px, 0px, 140px) scale(1.06) rotateY(-4deg) rotateX(2deg) rotateZ(-2deg)",
             opacity: 1
           }
         ],
@@ -441,14 +496,73 @@ document.addEventListener("DOMContentLoaded", () => {
       );
     });
 
-    const closeHandler = () => close3DPhoto(clone, sourceFigure);
-    clone.addEventListener("click", closeHandler, { once: true });
-    backdrop3D.addEventListener("click", closeHandler, { once: true });
+    const closeFn = () => {
+      if (!isPhotoAnimating) return;
+      clearTimeout(active3DTimeout);
 
-    // Setelah bunga menghilang, foto otomatis kembali ke posisi semula
+      const currentRect = sourceFigure.getBoundingClientRect();
+      const rDx = currentRect.left + currentRect.width / 2 - window.innerWidth / 2;
+      const rDy = currentRect.top + currentRect.height / 2 - window.innerHeight / 2;
+
+      stage3D.classList.remove("is-open");
+      const retAnim = cardSlot3D.animate(
+        [
+          {
+            transform: "translate3d(0px, 0px, 140px) scale(1.06) rotateY(-4deg) rotateX(2deg) rotateZ(-2deg)",
+            opacity: 1
+          },
+          {
+            transform: `translate3d(${rDx}px, ${rDy}px, 0px) scale(0.55) rotateY(0deg) rotateX(0deg) rotateZ(${origTilt})`,
+            opacity: 0
+          }
+        ],
+        {
+          duration: 500,
+          easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+          fill: "forwards"
+        }
+      );
+
+      retAnim.onfinish = () => {
+        sourceFigure.style.visibility = "";
+        cardSlot3D.innerHTML = "";
+        backFlowersLayer.innerHTML = "";
+        frontFlowersLayer.innerHTML = "";
+        stage3D.hidden = true;
+        isPhotoAnimating = false;
+        current3DCloseFn = null;
+      };
+    };
+
+    current3DCloseFn = closeFn;
+
+    photoFlipBtn.onclick = (e) => {
+      e.stopPropagation();
+      clearTimeout(active3DTimeout); // Beri waktu membaca catatan
+      const flipped = flipWrap.classList.toggle("is-flipped");
+      photoFlipBtn.textContent = flipped ? "↺ Lihat foto depan" : "✎ Balik lihat catatan";
+    };
+
+    photoCloseBtn.onclick = (e) => {
+      e.stopPropagation();
+      closeFn();
+    };
+
+    backdrop3D.onclick = closeFn;
+    clone.onclick = () => {
+      clearTimeout(active3DTimeout);
+      const flipped = flipWrap.classList.toggle("is-flipped");
+      photoFlipBtn.textContent = flipped ? "↺ Lihat foto depan" : "✎ Balik lihat catatan";
+    };
+    backNote.onclick = () => {
+      flipWrap.classList.remove("is-flipped");
+      photoFlipBtn.textContent = "✎ Balik lihat catatan";
+    };
+
+    // Otomatis kembali ke posisi semula setelah bunga selesai melintas jika tidak dibalik
     active3DTimeout = setTimeout(() => {
-      close3DPhoto(clone, sourceFigure);
-    }, 2800);
+      if (current3DCloseFn) current3DCloseFn();
+    }, 3000);
   }
 
   document.addEventListener("click", (event) => {
@@ -500,7 +614,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function runFlowerPageTransition(onMidpoint, onComplete) {
     const w = window.innerWidth;
     const h = window.innerHeight;
-    const total = w < 650 ? 190 : 280; // Ramai memenuhi layar namun tetap ringan
+    const total = w < 650 ? 195 : 290;
 
     const palettes = [
       { c1: "#f5d6d0", c2: "#e8b6b1", core: "#c59f67", petals: 5 },
@@ -512,13 +626,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const particles = [];
     for (let i = 0; i < total; i++) {
-      // Sebagian mekar dari pusat layar, sebagian menyapu dari berbagai sisi
       const fromCenter = i < total * 0.65;
       const angle = Math.random() * Math.PI * 2;
       const startX = fromCenter ? w * (0.35 + Math.random() * 0.3) : Math.random() * w;
       const startY = fromCenter ? h * (0.35 + Math.random() * 0.3) : Math.random() * h;
       const speed = (fromCenter ? 140 : 90) + Math.random() * 340;
-      const depth = Math.random(); // 0 jauh, 1 sangat dekat
+      const depth = Math.random();
 
       particles.push({
         x: startX,
@@ -562,14 +675,7 @@ document.addEventListener("DOMContentLoaded", () => {
               ? Math.max(0, 1 - (localT - 0.62) / 0.38)
               : 0.94;
 
-        drawPaintedFlower(
-          px,
-          py,
-          p.size * scale,
-          p.rot + p.vRot * localT,
-          alpha,
-          p.palette
-        );
+        drawPaintedFlower(px, py, p.size * scale, p.rot + p.vRot * localT, alpha, p.palette);
       }
 
       if (progress < 1) {
@@ -584,13 +690,12 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =========================================================
-     5. NAVIGASI HALAMAN SEQUENTIAL
+     5. NAVIGASI HALAMAN + LABEL PEMBATAS BUKU
   ========================================================= */
   const pages = Array.from(document.querySelectorAll("#page-container > .page"));
   let currentIndex = 0;
   let navigationLocked = false;
 
-  // Perbarui nomor halaman (01 / 10, dst.) dan event tombol Sebelumnya/Selanjutnya
   pages.forEach((page, idx) => {
     const numberEl = page.querySelector(".page-number");
     if (numberEl) {
@@ -638,7 +743,42 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =========================================================
-     6. HALAMAN SURAT (AMPLOP SEGEL + 2 HALAMAN KERTAS VINTAGE)
+     6. OUR MOMENTS: TOPLES PESAN & 3 KUPON CINTA
+  ========================================================= */
+  const jarNotes = [
+    "Jangan lupa makan dan jaga kesehatan ya, Dempul ♡",
+    "Terima kasih sudah selalu sabar dan ada di sampingku.",
+    "Kamu selalu kelihatan paling manis kalau lagi ketawa.",
+    "Hari libur berikutnya wajib kita habiskan berdua lagi ya!",
+    "Apa pun harinya, ingat selalu ada Eky yang sayang sama kamu."
+  ];
+  let jarIndex = 0;
+  const jarBtn = document.getElementById("jar-btn");
+  const jarDisplay = document.getElementById("jar-note-display");
+
+  if (jarBtn && jarDisplay) {
+    jarBtn.addEventListener("click", (e) => {
+      jarDisplay.textContent = `“${jarNotes[jarIndex % jarNotes.length]}” ♡`;
+      jarIndex += 1;
+      spawnTrailBurst(e.clientX, e.clientY, 8);
+    });
+  }
+
+  document.querySelectorAll(".coupon-card").forEach((card) => {
+    card.addEventListener("click", (e) => {
+      const claimed = card.classList.toggle("is-claimed");
+      const statusEl = card.querySelector(".coupon-status");
+      if (statusEl) {
+        statusEl.textContent = claimed ? "Claimed ✓ ♡" : "Tersedia";
+      }
+      if (claimed) {
+        spawnTrailBurst(e.clientX, e.clientY, 10);
+      }
+    });
+  });
+
+  /* =========================================================
+     7. HALAMAN SURAT (AMPLOP SEGEL + 2 HALAMAN + TINTA PENA)
   ========================================================= */
   const envelope = document.getElementById("envelope");
   const envelopeWrapper = document.getElementById("envelope-wrapper");
@@ -692,8 +832,15 @@ document.addEventListener("DOMContentLoaded", () => {
   closeLetterBtn.addEventListener("click", closeLetter);
 
   /* =========================================================
-     7. PEMUTAR MUSIK (TETAP NYALA ANTARHALAMAN & BISA SEEK)
+     8. PEMUTAR MUSIK + CANDLELIGHT MODE + KUTIPAN LIRIK
   ========================================================= */
+  const candleToggle = document.getElementById("candle-toggle");
+  if (candleToggle) {
+    candleToggle.addEventListener("click", () => {
+      document.body.classList.toggle("candlelight-mode");
+    });
+  }
+
   const audio = document.getElementById("audio");
   const globalPlay = document.getElementById("global-play");
   const audioPlay = document.getElementById("audio-play");
@@ -708,6 +855,20 @@ document.addEventListener("DOMContentLoaded", () => {
   const durationEl = document.getElementById("duration");
   const audioCurrentEl = document.getElementById("audio-current");
   const audioDurationEl = document.getElementById("audio-duration");
+
+  const lyricRotator = document.getElementById("lyric-rotator");
+  const lyricsList = [
+    "“Take me home, I'm fallin', love me long, I'm rollin'…”",
+    "“Want you to the bone, want you to the bone…”",
+    "“Would you just take me home? Would you just love me long?”"
+  ];
+  let lyricIdx = 0;
+  setInterval(() => {
+    if (!audio.paused && lyricRotator) {
+      lyricIdx = (lyricIdx + 1) % lyricsList.length;
+      lyricRotator.textContent = lyricsList[lyricIdx];
+    }
+  }, 5500);
 
   function formatTime(seconds) {
     if (!Number.isFinite(seconds)) return "0:00";
@@ -770,7 +931,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   /* =========================================================
-     8. OUR TIME — HITUNG TANGGAL SPESIAL (17 SEP 2006 & 28 NOV 2026)
+     9. OUR TIME: HITUNG TANGGAL + TIUP LILIN + BUKET BUNGA
   ========================================================= */
   const bdayAgeEl = document.getElementById("bday-age");
   const bdayCountdownEl = document.getElementById("bday-countdown");
@@ -780,7 +941,6 @@ document.addEventListener("DOMContentLoaded", () => {
   function updateOurTime() {
     const now = new Date();
 
-    // Ulang tahun: 17 September 2006
     const birthDate = new Date(2006, 8, 17, 0, 0, 0);
     let years = now.getFullYear() - birthDate.getFullYear();
     const hadBirthdayThisYear =
@@ -800,7 +960,6 @@ document.addEventListener("DOMContentLoaded", () => {
         ? "Selamat ulang tahun hari ini, Dempul! ♡"
         : `${daysToBday} hari lagi menuju 17 September berikutnya`;
 
-    // Tanggal jadian: 28 November 2026
     const annivDate = new Date(2026, 10, 28, 0, 0, 0);
     const diffMs = now - annivDate;
 
@@ -831,9 +990,94 @@ document.addEventListener("DOMContentLoaded", () => {
   updateOurTime();
   setInterval(updateOurTime, 1000);
 
+  const cakeWishBtn = document.getElementById("cake-wish-btn");
+  const candleFlame = document.getElementById("candle-flame");
+  const candleSmoke = document.getElementById("candle-smoke");
+  const cakeLabel = document.getElementById("cake-label");
+  const bouquetGiftBtn = document.getElementById("bouquet-gift-btn");
+  const bouquetLabel = document.getElementById("bouquet-label");
+  const timeSurpriseMsg = document.getElementById("time-surprise-msg");
+
+  if (cakeWishBtn) {
+    let blown = false;
+    cakeWishBtn.addEventListener("click", (e) => {
+      if (!blown) {
+        blown = true;
+        candleFlame.hidden = true;
+        candleSmoke.hidden = false;
+        cakeLabel.textContent = "Wish terkirim! Nyalakan lagi?";
+        timeSurpriseMsg.textContent = "“Happy Birthday, Dempul! Semoga semua doamu satu per satu terkabul ♡”";
+        runFlowerPageTransition(() => {}, () => {});
+        spawnTrailBurst(e.clientX, e.clientY, 16);
+      } else {
+        blown = false;
+        candleFlame.hidden = false;
+        candleSmoke.hidden = true;
+        cakeLabel.textContent = "Tiup Lilin & Make a Wish ♡";
+      }
+    });
+  }
+
+  if (bouquetGiftBtn) {
+    bouquetGiftBtn.addEventListener("click", (e) => {
+      bouquetGiftBtn.classList.add("is-bloomed");
+      bouquetLabel.textContent = "Bunga sudah diterima ♡";
+      timeSurpriseMsg.textContent = "“Bunga ini buat Dempul tersayang. Dari Eky, selamanya ♡”";
+      spawnTrailBurst(e.clientX, e.clientY, 18);
+    });
+  }
+
   /* =========================================================
-     9. FLOATING HEARTS & KELOPAK BUNGA HALUS DI LATAR
+     10. EFEK LATAR: DEBU CAHAYA EMAS, HATI, KELOPAK & JEJAK KURSOR
   ========================================================= */
+  const trailLayer = document.getElementById("trail-layer");
+
+  function spawnTrailSpark(x, y) {
+    if (!trailLayer || site.classList.contains("site-hidden")) return;
+    const spark = document.createElement("span");
+    spark.className = "trail-spark";
+    spark.textContent = ["✿", "❀", "✧", "♡"][Math.floor(Math.random() * 4)];
+    spark.style.left = `${x}px`;
+    spark.style.top = `${y}px`;
+    spark.style.fontSize = `${10 + Math.random() * 10}px`;
+    trailLayer.appendChild(spark);
+    setTimeout(() => spark.remove(), 900);
+  }
+
+  function spawnTrailBurst(x, y, count = 10) {
+    for (let i = 0; i < count; i++) {
+      const ox = (Math.random() - 0.5) * 70;
+      const oy = (Math.random() - 0.5) * 70;
+      setTimeout(() => spawnTrailSpark(x + ox, y + oy), i * 25);
+    }
+  }
+
+  let lastTrailTime = 0;
+  document.addEventListener("pointermove", (e) => {
+    const now = performance.now();
+    if (now - lastTrailTime > 95) {
+      lastTrailTime = now;
+      spawnTrailSpark(e.clientX, e.clientY);
+    }
+  });
+
+  function createDustMote() {
+    const container = document.getElementById("dust-layer");
+    if (!container) return;
+    const mote = document.createElement("span");
+    mote.className = "dust-mote";
+    const size = 3 + Math.random() * 5;
+    mote.style.width = `${size}px`;
+    mote.style.height = `${size}px`;
+    mote.style.left = `${Math.random() * 100}%`;
+    mote.style.top = `${Math.random() * 100}%`;
+    mote.style.animationDuration = `${6 + Math.random() * 6}s`;
+    mote.style.setProperty("--dx", `${(Math.random() - 0.5) * 90}px`);
+    mote.style.setProperty("--dy", `${-30 - Math.random() * 70}px`);
+    container.appendChild(mote);
+    setTimeout(() => mote.remove(), 12500);
+  }
+
   function createFloatingHeart() {
     const container = document.getElementById("floating-hearts");
     const heart = document.createElement("span");
@@ -860,10 +1104,14 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function startWebsiteEffects() {
+    for (let i = 0; i < 6; i++) {
+      setTimeout(createDustMote, i * 350);
+    }
     for (let i = 0; i < 4; i++) {
       setTimeout(createFloatingHeart, i * 450);
       setTimeout(createPetal, i * 550);
     }
+    setInterval(createDustMote, 1100);
     setInterval(createFloatingHeart, 2100);
     setInterval(createPetal, 2500);
   }
