@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -115,14 +115,22 @@
     <div id="floating-hearts" aria-hidden="true"></div>
     <div id="petal-layer" aria-hidden="true"></div>
     <div id="touch-flower-layer" aria-hidden="true"></div>
+    <div id="rose-rain-3d-layer" aria-hidden="true"></div>
 
     <div class="shutter-flash" id="shutter-flash" aria-hidden="true"></div>
     <canvas id="flower-transition-canvas" aria-hidden="true"></canvas>
 
-    <!-- Stage Animasi Foto 3D + Bunga dari Belakang + Balik Semua Foto -->
+    <!-- Ucapan Besar 5 Detik Setelah Tiup Lilin -->
+    <div id="bday-celebration-banner" class="bday-celebration-banner" hidden aria-live="polite">
+      <span>SELAMAT ULANG TAHUN SAYANGGKUUUUUUUU</span>
+      <small>Semoga sehat, bahagia terus, dan selalu bersama Eky selamanya ♡</small>
+    </div>
+
+    <!-- Stage Animasi Foto 3D + Golden Halo + Bunga dari Belakang + Balik Semua Foto -->
     <div id="photo-3d-stage" class="photo-3d-stage" hidden aria-hidden="true">
       <div class="photo-3d-backdrop" id="photo-3d-backdrop"></div>
       <div class="photo-3d-world">
+        <div class="photo-3d-halo"></div>
         <div class="photo-3d-flowers-back" id="photo-3d-back-flowers"></div>
         <div class="photo-3d-card-slot" id="photo-3d-card-slot"></div>
         <div class="photo-3d-flowers-front" id="photo-3d-front-flowers"></div>
@@ -133,7 +141,70 @@
       </div>
     </div>
 
-    <!-- Modal Interaktif -->
+    <!-- Stage Animasi Amplop 3D Romantis (untuk Hal 11 & Hal 17) -->
+    <div id="env-3d-stage" class="env-3d-stage" hidden aria-hidden="true">
+      <div class="env-3d-envelope">
+        <div class="env-3d-back"></div>
+        <div class="env-3d-paper"><span>For Dempul ♡</span></div>
+        <div class="env-3d-front"></div>
+        <div class="env-3d-flap"></div>
+        <div class="env-3d-seal">♡</div>
+      </div>
+    </div>
+
+    <!-- Stage Animasi Segel Lilin 3D (untuk Segel Janji Hal 14) -->
+    <div id="wax-3d-stage" class="wax-3d-stage" hidden aria-hidden="true">
+      <div class="wax-3d-stamp">
+        <span>♡</span>
+        <small>SEALED</small>
+      </div>
+      <div class="wax-3d-shockwave"></div>
+    </div>
+
+    <!-- Stage Presentasi Buket Bunga 3D (untuk Hal 19) -->
+    <div id="bouquet-3d-stage" class="bouquet-3d-stage" hidden aria-modal="true" role="dialog">
+      <div class="bouquet-3d-backdrop" id="bouquet-3d-backdrop"></div>
+      <div class="bouquet-3d-content">
+        <p class="modal-kicker" style="color:#f3d5d1;">FOR MY FAVORITE PERSON</p>
+        <h3 class="bouquet-3d-heading">Buket Bunga 3D Untuk Dempul 💐</h3>
+        <div class="bouquet-3d-model">
+          <svg class="bouquet-3d-svg" viewBox="0 0 220 230" aria-label="Buket bunga 3D">
+            <ellipse cx="66" cy="92" rx="26" ry="14" transform="rotate(-32 66 92)" fill="#7d9674"/>
+            <ellipse cx="154" cy="92" rx="26" ry="14" transform="rotate(32 154 92)" fill="#7d9674"/>
+            <ellipse cx="110" cy="56" rx="16" ry="30" fill="#6b8563"/>
+            <g transform="translate(74,80)">
+              <circle cx="0" cy="-13" r="11" fill="#f3d5d1"/><circle cx="12" cy="-4" r="11" fill="#d9a5a0"/><circle cx="8" cy="11" r="11" fill="#e8b8b4"/>
+              <circle cx="-8" cy="11" r="11" fill="#d9a5a0"/><circle cx="-12" cy="-4" r="11" fill="#f3d5d1"/><circle cx="0" cy="0" r="6.5" fill="#b99a67"/>
+            </g>
+            <g transform="translate(146,80)">
+              <circle cx="0" cy="-13" r="11" fill="#d9a5a0"/><circle cx="12" cy="-4" r="11" fill="#b66e70"/><circle cx="8" cy="11" r="11" fill="#d9a5a0"/>
+              <circle cx="-8" cy="11" r="11" fill="#e8b8b4"/><circle cx="-12" cy="-4" r="11" fill="#b66e70"/><circle cx="0" cy="0" r="6.5" fill="#f3d5d1"/>
+            </g>
+            <g transform="translate(110,60)">
+              <circle cx="0" cy="-16" r="14" fill="#b66e70"/><circle cx="15" cy="-6" r="14" fill="#803b48"/><circle cx="9" cy="13" r="14" fill="#b66e70"/>
+              <circle cx="-9" cy="13" r="14" fill="#d9a5a0"/><circle cx="-15" cy="-6" r="14" fill="#803b48"/><circle cx="0" cy="0" r="8" fill="#ebd4a2"/>
+            </g>
+            <g transform="translate(110,104)">
+              <circle cx="0" cy="-12" r="10" fill="#fff3e4"/><circle cx="11" cy="-3" r="10" fill="#f3d5d1"/><circle cx="7" cy="10" r="10" fill="#fff3e4"/>
+              <circle cx="-7" cy="10" r="10" fill="#e8b8b4"/><circle cx="-11" cy="-3" r="10" fill="#fff3e4"/><circle cx="0" cy="0" r="5.5" fill="#b99a67"/>
+            </g>
+            <polygon points="50,114 170,114 128,214 92,214" fill="#e6d2b9" stroke="#b99a67" stroke-width="2.5"/>
+            <polygon points="62,114 158,114 124,206 96,206" fill="#f7ebd7"/>
+            <rect x="88" y="156" width="44" height="12" rx="5" fill="#803b48"/>
+            <circle cx="110" cy="162" r="8.5" fill="#b66e70"/>
+          </svg>
+        </div>
+        <div class="bouquet-cards-mini" style="max-width:400px;">
+          <span>♡ Kamu selalu berharga</span>
+          <span>✿ Tetap jadi Dempul yang manis</span>
+          <span>✦ Terima kasih sudah hadir</span>
+          <span>♡ Dari Eky, selamanya</span>
+        </div>
+        <button type="button" class="small-button" id="bouquet-3d-close" style="margin-top:8px;">Terima Bunganya ♡</button>
+      </div>
+    </div>
+
+    <!-- Modal Interaktif Umum -->
     <div id="interactive-modal" class="interactive-modal" hidden aria-modal="true" role="dialog">
       <div class="interactive-modal-backdrop" id="modal-backdrop"></div>
       <div class="interactive-modal-card" id="modal-card">
@@ -180,12 +251,16 @@
     <!-- Kontainer 19 Halaman Penuh Layar -->
     <main id="page-container">
 
-      <!-- 01. OUR SONG (HALAMAN PERTAMA) -->
+      <!-- 01. OUR SONG -->
       <section class="page active" id="page-song" data-page="song" data-chapter="Our Song">
         <div class="page-body song-body">
           <div class="song-layout">
             <div class="song-art-wrap reveal">
               <div class="song-art" id="song-art-card">
+                <div class="song-pulse-ring ring-1" aria-hidden="true"></div>
+                <div class="song-pulse-ring ring-2" aria-hidden="true"></div>
+                <div id="song-notes-emitter" aria-hidden="true"></div>
+
                 <div class="vinyl-peek" id="vinyl-peek" aria-hidden="true">
                   <div class="vinyl-center">♡</div>
                 </div>
@@ -262,7 +337,7 @@
 
         <div class="page-body home-body">
           <div class="home-layout">
-            <div class="hero-content reveal">
+            <div class="hero-content reveal tilt-surface">
               <span class="tape-label">a little surprise for you · 26 kenangan</span>
               <p class="eyebrow">17 SEPTEMBER · A DAY TO REMEMBER</p>
               <h1 class="animated-heading">
@@ -280,7 +355,7 @@
 
             <div class="hero-photo-wrap reveal">
               <span class="photo-pin" aria-hidden="true">✿</span>
-              <figure class="scrap-frame frame-polaroid hero-photo photo-clickable developing-photo" data-photo-index="0">
+              <figure class="scrap-frame frame-polaroid hero-photo photo-clickable developing-photo tilt-surface" data-photo-index="0">
                 <span class="frame-tape" aria-hidden="true"></span>
                 <div class="photo-frame-inner">
                   <img src="memory-1.webp" alt="Our favorite little moment">
@@ -300,7 +375,7 @@
         </div>
       </section>
 
-      <!-- 03–07. HALAMAN MEMORIES 1..5 DISISIPKAN OTOMATIS OLEH script.js -->
+      <!-- 03–07. MEMORIES 1..5 DISISIPKAN OTOMATIS -->
 
       <!-- 08. OUR MOMENTS -->
       <section class="page" id="page-moments" data-page="moments" data-chapter="Our Moments">
@@ -474,7 +549,7 @@
         </div>
       </section>
 
-      <!-- 10–18. HALAMAN TAMBAHAN INTERAKTIF DISISIPKAN OTOMATIS OLEH script.js -->
+      <!-- 10–18. HALAMAN TAMBAHAN INTERAKTIF DISISIPKAN OTOMATIS -->
 
       <!-- 19. OUR TIME -->
       <section class="page" id="page-time" data-page="time" data-chapter="Our Time">
@@ -527,7 +602,7 @@
               </span>
               <span class="living-card-text">
                 <strong>Tiup Lilin &amp; Make a Wish</strong>
-                <small>Klik kuenya untuk tiup apinya ♡</small>
+                <small>Hujan bunga 5 detik + ucapan ♡</small>
               </span>
             </button>
 
@@ -557,7 +632,15 @@
               </span>
               <span class="living-card-text">
                 <strong>Ambil Bunga Untukmu</strong>
-                <small>Klik buketnya untuk mekar 💐</small>
+                <small>Buket mekar 3D untukmu 💐</small>
+              </span>
+            </button>
+
+            <button type="button" class="living-card-btn reply-card-btn" id="reply-eky-btn">
+              <span style="font-size:24px;">💌</span>
+              <span class="living-card-text">
+                <strong>Balasan Untuk Eky</strong>
+                <small>Tulis harapanmu di sini ♡</small>
               </span>
             </button>
           </div>
@@ -581,6 +664,6 @@
     </footer>
   </div>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
